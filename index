@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Juliettes 3D — Bijoux & Boucles d'oreilles imprimés en 3D</title>
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js pour la vue 3D interactive -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Configuration Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F3ECE1',
+            charcoal: '#2C2623',
+            terracotta: '#C86D51',
+            sage: '#5A7263',
+            mintlight: '#E5F2EA',
+            gold: '#D4AF37',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C2623;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .swatch-ring {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-ring:hover {
+      transform: scale(1.12);
+    }
+    .swatch-selected {
+      box-shadow: 0 0 0 2px #FAF7F2, 0 0 0 4px #2C2623;
+      transform: scale(1.1);
+    }
+    .nav-active-mint {
+      background-color: #E5F2EA !important;
+      color: #2F523D !important;
+      font-weight: 700 !important;
+      box-shadow: inset 0 0 0 1px rgba(90, 114, 99, 0.25);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BANDEAU LIVRAISON & PROMESSE ARTISANALE                            -->
+  <!-- ===================================================================== -->
+  <div class="bg-charcoal text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+    <span>✨ Livraison dès <strong>1,50 €</strong> • <strong>OFFERTE</strong> dès 20 € d'achat • 37 coloris PLA au choix</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. EN-TÊTE & NAVIGATION                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Logo officiel Les Juliettes 3D -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <div id="brandLogoContainer" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-charcoal/10 shadow-xs flex items-center justify-center overflow-hidden p-1 transition group-hover:scale-105">
+            <!-- SVG fidèle au logo officiel Les Juliettes 3D -->
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="94" fill="#F8D7D4" letter-spacing="-4">3D</text>
+              <!-- Boucle gauche dentelle vert sapin -->
+              <circle cx="74" cy="24" r="7" fill="#E8B4AE" />
+              <line x1="74" y1="31" x2="74" y2="41" stroke="#1E4D36" stroke-width="3" />
+              <path d="M74 41 C56 64 52 88 56 104 C61 120 87 120 92 104 C96 88 92 64 74 41 Z" fill="none" stroke="#1E4D36" stroke-width="4" />
+              <circle cx="74" cy="88" r="14" fill="none" stroke="#1E4D36" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="74" cy="88" r="6" fill="none" stroke="#1E4D36" stroke-width="2" />
+              <!-- Boucle droite dentelle vert sapin -->
+              <circle cx="126" cy="24" r="7" fill="#E8B4AE" />
+              <line x1="126" y1="31" x2="126" y2="41" stroke="#1E4D36" stroke-width="3" />
+              <path d="M126 41 C108 64 104 88 108 104 C113 120 139 120 144 104 C148 88 144 64 126 41 Z" fill="none" stroke="#1E4D36" stroke-width="4" />
+              <circle cx="126" cy="88" r="14" fill="none" stroke="#1E4D36" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="126" cy="88" r="6" fill="none" stroke="#1E4D36" stroke-width="2" />
+              <!-- Texte Les Juliettes -->
+              <text x="100" y="144" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="34" fill="#F2B8B2" stroke="#5A7263" stroke-width="0.6">Les</text>
+              <text x="100" y="182" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="44" fill="#F2B8B2" stroke="#5A7263" stroke-width="0.6">Juliettes</text>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">
+              Les Juliettes <span class="text-terracotta">3D</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-charcoal/60 block mt-0.5">
+              Créations Artisanales
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav id="desktopNav" class="hidden md:flex items-center gap-1.5 lg:gap-2 text-sm font-medium text-charcoal/80">
+          <a href="#boutique-4" data-nav="boutique-4" onclick="setActiveNav('boutique-4')" class="nav-link nav-active-mint px-3.5 py-1.5 rounded-full transition hover:text-charcoal">BOUTIQUE</a>
+          <a href="#catalogue" data-nav="catalogue" onclick="setActiveNav('catalogue')" class="nav-link px-3.5 py-1.5 rounded-full transition hover:text-charcoal">Catalogue</a>
+          <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure')" class="nav-link px-3.5 py-1.5 rounded-full transition hover:text-charcoal">Sur-Mesure</a>
+          <a href="#atelier" data-nav="atelier" onclick="setActiveNav('atelier')" class="nav-link px-3.5 py-1.5 rounded-full transition hover:text-charcoal">Mon entreprise</a>
+        </nav>
+
+        <!-- Actions : Recherche, Panier, Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="relative hidden sm:block">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="Rechercher un modèle..."
+              class="w-40 lg:w-52 pl-9 pr-3 py-2 text-xs rounded-full bg-white border border-charcoal/15 focus:outline-none focus:border-terracotta transition"
+            />
+            <svg class="w-4 h-4 text-charcoal/45 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <button
+            onclick="openCart()"
+            class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal hover:bg-terracotta text-cream text-xs sm:text-sm font-semibold transition shadow-sm"
+            aria-label="Ouvrir le panier"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Panier</span>
+            <span id="cartBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-terracotta text-white">0</span>
+          </button>
+
+          <button
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl bg-white border border-charcoal/15 text-charcoal"
+            aria-label="Menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile déroulant -->
+      <div id="mobileMenu" class="hidden md:hidden pt-3 pb-2 border-t border-charcoal/10 mt-3 flex flex-col gap-1.5 text-sm font-medium">
+        <a href="#boutique-4" data-nav="boutique-4" onclick="setActiveNav('boutique-4'); toggleMobileMenu()" class="mobile-nav-link nav-active-mint py-2 px-3.5 rounded-xl transition">BOUTIQUE</a>
+        <a href="#catalogue" data-nav="catalogue" onclick="setActiveNav('catalogue'); toggleMobileMenu()" class="mobile-nav-link py-2 px-3.5 rounded-xl transition hover:bg-sand/60">Catalogue Complet</a>
+        <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure'); toggleMobileMenu()" class="mobile-nav-link py-2 px-3.5 rounded-xl transition hover:bg-sand/60">Création Sur-Mesure</a>
+        <a href="#atelier" data-nav="atelier" onclick="setActiveNav('atelier'); toggleMobileMenu()" class="mobile-nav-link py-2 px-3.5 rounded-xl transition hover:bg-sand/60">Mon entreprise</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 3. SECTION HÉRO                                                       -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-cream via-sand/60 to-cream pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-charcoal/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-terracotta/25 shadow-xs text-xs font-semibold text-terracotta">
+              <span>✨ Collection 2027 • Pièces uniques & modulables</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.1]">
+              L'élégance ajourée, <span class="italic text-terracotta font-semibold">imprimée en 3D</span> avec finesse.
+            </h1>
+
+            <p class="text-base sm:text-lg text-charcoal/75 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Des boucles d'oreilles plume (seulement 2 grammes), personnalisables parmi <strong>37 coloris vibrants, translucides ou bicolores</strong> et disponibles avec attaches dorées ou argentées.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a href="#boutique-4" onclick="setActiveNav('boutique-4')" class="px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white font-semibold text-sm shadow-md shadow-terracotta/20 transition">
+                Découvrir la BOUTIQUE (4 €)
+              </a>
+              <a href="#catalogue" onclick="setActiveNav('catalogue')" class="px-7 py-3.5 rounded-full bg-white hover:bg-sand text-charcoal border border-charcoal/15 font-semibold text-sm transition">
+                Tout le Catalogue
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-charcoal/10 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-2xl font-bold text-charcoal">2g</p>
+                <p class="text-xs text-charcoal/65">Ultra-légères à porter</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-charcoal">37 teintes</p>
+                <p class="text-xs text-charcoal/65">Mat, translucide & bicolore</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-charcoal">Dès 1,50 €</p>
+                <p class="text-xs text-charcoal/65">PayPal, Wero & Revolut</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte vedette droite -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 border border-charcoal/10 shadow-lg relative">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold">Atelier Français • PLA Biosourcé</span>
+                <span class="font-serif text-xl font-bold text-terracotta">4,00 €</span>
+              </div>
+              <div class="aspect-[4/3] rounded-2xl bg-sand/50 flex items-center justify-center overflow-hidden p-4">
+                <svg viewBox="0 0 220 180" class="w-full h-full">
+                  <g transform="translate(65,12)">
+                    <path d="M25 6 C25 0, 32 0, 32 10 L32 22" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="28" cy="24" r="3" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                    <path d="M28 28 C8 54, 4 86, 10 108 C16 128, 40 128, 46 108 C52 86, 48 54, 28 28 Z" fill="none" stroke="#C86D51" stroke-width="4.5"/>
+                    <path d="M20 46 Q30 76 18 116 M28 36 Q38 76 28 122 M36 46 Q44 76 38 116" fill="none" stroke="#C86D51" stroke-width="2.8" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(125,18)">
+                    <path d="M25 6 C25 0, 32 0, 32 10 L32 22" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="28" cy="24" r="3" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M28 28 C8 54, 4 86, 10 108 C16 128, 40 128, 46 108 C52 86, 48 54, 28 28 Z" fill="none" stroke="#5A7263" stroke-width="4.5"/>
+                    <circle cx="28" cy="70" r="13" fill="none" stroke="#5A7263" stroke-width="3.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-serif text-lg font-bold text-charcoal">Visualiseur 3D & Vraies Photos</p>
+                  <p class="text-xs text-charcoal/65">Testez les 37 coloris en direct avant de commander</p>
+                </div>
+                <button onclick="openProductModal('b4-1', '3d')" class="px-4 py-2 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition shrink-0">
+                  🧊 Tester en 3D
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION BOUTIQUE (4,00 € LA PAIRE)                                 -->
+    <!-- ===================================================================== -->
+    <section id="boutique-4" class="py-14 sm:py-20 bg-white border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold uppercase tracking-wider mb-2">
+              ✨ Collection 2027 • Tarif Unique 4,00 €
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+              BOUTIQUE
+            </h2>
+            <p class="mt-2 text-charcoal/70 max-w-2xl text-sm sm:text-base">
+              Découvrez nos 10 créations à <strong>4,00 € la paire</strong> (Collection 2027) : chargez vos vraies photos directement sur chaque carte ou manipulez chaque modèle en <strong>3D interactive</strong> avec les 37 teintes PLA et les attaches dorées ou argentées.
+            </p>
+          </div>
+
+          <button onclick="openAddPhotoModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-charcoal hover:bg-terracotta text-white text-sm font-semibold transition shadow-sm self-start lg:self-auto">
+            <span>+ Ajouter un modèle (4,00 €)</span>
+          </button>
+        </div>
+
+        <div id="boutique4Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CATALOGUE COMPLET                                                  -->
+    <!-- ===================================================================== -->
+    <section id="catalogue" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">La Collection 2027</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+              Catalogue Complet
+            </h2>
+            <p class="text-sm text-charcoal/70 mt-1">
+              Cliquez sur un modèle pour choisir votre couleur parmi nos 37 filaments PLA, consulter ses 2 angles de vue ou lancer la vue 3D.
+            </p>
+          </div>
+
+          <!-- Pilules de catégories -->
+          <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-white transition whitespace-nowrap">
+              Tout voir
+            </button>
+            <button onclick="setCategory('boucles')" data-cat="boucles" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 hover:bg-sand border border-charcoal/10 transition whitespace-nowrap">
+              Boucles Classiques
+            </button>
+            <button onclick="setCategory('pampilles')" data-cat="pampilles" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 hover:bg-sand border border-charcoal/10 transition whitespace-nowrap">
+              Pampilles Modulables
+            </button>
+          </div>
+        </div>
+
+        <!-- Nuancier visuel rapide des 37 coloris -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-charcoal/10 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center text-base font-bold shrink-0">🎨</span>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold text-charcoal">Nuancier de l'Atelier (37 coloris disponibles)</p>
+              <p class="text-xs text-charcoal/65 leading-relaxed">Blanc, noir, bicolore noir et blanc, bleu, bleu glacé, bleu foncé moucheté, rouge, bordeaux, vert foncé, vert bleu, orange, orange translucide, rose, rose translucide, transparent, translucide moucheté rose et bleu, orange rosé, bicolore noir et bleu, marron chocolat, violet, violet translucide, marbre, beige, sable, bicolore rose et bleu, bicolore vert et rose, gris, gris bleuté, rose brillant...</p>
+            </div>
+          </div>
+          <div id="palettePreview" class="flex flex-wrap items-center gap-1.5 max-w-md shrink-0"></div>
+        </div>
+
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CRÉATION SUR-MESURE (VISUEL PRÉSENTATION + FORMULAIRE 48H)         -->
+    <!-- ===================================================================== -->
+    <section id="sur-mesure" class="py-14 sm:py-20 bg-white border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Colonne gauche : Visuel de présentation du Studio Sur-Mesure -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold uppercase tracking-wider">
+              <span>✨ Studio Créatif • Modélisation 3D</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+              BO Personnalisables <span class="italic text-terracotta">Sur-Mesure</span>
+            </h2>
+            <div class="p-4 rounded-2xl bg-cream border border-terracotta/25 space-y-1.5 text-sm font-semibold text-charcoal">
+              <p>‼️ Décrivez-nous ce que vous souhaitez et nous modélisons dans les 48H. ‼️</p>
+              <p class="text-terracotta">🎨 Tout est possible ! Faites selon vos goûts. 🎨</p>
+            </div>
+
+            <!-- Carte d'illustration artisanale -->
+            <div class="bg-cream rounded-3xl p-6 border border-charcoal/10 shadow-xs space-y-4">
+              <div class="aspect-[16/10] rounded-2xl bg-white border border-charcoal/10 flex items-center justify-center p-4">
+                <svg viewBox="0 0 260 150" class="w-full h-full">
+                  <!-- Esquisse géométrique + modèle 3D finalisé -->
+                  <g transform="translate(30,15)">
+                    <rect x="0" y="0" width="85" height="120" rx="14" fill="#FAF7F2" stroke="#C86D51" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <circle cx="42" cy="24" r="4" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                    <polygon points="42,34 18,75 42,106 66,75" fill="none" stroke="#C86D51" stroke-width="2.5" stroke-dasharray="3 2"/>
+                    <text x="42" y="115" text-anchor="middle" font-size="8" fill="#2C2623" font-family="Plus Jakarta Sans, sans-serif">1. Votre idée</text>
+                  </g>
+                  <path d="M123 75 L137 75 M133 70 L138 75 L133 80" fill="none" stroke="#5A7263" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="translate(145,15)">
+                    <rect x="0" y="0" width="85" height="120" rx="14" fill="#E5F2EA" stroke="#5A7263" stroke-width="1.5"/>
+                    <path d="M39 14 C39 8, 46 8, 46 16 L46 25" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="42" cy="27" r="3" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+                    <polygon points="42,33 18,74 42,104 66,74" fill="none" stroke="#5A7263" stroke-width="4" stroke-linejoin="round"/>
+                    <circle cx="42" cy="72" r="10" fill="none" stroke="#C86D51" stroke-width="2.5"/>
+                    <text x="42" y="115" text-anchor="middle" font-size="8" fill="#2F523D" font-weight="bold" font-family="Plus Jakarta Sans, sans-serif">2. Modèle 3D 48H</text>
+                  </g>
+                </svg>
+              </div>
+              <ul class="space-y-2 text-xs text-charcoal/80">
+                <li class="flex items-center gap-2"><span class="text-sage font-bold">✓</span> Modélisation 3D dédiée envoyée sous 48h</li>
+                <li class="flex items-center gap-2"><span class="text-sage font-bold">✓</span> Choix libre parmi les 37 filaments PLA de l'atelier</li>
+                <li class="flex items-center gap-2"><span class="text-sage font-bold">✓</span> Crochets dorés, argentés ou clips sans perçage</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Formulaire de demande sur-mesure -->
+          <div class="lg:col-span-7">
+            <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-sm">
+              <h3 class="font-serif text-2xl font-bold text-charcoal mb-1">Configurez votre projet unique</h3>
+              <p class="text-xs text-charcoal/65 mb-6">Précisez la forme souhaitée, vos couleurs et vos attaches : nous réalisons votre maquette 3D sous 48H.</p>
+
+              <form onsubmit="submitCustomOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Votre prénom / nom *</label>
+                  <input type="text" id="customName" required placeholder="Ex : Camille" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Votre e-mail ou téléphone *</label>
+                  <input type="text" id="customContact" required placeholder="Ex : camille@mail.fr" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Coloris PLA souhaité (parmi 37)</label>
+                  <select id="customColorSelect" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Finition d'attache</label>
+                  <select id="customHookSelect" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm">
+                    <option value="Dorée">Attache Dorée (acier inoxydable)</option>
+                    <option value="Argentée">Attache Argentée (acier inoxydable)</option>
+                    <option value="Clips sans perçage">Clips sans perçage</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Décrivez votre idée (forme, thème, prénom, dimensions...) *</label>
+                  <textarea id="customIdea" rows="4" required placeholder="Ex : Une paire de boucles en forme de chat géométrique en bicolore noir et blanc avec attaches dorées..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></textarea>
+                </div>
+                <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span class="text-xs text-charcoal/65">Tarif création sur-mesure : <strong>6,00 €</strong> • Modélisation sous 48h</span>
+                  <button type="submit" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-sm font-semibold shadow-sm transition">
+                    Ajouter ma demande sur-mesure au panier
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. MON ENTREPRISE                                                     -->
+    <!-- ===================================================================== -->
+    <section id="noel" class="py-14 sm:py-20 bg-gradient-to-b from-sand/70 to-cream border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold uppercase tracking-wider">
+              ✨ Capsule Saisonnière • 4,00 € la paire
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">
+              Édition du moment
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal/75 mt-1 max-w-2xl">
+              Quatre créations légères et colorées de l'<strong>Édition du moment</strong> à prix doux (<strong>4,00 €</strong>), montées sur clips dorés ou crochets argentés.
+            </p>
+          </div>
+          <button onclick="addAllChristmasBundle()" class="self-start md:self-auto px-5 py-3 rounded-full bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            + Ajouter les 4 modèles au panier (16,00 €)
+          </button>
+        </div>
+
+        <div id="christmasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CRÉATION SUR-MESURE (MODÉLISATION 48H)                             -->
+    <!-- ===================================================================== -->
+    <section id="sur-mesure" class="py-14 sm:py-20 bg-white border-b border-charcoal/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-cream rounded-3xl p-6 sm:p-10 border border-charcoal/10 shadow-sm">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Studio Créatif</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+              BO Personnalisables Sur-Mesure
+            </h2>
+            <div class="mt-4 p-4 rounded-2xl bg-white border border-terracotta/25 space-y-1.5 text-sm sm:text-base font-semibold text-charcoal">
+              <p>‼️ Décrivez-nous ce que vous souhaitez et nous modélisons dans les 48H. ‼️</p>
+              <p class="text-terracotta">🎨 Tout est possible ! Faites selon vos goûts. 🎨</p>
+            </div>
+          </div>
+
+          <form onsubmit="submitCustomOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Votre prénom / nom *</label>
+              <input type="text" id="customName" required placeholder="Ex : Camille" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Votre e-mail ou téléphone *</label>
+              <input type="text" id="customContact" required placeholder="Ex : camille@mail.fr" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Coloris PLA souhaité (parmi 37)</label>
+              <select id="customColorSelect" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Finition d'attache</label>
+              <select id="customHookSelect" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm">
+                <option value="Dorée">Attache Dorée (acier inoxydable)</option>
+                <option value="Argentée">Attache Argentée (acier inoxydable)</option>
+                <option value="Clips sans perçage">Clips sans perçage</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Décrivez votre idée (forme, thème, prénom, dimensions...) *</label>
+              <textarea id="customIdea" rows="3" required placeholder="Ex : Une paire de boucles en forme de chat géométrique en bicolore noir et blanc avec attaches dorées..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+              <span class="text-xs text-charcoal/65">Tarif indicatif création sur-mesure : <strong>6,00 €</strong> • Réponse sous 48h</span>
+              <button type="submit" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-sm font-semibold shadow-sm transition">
+                Ajouter ma demande sur-mesure au panier
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. MON ENTREPRISE                                                     -->
+    <!-- ===================================================================== -->
+    <section id="atelier" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-charcoal/10">
+            <span class="text-2xl">🌱</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-3">PLA Biosourcé & Léger</h3>
+            <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">
+              Toutes nos créations sont imprimées en France à partir d'amidon de maïs biodégradable (PLA). Avec seulement 2 grammes par boucle, elles se font totalement oublier.
+            </p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-charcoal/10">
+            <span class="text-2xl">✨</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-3">Attaches Hypoallergéniques</h3>
+            <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">
+              Chaque paire est assemblée à la main avec des crochets, créoles ou clips en acier inoxydable doré ou argenté, garantis sans nickel.
+            </p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-charcoal/10">
+            <span class="text-2xl">💳</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-3">Règlement Simple & Direct</h3>
+            <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">
+              Commandez facilement en ligne et réglez par <strong>PayPal</strong> (lesjuliettes3d@gmail.com), <strong>Wero</strong> (06 88 62 46 11) ou <strong>Revolut</strong> (@lesjuliettes3d).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. PIED DE PAGE                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal text-cream/80 py-10 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-serif text-lg font-bold text-white">Les Juliettes 3D</span>
+        <span class="text-cream/60 ml-2">© 2027 • Bijoux imprimés en 3D</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#boutique-4" onclick="setActiveNav('boutique-4')" class="hover:text-white transition">BOUTIQUE</a>
+        <a href="#catalogue" onclick="setActiveNav('catalogue')" class="hover:text-white transition">Catalogue</a>
+        <a href="#sur-mesure" onclick="setActiveNav('sur-mesure')" class="hover:text-white transition">Sur-Mesure</a>
+        <a href="mailto:lesjuliettes3d@gmail.com" class="hover:text-white transition">lesjuliettes3d@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. MODALE PRODUIT (GALERIE PHOTO, VUE 3D INTERACTIVE, 37 COULEURS)   -->
+  <!-- ===================================================================== -->
+  <div id="productModal" onclick="handleBackdropClick(event, 'productModal', closeProductModal)" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-cream rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-charcoal/15 shadow-2xl p-5 sm:p-7 relative animate-fade-up">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-charcoal/15 flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-white transition z-10" aria-label="Fermer">
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <!-- Colonne gauche : Aperçu Photo / 2ème Angle / 3D Interactive -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-2 bg-white p-1.5 rounded-full border border-charcoal/10">
+            <button id="tabPhotoBtn" onclick="switchModalTab('photo')" class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold bg-charcoal text-white transition">
+              📷 Vue Photo
+            </button>
+            <button id="tabAltPhotoBtn" onclick="switchModalTab('alt')" class="hidden flex-1 py-1.5 px-3 rounded-full text-xs font-semibold text-charcoal/75 hover:bg-sand transition">
+              🔄 2ème Angle
+            </button>
+            <button id="tab3DBtn" onclick="switchModalTab('3d')" class="flex-1 py-1.5 px-3 rounded-full text-xs font-semibold text-charcoal/75 hover:bg-sand transition">
+              🧊 Vue 3D Interactive
+            </button>
+          </div>
+
+          <!-- Zone visuelle -->
+          <div class="aspect-square rounded-2xl bg-white border border-charcoal/10 overflow-hidden relative flex items-center justify-center">
+            <div id="modalPhotoContainer" class="w-full h-full flex items-center justify-center p-4"></div>
+            <div id="modal3DContainer" class="hidden w-full h-full relative cursor-grab active:cursor-grabbing">
+              <div id="threeCanvasHolder" class="w-full h-full"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/75 text-white text-[10px]">
+                Glissez pour faire pivoter en 3D
+              </span>
+            </div>
+          </div>
+
+          <!-- Bouton charger sa vraie photo -->
+          <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-charcoal/10">
+            <span id="modalRefLabel" class="text-[11px] text-charcoal/70 font-medium">Photo d'atelier</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mintlight text-sage hover:bg-sage hover:text-white text-xs font-semibold transition">
+              <span>📷 Charger ma vraie photo</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="uploadRealPhotoForCurrent(this)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Détails & Personnalisation -->
+        <div class="md:col-span-6 space-y-4">
+          <div>
+            <span id="modalRibbon" class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-bold uppercase tracking-wider"></span>
+            <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1"></h3>
+            <p id="modalPrice" class="font-serif text-2xl font-bold text-terracotta mt-1"></p>
+          </div>
+
+          <p id="modalDesc" class="text-xs sm:text-sm text-charcoal/75 leading-relaxed"></p>
+
+          <!-- Choix des 37 couleurs -->
+          <div class="pt-2 border-t border-charcoal/10">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-charcoal">Coloris PLA (37 au choix) :</span>
+              <span id="modalSelectedColorName" class="text-xs font-semibold text-terracotta"></span>
+            </div>
+            <div id="modalColorSwatches" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-1"></div>
+          </div>
+
+          <!-- Choix des attaches -->
+          <div class="pt-2 border-t border-charcoal/10">
+            <span class="block text-xs font-bold text-charcoal mb-2">Gamme de porte-boucle d'oreille :</span>
+            <div id="modalHookOptions" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Quantité + Ajout panier -->
+          <div class="pt-3 flex items-center gap-3">
+            <div class="inline-flex items-center rounded-full bg-white border border-charcoal/15 px-2 py-1">
+              <button type="button" onclick="changeModalQty(-1)" class="w-7 h-7 rounded-full hover:bg-sand font-bold text-sm">-</button>
+              <span id="modalQty" class="px-3 text-sm font-bold">1</span>
+              <button type="button" onclick="changeModalQty(1)" class="w-7 h-7 rounded-full hover:bg-sand font-bold text-sm">+</button>
+            </div>
+            <button type="button" onclick="confirmModalAddToCart()" class="flex-1 py-3 px-5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-sm font-semibold shadow-md transition">
+              Ajouter au panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. MODALE AJOUT NOUVEAU MODÈLE PHOTO (4,00 €)                        -->
+  <!-- ===================================================================== -->
+  <div id="addPhotoModal" onclick="handleBackdropClick(event, 'addPhotoModal', closeAddPhotoModal)" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-lg w-full border border-charcoal/15 shadow-2xl p-6 relative animate-fade-up">
+      <button onclick="closeAddPhotoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-charcoal/15 flex items-center justify-center text-charcoal">✕</button>
+      <h3 class="font-serif text-2xl font-bold text-charcoal">Ajouter un modèle à 4,00 €</h3>
+      <p class="text-xs text-charcoal/70 mt-1 mb-4">Publiez une nouvelle paire avec 1 ou 2 photos, les 37 coloris et la vue 3D.</p>
+
+      <form onsubmit="handleAddUserPhotoProduct(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nom du modèle *</label>
+          <input type="text" id="newModelName" required placeholder="Ex : BO Goutte Dentelle Rose" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-charcoal/80 mb-1">Description</label>
+          <textarea id="newModelDesc" rows="2" placeholder="Boucles d'oreilles légères imprimées en 3D..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-charcoal/80 mb-1">Photos (1 ou 2 images) *</label>
+          <input type="file" id="newModelPhotos" accept="image/*" multiple required class="w-full text-xs text-charcoal file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-terracotta/15 file:text-terracotta file:font-semibold" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-xs font-bold text-terracotta">Tarif fixe : 4,00 € • 37 coloris + Vue 3D</span>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold">Publier dans BOUTIQUE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. TIROIR PANIER & TUNNEL DE PAIEMENT (PAYPAL / WERO / REVOLUT)      -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawer" onclick="handleBackdropClick(event, 'cartDrawer', closeCart)" class="fixed inset-0 z-50 hidden bg-charcoal/55 backdrop-blur-xs flex justify-end">
+    <div id="cartPanel" onclick="event.stopPropagation()" class="bg-cream w-full max-w-md h-full flex flex-col border-l border-charcoal/15 shadow-2xl">
+      <!-- En-tête panier -->
+      <div class="p-5 bg-white border-b border-charcoal/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">Votre Panier</h3>
+          <p id="freeShippingHint" class="text-xs text-sage font-medium mt-0.5">Livraison offerte dès 20,00 € d'achat</p>
+        </div>
+        <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-sand hover:bg-terracotta hover:text-white flex items-center justify-center text-charcoal transition" aria-label="Fermer le panier">
+          ✕
+        </button>
+      </div>
+
+      <!-- Liste articles + Paiements -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Récapitulatif & Choix du règlement -->
+        <div id="checkoutSection" class="hidden space-y-4 pt-4 border-t border-charcoal/15">
+          <div class="bg-white rounded-2xl p-4 border border-charcoal/10 space-y-2 text-sm">
+            <div class="flex justify-between text-charcoal/75">
+              <span>Sous-total articles</span>
+              <span id="cartSubtotal" class="font-semibold">0,00 €</span>
+            </div>
+            <div class="flex justify-between text-charcoal/75">
+              <span>Livraison lettre suivie</span>
+              <span id="cartShipping" class="font-semibold">1,50 €</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-charcoal/10">
+              <span>Total à régler</span>
+              <span id="cartTotal" class="text-terracotta">0,00 €</span>
+            </div>
+          </div>
+
+          <!-- 3 Moyens de paiement directs -->
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-charcoal/70">Choisissez votre moyen de paiement :</p>
+
+            <!-- 1. PayPal (lesjuliettes3d@gmail.com) -->
+            <div class="bg-white rounded-2xl p-4 border border-[#0070BA]/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-[#003087]">PayPal</span>
+                <span class="text-[11px] text-charcoal/60">lesjuliettes3d@gmail.com</span>
+              </div>
+              <a
+                id="paypalPayLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="return validatePayPalCheckout(event)"
+                class="block w-full py-2.5 px-4 rounded-xl bg-[#0070BA] hover:bg-[#005EA6] text-white text-center text-xs sm:text-sm font-semibold transition shadow-xs"
+              >
+                Payer avec PayPal (<span id="paypalBtnAmount">0,00 €</span>)
+              </a>
+            </div>
+
+            <!-- 2. Wero (06 88 62 46 11) -->
+            <div class="bg-white rounded-2xl p-4 border border-sage/35 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-sage">Wero • Virement instantané</span>
+                <span class="px-2 py-0.5 rounded-full bg-mintlight text-sage text-[10px] font-bold">Sans frais</span>
+              </div>
+              <p class="text-xs text-charcoal/75">
+                Envoyez <strong id="weroAmountText" class="text-charcoal">0,00 €</strong> via votre application bancaire Wero au numéro :
+              </p>
+              <div class="flex items-center justify-between gap-2 bg-cream px-3 py-2 rounded-xl border border-charcoal/10">
+                <span class="font-mono font-bold text-sm text-charcoal">06 88 62 46 11</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="copyTextValue('0688624611', 'Numéro Wero copié !')" class="px-2.5 py-1 rounded-lg bg-white border border-charcoal/15 text-[11px] font-semibold hover:bg-sand">
+                    Copier N°
+                  </button>
+                  <button type="button" onclick="copyCurrentTotal()" class="px-2.5 py-1 rounded-lg bg-sage text-white text-[11px] font-semibold">
+                    Copier €
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Revolut (@lesjuliettes3d) -->
+            <div class="bg-white rounded-2xl p-4 border border-charcoal/20 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-charcoal">Revolut</span>
+                <span class="font-mono text-xs font-semibold text-charcoal/70">@lesjuliettes3d</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  id="revolutPayLink"
+                  href="https://revolut.me/lesjuliettes3d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-charcoal hover:bg-charcoal/90 text-white text-center text-xs sm:text-sm font-semibold transition"
+                >
+                  Payer via Revolut (<span id="revolutBtnAmount">0,00 €</span>)
+                </a>
+                <button type="button" onclick="copyTextValue('@lesjuliettes3d', 'Revtag @lesjuliettes3d copié !')" class="py-2.5 px-3 rounded-xl bg-sand hover:bg-charcoal/10 text-xs font-semibold text-charcoal">
+                  Copier Tag
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-charcoal text-cream text-xs sm:text-sm font-medium shadow-xl"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT COMPLET DE L'APPLICATION                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Nuancier officiel des 37 couleurs PLA de Les Juliettes 3D (Collection 2027)
+    const PLA_COLORS = [
+      { name: "Blanc", hex: "#FFFFFF" },
+      { name: "Noir", hex: "#1C1C1E" },
+      { name: "Bicolore noir et blanc", hex: "#1C1C1E", secondaryHex: "#FFFFFF" },
+      { name: "Bleu", hex: "#1D4ED8" },
+      { name: "Bleu glacé", hex: "#93C5FD" },
+      { name: "Bleu foncé moucheté", hex: "#172554", secondaryHex: "#94A3B8" },
+      { name: "Rouge", hex: "#DC2626" },
+      { name: "Bordeaux", hex: "#7F1D1D" },
+      { name: "Vert foncé", hex: "#14532D" },
+      { name: "Vert bleu", hex: "#0D9488" },
+      { name: "Orange", hex: "#F97316" },
+      { name: "Orange translucide", hex: "#FB923C" },
+      { name: "Rose", hex: "#F472B6" },
+      { name: "Rose translucide", hex: "#FBCFE8" },
+      { name: "Transparent", hex: "#E2E8F0" },
+      { name: "Translucide moucheté rose et bleu", hex: "#F9A8D4", secondaryHex: "#60A5FA" },
+      { name: "Orange rosé", hex: "#FB7185" },
+      { name: "Bicolore noir et bleu", hex: "#1C1C1E", secondaryHex: "#2563EB" },
+      { name: "Marron chocolat", hex: "#451A03" },
+      { name: "Violet", hex: "#7C3AED" },
+      { name: "Violet translucide", hex: "#C4B5FD" },
+      { name: "Marbre", hex: "#E7E5E4", secondaryHex: "#78716C" },
+      { name: "Beige", hex: "#F5F5DC" },
+      { name: "Sable", hex: "#E6D8B8" },
+      { name: "Bicolore rose et bleu", hex: "#EC4899", secondaryHex: "#3B82F6" },
+      { name: "Bicolore vert et rose", hex: "#10B981", secondaryHex: "#F43F5E" },
+      { name: "Gris", hex: "#9CA3AF" },
+      { name: "Gris bleuté", hex: "#64748B" },
+      { name: "Rose brillant", hex: "#FF66B2" },
+      { name: "Doré soyeux", hex: "#D4AF37" },
+      { name: "Argenté métallisé", hex: "#CBD5E1" },
+      { name: "Vert sauge", hex: "#5A7263" },
+      { name: "Jaune soleil", hex: "#FACC15" },
+      { name: "Turquoise lagon", hex: "#06B6D4" },
+      { name: "Lilas pastel", hex: "#DDD6FE" },
+      { name: "Terracotta", hex: "#C86D51" },
+      { name: "Bleu marine étoilé", hex: "#1E1B4B", secondaryHex: "#E0E7FF" }
+    ];
+
+    function getSwatchStyle(c) {
+      if (c && c.secondaryHex) {
+        return `background: linear-gradient(135deg, ${c.hex} 50%, ${c.secondaryHex} 50%);`;
+      }
+      return `background-color: ${(c && c.hex) || '#C86D51'};`;
+    }
+
+    const DEFAULT_HOOKS = [
+      { name: "Dorée", hex: "#D4AF37" },
+      { name: "Argentée", hex: "#CBD5E1" }
+    ];
+
+    // 2. Les 10 créations de la section BOUTIQUE (4,00 €)
+    const BOUTIQUE_4_PRODUCTS = [
+      {
+        id: "b4-1",
+        name: "BO Goutte Ondes Ajourées",
+        refPhoto: "IMG_6826",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-goutte-ondes",
+        defaultColor: "Orange rosé",
+        defaultHook: "Argentée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Boucle d'oreille pendante en forme de goutte parcourue de stries ondulées ajourées. Ultra-légère et personnalisable en 37 teintes PLA.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-2",
+        name: "BO Double Goutte & Pastille",
+        refPhoto: "IMG_6827",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-double-goutte",
+        defaultColor: "Orange rosé",
+        defaultHook: "Argentée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Modèle articulé composé d'une pastille ronde suspendue à une double goutte concentrique texturée.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-3",
+        name: "BO Colibri en Vol",
+        refPhoto: "IMG_6828",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-colibri",
+        defaultColor: "Orange rosé",
+        defaultHook: "Argentée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Silhouette délicate d'un colibri déployant ses ailes au cœur d'une goutte ajourée.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-4",
+        name: "BO Tourbillon d'Ondes",
+        refPhoto: "IMG_6829",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Médaillon circulaire ajouré de vagues parallèles graphiques, monté sur crochet fin.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-5",
+        name: "BO Aile de Papillon Dentelle",
+        refPhoto: "IMG_6830",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-aile-papillon",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Aile de papillon monarque finement nervurée et ajourée en impression 3D haute précision.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-6",
+        name: "BO Fleur Plissée Origami",
+        refPhoto: "IMG_6831",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-fleur-plissee",
+        defaultColor: "Gris bleuté",
+        defaultHook: "Dorée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Fleur à cinq pétales striés façon origami plissé, offrant un jeu de lumière subtil à chaque mouvement.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-7",
+        name: "BO Rameau Feuillage",
+        refPhoto: "IMG_6832",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-rameau-feuilles",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Branche végétale élancée aux folioles délicatement texturées pour une allure naturelle et bohème.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-8",
+        name: "BO Silhouette Arabesque",
+        refPhoto: "IMG_6833",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Design sculptural symétrique aux courbes entrelacées inspirées d'une silhouette stylisée.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-9",
+        name: "BO Créoles Fleur Douce",
+        refPhoto: "IMG_6834",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Gris bleuté",
+        defaultHook: "Argentée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Créoles fines ornées d'un pendentif fleur à cinq pétales arrondis au relief texturé.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "b4-10",
+        name: "BO Disque Motif Léopard",
+        refPhoto: "IMG_6839",
+        price: 4.00,
+        category: "boutique4",
+        shapeKey: "b4-disque-leopard",
+        defaultColor: "Sable",
+        defaultHook: "Argentée",
+        ribbon: "BOUTIQUE 4€",
+        desc: "Disque ajouré excentré au motif léopard bicolore imprimé directement dans la matière.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      }
+    ];
+
+    // 3. Catalogue Complet (Collection 2027)
+    const CATALOG_PRODUCTS = [
+      {
+        id: "cat-1",
+        name: "BO Feuille Monstera Ajourée",
+        price: 5.00,
+        category: "boucles",
+        shapeKey: "monstera",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "Best-seller",
+        desc: "Feuille tropicale Monstera finement ajourée et ultra-légère (2g), personnalisable parmi 37 teintes PLA.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-2",
+        name: "BO Arbre de Vie Céleste",
+        price: 5.50,
+        category: "boucles",
+        shapeKey: "arbre",
+        defaultColor: "Doré soyeux",
+        defaultHook: "Dorée",
+        ribbon: "Artisanal",
+        desc: "Médaillon Arbre de Vie aux branches délicates en relief, monté sur crochet en acier inoxydable.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-3",
+        name: "BO Dentelle Goutte Royale",
+        price: 5.00,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "Signature",
+        desc: "Le modèle emblématique du logo Les Juliettes 3D : rosace dentelle ajourée au fini soyeux.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-4",
+        name: "BO Arcs Géométriques",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "arcs",
+        defaultColor: "Terracotta",
+        defaultHook: "Dorée",
+        ribbon: "Moderne",
+        desc: "Double arche minimaliste à l'esprit graphique et contemporain, légère à porter toute la journée.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-5",
+        name: "BO Hexagone Feuillage",
+        price: 5.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Vert sauge",
+        defaultHook: "Argentée",
+        ribbon: "Nature",
+        desc: "Cadre hexagonal géométrique traversé d'un délicat rameau végétal ajouré.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-6",
+        name: "BO Galet Organique",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "galet",
+        defaultColor: "Marbre",
+        defaultHook: "Dorée",
+        ribbon: "Douceur",
+        desc: "Forme galet asymétrique aux courbes douces, idéale avec nos filaments marbrés ou pastel.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-7",
+        name: "Pampilles Gouttes Modulables",
+        price: 3.50,
+        category: "pampilles",
+        shapeKey: "pampille-goutte",
+        defaultColor: "Rose brillant",
+        defaultHook: "Dorée",
+        ribbon: "Modulable",
+        desc: "Paire de pampilles interchangeables à glisser sur vos créoles pour changer de couleur au gré de vos tenues.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-8",
+        name: "Pampilles Fleurs Pastel",
+        price: 3.50,
+        category: "pampilles",
+        shapeKey: "pampille-fleur",
+        defaultColor: "Lilas pastel",
+        defaultHook: "Argentée",
+        ribbon: "Modulable",
+        desc: "Duo de pampilles fleuries ajourées compatibles avec toutes les créoles fines.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "noel-1",
+        name: "Boucles d'oreilles Étoile de Noël rouge",
+        price: 4.00,
+        category: "noel",
+        shapeKey: "noel-etoile",
+        defaultColor: "Rouge",
+        defaultHook: "Clips dorés",
+        ribbon: "Édition du moment",
+        desc: "Paire de boucles d'oreilles pendantes en forme d'étoile ajourée rouge avec attaches clips dorées.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Clips dorés", hex: "#D4C361" }, { name: "Crochets argentés", hex: "#DFDFDF" }]
+      },
+      {
+        id: "noel-2",
+        name: "Boucles d'oreilles Bonnet de Père Noël",
+        price: 4.00,
+        category: "noel",
+        shapeKey: "noel-bonnet",
+        defaultColor: "Rouge",
+        defaultHook: "Crochets argentés",
+        ribbon: "Édition du moment",
+        desc: "Paire de boucles d'oreilles pendantes en forme de bonnet de Père Noël rouge à bordure et pompon blancs.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Crochets argentés", hex: "#DFDFDF" }, { name: "Crochets dorés", hex: "#D4C361" }]
+      },
+      {
+        id: "noel-3",
+        name: "Boucles d'oreilles Sapin de Noël vert",
+        price: 4.00,
+        category: "noel",
+        shapeKey: "noel-sapin",
+        defaultColor: "Vert foncé",
+        defaultHook: "Clips dorés",
+        ribbon: "Édition du moment",
+        desc: "Paire de boucles d'oreilles pendantes en forme de sapin de Noël vert ajouré à motifs arabesques.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Clips dorés", hex: "#D4C361" }, { name: "Crochets argentés", hex: "#DFDFDF" }]
+      },
+      {
+        id: "noel-4",
+        name: "Boucles d'oreilles Fleur de Poinsettia",
+        price: 4.00,
+        category: "noel",
+        shapeKey: "noel-poinsettia",
+        defaultColor: "Rouge",
+        defaultHook: "Clips dorés",
+        ribbon: "Édition du moment",
+        desc: "Paire de boucles d'oreilles pendantes en forme de fleur de poinsettia rouge à feuillage vert.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Clips dorés", hex: "#D4C361" }, { name: "Crochets argentés", hex: "#DFDFDF" }]
+      },
+      {
+        id: "cat-14",
+        name: "BO Goutte 3D Sculptée Vert Émeraude",
+        refPhotos: "IMG_6757 & IMG_6758",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        altShapeKey: "cat-goutte-3d-side",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "2 Angles • 3D",
+        desc: "Boucles d'oreilles sculpturales en volume creux à lamelles ajourées façon ruban plié en 3D (vue de face sur présentoir et vue de profil révélant sa boucle aérienne). Finition vert émeraude scintillant avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-15",
+        name: "BO Goutte 3D Sculptée Corail & Or Irisé",
+        refPhotos: "IMG_6759 & IMG_6760",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        altShapeKey: "cat-goutte-3d-side",
+        defaultColor: "Orange rosé",
+        defaultHook: "Argentée",
+        ribbon: "2 Angles • 3D",
+        desc: "Architecture géométrique souple en goutte 3D ajourée au dégradé bicolore pêche, corail et doré soyeux. Ultra-légère avec un superbe relief sous tous les angles.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-16",
+        name: "BO Grande Fleur Rayonnante Ambre Doré",
+        refPhotos: "IMG_6761 & IMG_6763",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-fleur-rayons-front",
+        altShapeKey: "cat-fleur-rayons-pair",
+        defaultColor: "Orange",
+        defaultHook: "Argentée",
+        ribbon: "2 Angles • Fleur",
+        desc: "Fleur grand format à six pétales festonnés et finement striés de rayons translucides ambre doré et cuivre (vue portée sur présentoir et vue de la paire complète).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-17",
+        name: "BO Goutte 3D Sculptée Lagon Turquoise",
+        refPhotos: "IMG_6764 & IMG_6765",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        altShapeKey: "cat-goutte-3d-side",
+        defaultColor: "Bleu glacé",
+        defaultHook: "Dorée",
+        ribbon: "2 Angles • 3D",
+        desc: "Goutte architecturale en 3D ajourée aux reflets bleu lagon et turquoise métallisé, sublimée par des crochets dorés. Vue de face et de profil mettant en valeur son volume creux.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-18",
+        name: "BO Grande Fleur Rayonnante Noir Holographique",
+        refPhotos: "IMG_6766 & IMG_6767",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-fleur-rayons-front",
+        altShapeKey: "cat-fleur-rayons-pair",
+        defaultColor: "Noir",
+        defaultHook: "Argentée",
+        ribbon: "2 Angles • Fleur",
+        desc: "Fleur ajourée à six pétales rayonnants d'un noir profond aux reflets prismatiques irisés (bleu, émeraude et violet selon la lumière), montée sur crochets argentés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-19",
+        name: "BO Étoile de mer argentée",
+        refPhotos: "IMG_6779",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "cat-etoile-mer-argentee",
+        defaultColor: "Gris",
+        defaultHook: "Dorée",
+        ribbon: "Nouveau • 3D",
+        desc: "Boucles d'oreilles pendantes en forme d'étoile de mer sculptée aux cinq branches nervurées en relief et ajourées façon origami plissé. Reflets gris argenté métallisé sublimés par des crochets dorés (personnalisable en 37 teintes PLA).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      }
+    ];
+
+    // État applicatif
+    let customBoutiqueProducts = [];
+    let uploadedRealPhotos = {};
+    let cart = [];
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentModalProduct = null;
+    let modalSelectedColor = PLA_COLORS[0];
+    let modalSelectedHook = DEFAULT_HOOKS[0];
+    let modalQty = 1;
+    let modalTab = "photo";
+
+    // Variables Three.js
+    let threeScene = null;
+    let threeCamera = null;
+    let threeRenderer = null;
+    let threeEarringGroup = null;
+    let threeAnimId = null;
+    let isDragging3D = false;
+    let prevMouse3D = { x: 0, y: 0 };
+
+    try {
+      const savedPhotos = localStorage.getItem("lj3d_real_photos");
+      if (savedPhotos) uploadedRealPhotos = JSON.parse(savedPhotos);
+    } catch (e) {
+      uploadedRealPhotos = {};
+    }
+
+    function getAllProducts() {
+      return [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS];
+    }
+
+    function findProductById(id) {
+      return getAllProducts().find(p => p.id === id);
+    }
+
+    function formatPrice(val) {
+      return val.toFixed(2).replace(".", ",") + " €";
+    }
+
+    // Navigation active en vert très clair
+    function setActiveNav(sectionId) {
+      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(el => {
+        if (el.getAttribute("data-nav") === sectionId) {
+          el.classList.add("nav-active-mint");
+        } else {
+          el.classList.remove("nav-active-mint");
+        }
+      });
+    }
+
+    // Rendu SVG vectoriel fidèle selon la forme et la couleur choisie
+    function renderProductSVG(shapeKey, colorObj, hookObj) {
+      const fill = (colorObj && colorObj.hex) || "#C86D51";
+      const fill2 = (colorObj && colorObj.secondaryHex) || fill;
+      const hookColor = (hookObj && hookObj.hex) || "#D4AF37";
+      const gradId = "g_" + Math.random().toString(36).slice(2, 8);
+
+      let innerShape = "";
+      if (shapeKey === "b4-colibri") {
+        innerShape = `
+          <path d="M100 48 C68 82 62 122 72 148 C82 170 118 170 128 148 C138 122 132 82 100 48 Z" fill="none" stroke="url(#${gradId})" stroke-width="6"/>
+          <path d="M84 112 Q100 96 118 106 Q110 122 96 126 Z" fill="url(#${gradId})"/>
+          <path d="M98 104 L124 84 L108 108 Z" fill="url(#${gradId})"/>
+          <path d="M84 112 L70 108 L83 116 Z" fill="url(#${gradId})"/>
+        `;
+      } else if (shapeKey === "b4-double-goutte") {
+        innerShape = `
+          <circle cx="100" cy="54" r="11" fill="url(#${gradId})"/>
+          <line x1="100" y1="65" x2="100" y2="75" stroke="${hookColor}" stroke-width="2.5"/>
+          <path d="M100 75 C72 104 68 136 76 156 C84 174 116 174 124 156 C132 136 128 104 100 75 Z" fill="none" stroke="url(#${gradId})" stroke-width="6"/>
+          <path d="M100 94 C84 112 82 132 87 144 C92 155 108 155 113 144 C118 132 116 112 100 94 Z" fill="none" stroke="url(#${gradId})" stroke-width="4.5"/>
+        `;
+      } else if (shapeKey === "b4-tourbillon-ondes") {
+        innerShape = `
+          <circle cx="100" cy="108" r="54" fill="none" stroke="url(#${gradId})" stroke-width="6"/>
+          <path d="M52 92 Q80 78 100 92 T148 92 M48 108 Q80 94 100 108 T152 108 M52 124 Q80 110 100 124 T148 124 M64 140 Q88 128 100 140 T136 140" fill="none" stroke="url(#${gradId})" stroke-width="4" stroke-linecap="round"/>
+        `;
+      } else if (shapeKey === "b4-aile-papillon") {
+        innerShape = `
+          <path d="M76 48 C118 52 146 82 134 112 C146 130 134 162 98 164 C76 164 68 132 76 48 Z" fill="none" stroke="url(#${gradId})" stroke-width="6"/>
+          <path d="M76 74 L126 84 M76 96 L130 108 M76 118 L126 134 M76 138 L108 156" stroke="url(#${gradId})" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else if (shapeKey === "b4-fleur-plissee" || shapeKey === "cat-fleur-rayons-front" || shapeKey === "cat-fleur-rayons-pair") {
+        innerShape = `
+          <g transform="translate(100,108)">
+            ${[0,60,120,180,240,300].map(a => `
+              <g transform="rotate(${a})">
+                <path d="M0 -10 C-16 -24 -22 -52 0 -56 C22 -52 16 -24 0 -10 Z" fill="none" stroke="url(#${gradId})" stroke-width="3.5"/>
+                <line x1="0" y1="-12" x2="0" y2="-54" stroke="url(#${gradId})" stroke-width="1.8"/>
+                <line x1="-4" y1="-14" x2="-9" y2="-50" stroke="url(#${gradId})" stroke-width="1.5"/>
+                <line x1="4" y1="-14" x2="9" y2="-50" stroke="url(#${gradId})" stroke-width="1.5"/>
+              </g>
+            `).join("")}
+            <circle cx="0" cy="0" r="9" fill="url(#${gradId})"/>
+          </g>
+        `;
+      } else if (shapeKey === "b4-rameau-feuilles") {
+        innerShape = `
+          <path d="M100 46 Q96 108 102 166" fill="none" stroke="url(#${gradId})" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="70" rx="14" ry="6" transform="rotate(-28 82 70)" fill="url(#${gradId})"/>
+          <ellipse cx="118" cy="82" rx="14" ry="6" transform="rotate(28 118 82)" fill="url(#${gradId})"/>
+          <ellipse cx="80" cy="104" rx="15" ry="6" transform="rotate(-28 80 104)" fill="url(#${gradId})"/>
+          <ellipse cx="120" cy="116" rx="15" ry="6" transform="rotate(28 120 116)" fill="url(#${gradId})"/>
+          <ellipse cx="84" cy="138" rx="13" ry="5.5" transform="rotate(-28 84 138)" fill="url(#${gradId})"/>
+          <ellipse cx="116" cy="148" rx="13" ry="5.5" transform="rotate(28 116 148)" fill="url(#${gradId})"/>
+        `;
+      } else if (shapeKey === "b4-silhouette-arabesque") {
+        innerShape = `
+          <path d="M100 46 C62 66 62 96 100 108 C138 120 138 152 100 168 C62 152 62 120 100 108 C138 96 138 66 100 46 Z" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+          <circle cx="100" cy="76" r="11" fill="none" stroke="url(#${gradId})" stroke-width="4.5"/>
+        `;
+      } else if (shapeKey === "b4-creole-fleur") {
+        innerShape = `
+          <circle cx="100" cy="78" r="24" fill="none" stroke="${hookColor}" stroke-width="3.5"/>
+          <g transform="translate(100,126)">
+            ${[0,72,144,216,288].map(a => `<circle cx="${Math.cos(a*Math.PI/180)*18}" cy="${Math.sin(a*Math.PI/180)*18}" r="13" fill="url(#${gradId})"/>`).join("")}
+            <circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+          </g>
+        `;
+      } else if (shapeKey === "b4-disque-leopard") {
+        innerShape = `
+          <circle cx="100" cy="108" r="52" fill="url(#${gradId})"/>
+          <circle cx="100" cy="86" r="20" fill="#FAF7F2"/>
+          <circle cx="72" cy="118" r="5" fill="#1C1C1E"/>
+          <circle cx="128" cy="116" r="5.5" fill="#1C1C1E"/>
+          <circle cx="92" cy="142" r="5" fill="#1C1C1E"/>
+          <circle cx="114" cy="138" r="4.5" fill="#FB7185"/>
+          <circle cx="78" cy="136" r="4" fill="#FB7185"/>
+        `;
+      } else if (shapeKey === "cat-goutte-3d-front") {
+        innerShape = `
+          <path d="M100 46 L72 158 L128 158 Z" fill="none" stroke="url(#${gradId})" stroke-width="5" stroke-linejoin="round"/>
+          ${[64,78,92,106,120,134,148].map((y, idx) => {
+            const w = 12 + idx * 5.5;
+            return `<rect x="${100 - w}" y="${y}" width="${w*2}" height="7" rx="3" fill="none" stroke="url(#${gradId})" stroke-width="3.5"/>`;
+          }).join("")}
+        `;
+      } else if (shapeKey === "cat-goutte-3d-side") {
+        innerShape = `
+          <path d="M100 46 C62 84 62 146 100 162 C138 146 138 84 100 46 Z" fill="none" stroke="url(#${gradId})" stroke-width="8" stroke-dasharray="10 5"/>
+        `;
+      } else if (shapeKey === "cat-etoile-mer-argentee") {
+        innerShape = `
+          <g transform="translate(100,110)">
+            ${[0,72,144,216,288].map(a => `
+              <g transform="rotate(${a})">
+                <path d="M-12 -10 L0 -58 L12 -10 Z" fill="none" stroke="url(#${gradId})" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="-8" y1="-22" x2="8" y2="-22" stroke="url(#${gradId})" stroke-width="2.5"/>
+                <line x1="-6" y1="-32" x2="6" y2="-32" stroke="url(#${gradId})" stroke-width="2.5"/>
+                <line x1="-4" y1="-42" x2="4" y2="-42" stroke="url(#${gradId})" stroke-width="2.5"/>
+              </g>
+            `).join("")}
+            <circle cx="0" cy="0" r="9" fill="#FAF7F2" stroke="url(#${gradId})" stroke-width="3"/>
+          </g>
+        `;
+      } else if (shapeKey === "noel-etoile") {
+        innerShape = `
+          <polygon points="100,46 115,84 156,86 124,112 135,152 100,129 65,152 76,112 44,86 85,84" fill="none" stroke="url(#${gradId})" stroke-width="6" stroke-linejoin="round"/>
+          <polygon points="100,66 109,90 134,92 115,108 121,132 100,118 79,132 85,108 66,92 91,90" fill="none" stroke="url(#${gradId})" stroke-width="3"/>
+        `;
+      } else if (shapeKey === "noel-bonnet") {
+        innerShape = `
+          <path d="M68 134 Q82 62 128 66 Q116 96 132 134 Z" fill="url(#${gradId})"/>
+          <rect x="62" y="128" width="76" height="16" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <circle cx="134" cy="70" r="11" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        `;
+      } else if (shapeKey === "noel-sapin") {
+        innerShape = `
+          <polygon points="100,46 64,148 136,148" fill="none" stroke="url(#${gradId})" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M84 88 Q100 78 116 88 M76 114 Q100 102 124 114 M70 136 Q100 124 130 136" fill="none" stroke="url(#${gradId})" stroke-width="4" stroke-linecap="round"/>
+          <rect x="93" y="148" width="14" height="14" rx="2" fill="#78350F"/>
+        `;
+      } else if (shapeKey === "noel-poinsettia") {
+        innerShape = `
+          <g transform="translate(100,108)">
+            ${[0,60,120,180,240,300].map(a => `<ellipse cx="0" cy="-30" rx="12" ry="26" transform="rotate(${a})" fill="url(#${gradId})" opacity="0.9"/>`).join("")}
+            <circle cx="0" cy="0" r="8" fill="#FACC15"/>
+          </g>
+        `;
+      } else {
+        // Goutte ondes / dentelle / géométrique par défaut
+        innerShape = `
+          <path d="M100 46 C68 82 62 122 72 148 C82 170 118 170 128 148 C138 122 132 82 100 46 Z" fill="none" stroke="url(#${gradId})" stroke-width="6.5"/>
+          <path d="M86 72 Q102 108 84 156 M100 58 Q116 108 100 162 M114 72 Q128 108 116 156" fill="none" stroke="url(#${gradId})" stroke-width="3.8" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 200 190" class="w-full h-full max-h-56">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${fill}" />
+              <stop offset="100%" stop-color="${fill2}" />
+            </linearGradient>
+          </defs>
+          <!-- Crochet d'attache -->
+          <path d="M96 16 C96 8, 106 8, 106 20 L106 36" fill="none" stroke="${hookColor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="40" r="4.5" fill="none" stroke="${hookColor}" stroke-width="2.5"/>
+          ${innerShape}
+        </svg>
+      `;
+    }
+
+    function renderProductVisual(product, colorObj, hookObj, useAlt = false) {
+      const photos = uploadedRealPhotos[product.id] || product.userPhotos || [];
+      if (photos.length > 0) {
+        const src = useAlt && photos[1] ? photos[1] : photos[0];
+        return `<img src="${src}" alt="${product.name}" class="w-full h-full object-cover" />`;
+      }
+      const key = useAlt && product.altShapeKey ? product.altShapeKey : product.shapeKey;
+      return renderProductSVG(key, colorObj, hookObj);
+    }
+
+    function renderPalettePreview() {
+      const container = document.getElementById("palettePreview");
+      if (!container) return;
+      container.innerHTML = PLA_COLORS.map(c => `
+        <span title="${c.name}" class="w-4 h-4 rounded-full border border-charcoal/20 shadow-2xs" style="${getSwatchStyle(c)}"></span>
+      `).join("");
+    }
+
+    // Rendu de la section BOUTIQUE (4,00 €)
+    function renderBoutique4() {
+      const grid = document.getElementById("boutique4Grid");
+      if (!grid) return;
+      const items = [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS];
+
+      grid.innerHTML = items.map(p => {
+        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+        const defHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
+        const hasRealPhoto = (uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 0) || (p.userPhotos && p.userPhotos.length > 0);
+
+        return `
+          <article class="bg-cream/60 rounded-3xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-lg transition group">
+            <div>
+              <div class="relative aspect-square bg-white flex items-center justify-center p-4 overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
+                ${renderProductVisual(p, defColor, defHook, false)}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/85 text-white text-[10px] font-bold uppercase tracking-wider">
+                  ${p.ribbon || "BOUTIQUE 4€"}
+                </span>
+                <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', '3d')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 hover:bg-terracotta hover:text-white text-charcoal border border-charcoal/15 text-[11px] font-bold shadow-xs transition">
+                  🧊 3D
+                </button>
+                <label onclick="event.stopPropagation()" class="absolute bottom-2.5 left-2.5 cursor-pointer px-2.5 py-1 rounded-full bg-white/95 hover:bg-mintlight text-charcoal border border-charcoal/15 text-[10px] font-semibold shadow-2xs transition">
+                  <span>${hasRealPhoto ? "📷 Changer photo" : "📷 Vraie photo" + (p.refPhoto ? " (" + p.refPhoto + ")" : "")}</span>
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="uploadRealPhotoById('${p.id}', this)" />
+                </label>
+              </div>
+
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta" onclick="openProductModal('${p.id}', 'photo')">
+                    ${p.name}
+                  </h3>
+                  <span class="font-serif text-xl font-bold text-terracotta shrink-0">${formatPrice(p.price)}</span>
+                </div>
+                <p class="text-xs text-charcoal/70 mt-1.5 line-clamp-2">${p.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 space-y-3 pt-2 border-t border-charcoal/10">
+              <div class="flex items-center justify-between text-[11px] text-charcoal/70">
+                <span>37 coloris PLA au choix</span>
+                <span>Doré ou Argenté</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openProductModal('${p.id}', 'photo')" class="py-2.5 px-3 rounded-full bg-white hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition">
+                  Personnaliser
+                </button>
+                <button onclick="quickAdd('${p.id}')" class="py-2.5 px-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold transition">
+                  + Panier 4 €
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Rendu du Catalogue Complet
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      if (!grid) return;
+
+      const filtered = CATALOG_PRODUCTS.filter(p => {
+        if (p.category === "noel") return false;
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-charcoal/10 text-sm text-charcoal/70">Aucun modèle ne correspond à votre recherche.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+        const defHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
+        const hasAlt = Boolean(p.altShapeKey || (uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 1));
+
+        return `
+          <article class="bg-white rounded-3xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="relative aspect-square bg-sand/35 flex items-center justify-center p-4 overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
+                ${renderProductVisual(p, defColor, defHook, false)}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-charcoal border border-charcoal/10 text-[10px] font-bold uppercase tracking-wider">
+                  ${p.ribbon || "Collection 2027"}
+                </span>
+                <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', '3d')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 hover:bg-terracotta hover:text-white text-charcoal border border-charcoal/15 text-[11px] font-bold shadow-xs transition">
+                  🧊 3D
+                </button>
+                <label onclick="event.stopPropagation()" class="absolute bottom-2.5 left-2.5 cursor-pointer px-2.5 py-1 rounded-full bg-white/95 hover:bg-mintlight text-charcoal border border-charcoal/15 text-[10px] font-semibold shadow-2xs transition">
+                  <span>📷 Vraie photo${p.refPhotos ? " (" + p.refPhotos + ")" : ""}</span>
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="uploadRealPhotoById('${p.id}', this)" />
+                </label>
+                ${hasAlt ? `<button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', 'alt')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[10px] font-semibold">2 angles</button>` : ""}
+              </div>
+
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta" onclick="openProductModal('${p.id}', 'photo')">
+                    ${p.name}
+                  </h3>
+                  <span class="font-serif text-xl font-bold text-terracotta shrink-0">${formatPrice(p.price)}</span>
+                </div>
+                <p class="text-xs text-charcoal/70 mt-1.5 line-clamp-2">${p.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-charcoal/10 grid grid-cols-2 gap-2">
+              <button onclick="openProductModal('${p.id}', 'photo')" class="py-2.5 px-3 rounded-full bg-cream hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition">
+                Choisir & Voir
+              </button>
+              <button onclick="quickAdd('${p.id}')" class="py-2.5 px-3 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition">
+                + Ajouter
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Rendu Édition du moment (4 €)
+    function renderChristmasSection() {
+      const grid = document.getElementById("christmasGrid");
+      if (!grid) return;
+      const items = CATALOG_PRODUCTS.filter(p => p.category === "noel");
+
+      grid.innerHTML = items.map(p => {
+        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+        const defHook = p.hooks[0];
+        return `
+          <article class="bg-white rounded-3xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative aspect-square bg-cream flex items-center justify-center p-4 cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
+                ${renderProductVisual(p, defColor, defHook, false)}
+                <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', '3d')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white border border-charcoal/15 text-[11px] font-bold hover:bg-terracotta hover:text-white transition">
+                  🧊 3D
+                </button>
+              </div>
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-lg font-bold text-charcoal leading-snug">${p.name}</h3>
+                  <span class="font-serif text-lg font-bold text-terracotta shrink-0">4,00 €</span>
+                </div>
+                <p class="text-xs text-charcoal/70 mt-1 line-clamp-2">${p.desc}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-charcoal/10 flex gap-2">
+              <button onclick="openProductModal('${p.id}', 'photo')" class="flex-1 py-2 px-3 rounded-full bg-cream hover:bg-sand text-xs font-semibold border border-charcoal/15">Options</button>
+              <button onclick="quickAdd('${p.id}')" class="flex-1 py-2 px-3 rounded-full bg-terracotta text-white text-xs font-semibold">+ Panier</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.classList.add("bg-charcoal", "text-white");
+          btn.classList.remove("bg-white", "text-charcoal/80");
+        } else {
+          btn.classList.remove("bg-charcoal", "text-white");
+          btn.classList.add("bg-white", "text-charcoal/80");
+        }
+      });
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderCatalog();
+    }
+
+    // Chargement direct de vraies photos depuis le disque
+    function uploadRealPhotoById(productId, inputEl) {
+      const files = Array.from(inputEl.files || []).slice(0, 2);
+      if (files.length === 0) return;
+      Promise.all(files.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      }))).then(dataUrls => {
+        uploadedRealPhotos[productId] = dataUrls;
+        try {
+          localStorage.setItem("lj3d_real_photos", JSON.stringify(uploadedRealPhotos));
+        } catch (err) {
+          // Ignore quota error if image is very large
+        }
+        renderBoutique4();
+        renderCatalog();
+        renderChristmasSection();
+        if (currentModalProduct && currentModalProduct.id === productId) {
+          updateModalVisual();
+        }
+        showToast("Vraie photo enregistrée sur le modèle !");
+      });
+    }
+
+    function uploadRealPhotoForCurrent(inputEl) {
+      if (!currentModalProduct) return;
+      uploadRealPhotoById(currentModalProduct.id, inputEl);
+    }
+
+    // Modale Produit + Vue 3D Interactive
+    function openProductModal(productId, initialTab = "photo") {
+      const p = findProductById(productId);
+      if (!p) return;
+      currentModalProduct = p;
+      modalSelectedColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+      modalSelectedHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
+      modalQty = 1;
+      modalTab = initialTab;
+
+      document.getElementById("modalRibbon").textContent = p.ribbon || "Collection 2027";
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = formatPrice(p.price);
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalQty").textContent = "1";
+      document.getElementById("modalRefLabel").textContent = p.refPhoto ? `Réf. photo : ${p.refPhoto}` : (p.refPhotos ? `Réf. photos : ${p.refPhotos}` : "Création Les Juliettes 3D");
+
+      const hasAlt = Boolean(p.altShapeKey || (uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 1));
+      const altBtn = document.getElementById("tabAltPhotoBtn");
+      if (hasAlt) {
+        altBtn.classList.remove("hidden");
+      } else {
+        altBtn.classList.add("hidden");
+        if (modalTab === "alt") modalTab = "photo";
+      }
+
+      renderModalOptions();
+      document.getElementById("productModal").classList.remove("hidden");
+      switchModalTab(modalTab);
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+      if (threeAnimId) {
+        cancelAnimationFrame(threeAnimId);
+        threeAnimId = null;
+      }
+    }
+
+    function renderModalOptions() {
+      if (!currentModalProduct) return;
+      const swatchBox = document.getElementById("modalColorSwatches");
+      document.getElementById("modalSelectedColorName").textContent = modalSelectedColor.name;
+
+      swatchBox.innerHTML = currentModalProduct.colors.map((c, idx) => `
+        <button type="button" onclick="selectModalColor(${idx})" title="${c.name}"
+          class="swatch-ring w-6 h-6 rounded-full border border-charcoal/25 ${c.name === modalSelectedColor.name ? 'swatch-selected' : ''}"
+          style="${getSwatchStyle(c)}">
+        </button>
+      `).join("");
+
+      const hookBox = document.getElementById("modalHookOptions");
+      hookBox.innerHTML = currentModalProduct.hooks.map((h, idx) => `
+        <button type="button" onclick="selectModalHook(${idx})"
+          class="px-3.5 py-2 rounded-full text-xs font-semibold border transition flex items-center gap-2 ${h.name === modalSelectedHook.name ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-charcoal/15 hover:bg-sand'}">
+          <span class="w-3 h-3 rounded-full border border-black/20" style="background-color:${h.hex}"></span>
+          <span>${h.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectModalColor(idx) {
+      modalSelectedColor = currentModalProduct.colors[idx];
+      renderModalOptions();
+      updateModalVisual();
+      update3DMaterials();
+    }
+
+    function selectModalHook(idx) {
+      modalSelectedHook = currentModalProduct.hooks[idx];
+      renderModalOptions();
+      updateModalVisual();
+      update3DMaterials();
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("modalQty").textContent = String(modalQty);
+    }
+
+    function switchModalTab(tab) {
+      modalTab = tab;
+      const photoBtn = document.getElementById("tabPhotoBtn");
+      const altBtn = document.getElementById("tabAltPhotoBtn");
+      const btn3d = document.getElementById("tab3DBtn");
+      const photoBox = document.getElementById("modalPhotoContainer");
+      const box3d = document.getElementById("modal3DContainer");
+
+      [photoBtn, altBtn, btn3d].forEach(b => {
+        b.classList.remove("bg-charcoal", "text-white");
+        b.classList.add("text-charcoal/75");
+      });
+
+      if (tab === "3d") {
+        btn3d.classList.add("bg-charcoal", "text-white");
+        btn3d.classList.remove("text-charcoal/75");
+        photoBox.classList.add("hidden");
+        box3d.classList.remove("hidden");
+        initOrUpdate3DView();
+      } else {
+        const activeBtn = tab === "alt" ? altBtn : photoBtn;
+        activeBtn.classList.add("bg-charcoal", "text-white");
+        activeBtn.classList.remove("text-charcoal/75");
+        box3d.classList.add("hidden");
+        photoBox.classList.remove("hidden");
+        updateModalVisual();
+      }
+    }
+
+    function updateModalVisual() {
+      if (!currentModalProduct) return;
+      const photoBox = document.getElementById("modalPhotoContainer");
+      photoBox.innerHTML = renderProductVisual(currentModalProduct, modalSelectedColor, modalSelectedHook, modalTab === "alt");
+    }
+
+    // Moteur Three.js 3D interactif
+    function initOrUpdate3DView() {
+      const holder = document.getElementById("threeCanvasHolder");
+      if (!holder || typeof THREE === "undefined") return;
+
+      const width = holder.clientWidth || 340;
+      const height = holder.clientHeight || 340;
+
+      if (!threeRenderer) {
+        threeScene = new THREE.Scene();
+        threeScene.background = new THREE.Color(0xFAF7F2);
+
+        threeCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        threeCamera.position.set(0, 0, 5.2);
+
+        threeRenderer = new THREE.WebGLRenderer({ antialias: true });
+        threeRenderer.setSize(width, height);
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        holder.innerHTML = "";
+        holder.appendChild(threeRenderer.domElement);
+
+        const amb = new THREE.AmbientLight(0xffffff, 0.75);
+        threeScene.add(amb);
+        const dir1 = new THREE.DirectionalLight(0xffffff, 0.85);
+        dir1.position.set(4, 6, 6);
+        threeScene.add(dir1);
+        const dir2 = new THREE.DirectionalLight(0xfff2e6, 0.45);
+        dir2.position.set(-4, -3, 4);
+        threeScene.add(dir2);
+
+        const dom = threeRenderer.domElement;
+        dom.addEventListener("mousedown", e => { isDragging3D = true; prevMouse3D = { x: e.clientX, y: e.clientY }; });
+        window.addEventListener("mouseup", () => { isDragging3D = false; });
+        window.addEventListener("mousemove", e => {
+          if (!isDragging3D || !threeEarringGroup) return;
+          threeEarringGroup.rotation.y += (e.clientX - prevMouse3D.x) * 0.012;
+          threeEarringGroup.rotation.x += (e.clientY - prevMouse3D.y) * 0.012;
+          prevMouse3D = { x: e.clientX, y: e.clientY };
+        });
+        dom.addEventListener("touchstart", e => {
+          if (e.touches.length === 1) {
+            isDragging3D = true;
+            prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+        }, { passive: true });
+        dom.addEventListener("touchend", () => { isDragging3D = false; });
+        dom.addEventListener("touchmove", e => {
+          if (!isDragging3D || !threeEarringGroup || e.touches.length !== 1) return;
+          threeEarringGroup.rotation.y += (e.touches[0].clientX - prevMouse3D.x) * 0.012;
+          threeEarringGroup.rotation.x += (e.touches[0].clientY - prevMouse3D.y) * 0.012;
+          prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+      } else {
+        threeRenderer.setSize(width, height);
+        threeCamera.aspect = width / height;
+        threeCamera.updateProjectionMatrix();
+      }
+
+      if (threeEarringGroup) {
+        threeScene.remove(threeEarringGroup);
+      }
+      threeEarringGroup = build3DEarringPair(currentModalProduct.shapeKey, modalSelectedColor, modalSelectedHook);
+      threeScene.add(threeEarringGroup);
+
+      if (!threeAnimId) {
+        const animate = () => {
+          threeAnimId = requestAnimationFrame(animate);
+          if (threeEarringGroup && !isDragging3D) {
+            threeEarringGroup.rotation.y += 0.008;
+          }
+          threeRenderer.render(threeScene, threeCamera);
+        };
+        animate();
+      }
+    }
+
+    function build3DEarringPair(shapeKey, colorObj, hookObj) {
+      const group = new THREE.Group();
+      const plaMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(colorObj.hex),
+        roughness: 0.35,
+        metalness: 0.1
+      });
+      const hookMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(hookObj.hex),
+        roughness: 0.25,
+        metalness: 0.85
+      });
+
+      [-0.95, 0.95].forEach(offsetX => {
+        const single = new THREE.Group();
+        single.position.x = offsetX;
+
+        // Crochet
+        const hookGeo = new THREE.TorusGeometry(0.16, 0.022, 10, 24, Math.PI * 1.3);
+        const hookMesh = new THREE.Mesh(hookGeo, hookMat);
+        hookMesh.position.set(0, 1.35, 0);
+        single.add(hookMesh);
+
+        const ringGeo = new THREE.TorusGeometry(0.07, 0.018, 8, 18);
+        const ringMesh = new THREE.Mesh(ringGeo, hookMat);
+        ringMesh.position.set(0, 1.15, 0);
+        single.add(ringMesh);
+
+        // Géométrie pendentif 3D
+        const shape = new THREE.Shape();
+        if (shapeKey && shapeKey.includes("etoile")) {
+          const pts = 5;
+          for (let i = 0; i < pts * 2; i++) {
+            const r = i % 2 === 0 ? 0.85 : 0.36;
+            const a = (i * Math.PI) / pts + Math.PI / 2;
+            const x = Math.cos(a) * r;
+            const y = Math.sin(a) * r + 0.15;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
+          }
+          shape.closePath();
+        } else if (shapeKey && (shapeKey.includes("fleur") || shapeKey.includes("creole") || shapeKey.includes("tourbillon") || shapeKey.includes("disque"))) {
+          shape.absarc(0, 0.2, 0.78, 0, Math.PI * 2, false);
+          const hole = new THREE.Path();
+          hole.absarc(0, 0.2, 0.32, 0, Math.PI * 2, true);
+          shape.holes.push(hole);
+        } else {
+          // Forme goutte ajourée emblématique
+          shape.moveTo(0, 1.05);
+          shape.bezierCurveTo(-0.75, 0.35, -0.78, -0.55, 0, -0.78);
+          shape.bezierCurveTo(0.78, -0.55, 0.75, 0.35, 0, 1.05);
+
+          const hole = new THREE.Path();
+          hole.moveTo(0, 0.65);
+          hole.bezierCurveTo(-0.42, 0.18, -0.44, -0.35, 0, -0.5);
+          hole.bezierCurveTo(0.44, -0.35, 0.42, 0.18, 0, 0.65);
+          shape.holes.push(hole);
+        }
+
+        const extrude = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.1,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        const pendant = new THREE.Mesh(extrude, plaMat);
+        pendant.position.z = -0.05;
+        single.add(pendant);
+
+        group.add(single);
+      });
+
+      return group;
+    }
+
+    function update3DMaterials() {
+      if (!threeEarringGroup || !currentModalProduct) return;
+      threeScene.remove(threeEarringGroup);
+      threeEarringGroup = build3DEarringPair(currentModalProduct.shapeKey, modalSelectedColor, modalSelectedHook);
+      threeScene.add(threeEarringGroup);
+    }
+
+    // Ajout d'un modèle personnalisé dans la BOUTIQUE 4 €
+    function openAddPhotoModal() {
+      document.getElementById("addPhotoModal").classList.remove("hidden");
+    }
+
+    function closeAddPhotoModal() {
+      document.getElementById("addPhotoModal").classList.add("hidden");
+    }
+
+    function handleAddUserPhotoProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("newModelName").value.trim();
+      const desc = document.getElementById("newModelDesc").value.trim() || "Création originale imprimée en 3D, personnalisable en 37 coloris PLA.";
+      const files = Array.from(document.getElementById("newModelPhotos").files || []).slice(0, 2);
+      if (!name || files.length === 0) return;
+
+      Promise.all(files.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => resolve(ev.target.result);
+        reader.readAsDataURL(file);
+      }))).then(images => {
+        const newId = "custom-b4-" + Date.now();
+        customBoutiqueProducts.unshift({
+          id: newId,
+          name,
+          price: 4.00,
+          category: "boutique4",
+          shapeKey: "b4-goutte-ondes",
+          defaultColor: "Orange rosé",
+          defaultHook: "Dorée",
+          ribbon: "Nouveau • 4€",
+          desc,
+          userPhotos: images,
+          colors: PLA_COLORS,
+          hooks: DEFAULT_HOOKS
+        });
+        renderBoutique4();
+        closeAddPhotoModal();
+        e.target.reset();
+        showToast(`« ${name} » publié dans BOUTIQUE à 4,00 € !`);
+      });
+    }
+
+    // Gestion du Panier & Paiements
+    function quickAdd(productId) {
+      const p = findProductById(productId);
+      if (!p) return;
+      const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+      const defHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
+      addItemToCart(p, defColor.name, defHook.name, 1);
+    }
+
+    function confirmModalAddToCart() {
+      if (!currentModalProduct) return;
+      addItemToCart(currentModalProduct, modalSelectedColor.name, modalSelectedHook.name, modalQty);
+      closeProductModal();
+      openCart();
+    }
+
+    function addItemToCart(product, colorName, hookName, qty, silent = false) {
+      const key = `${product.id}__${colorName}__${hookName}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          color: colorName,
+          hook: hookName,
+          qty
+        });
+      }
+      updateCartUI();
+      if (!silent) {
+        showToast(`${product.name} (${colorName}) ajouté au panier`);
+      }
+    }
+
+    function addAllChristmasBundle() {
+      CATALOG_PRODUCTS.filter(p => p.category === "noel").forEach(p => {
+        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
+        addItemToCart(p, defColor.name, p.hooks[0].name, 1, true);
+      });
+      openCart();
+      showToast("Les 4 modèles Édition du moment ont été ajoutés !");
+    }
+
+    function submitCustomOrder(e) {
+      e.preventDefault();
+      const customer = document.getElementById("customName").value.trim();
+      const contact = document.getElementById("customContact").value.trim();
+      const color = document.getElementById("customColorSelect").value;
+      const hook = document.getElementById("customHookSelect").value;
+      const idea = document.getElementById("customIdea").value.trim();
+
+      const customProduct = {
+        id: "sur-mesure-" + Date.now(),
+        name: `Création Sur-Mesure (${customer})`,
+        price: 6.00
+      };
+      addItemToCart(customProduct, color, `${hook} • ${idea.slice(0, 35)}... (${contact})`, 1, true);
+      e.target.reset();
+      openCart();
+      showToast("Demande sur-mesure 48H ajoutée au panier !");
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= 20 ? 0 : 1.50);
+      const total = subtotal + shipping;
+      return { subtotal, shipping, total };
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartBadge").textContent = String(totalCount);
+
+      const listEl = document.getElementById("cartItemsList");
+      const checkoutEl = document.getElementById("checkoutSection");
+      const hintEl = document.getElementById("freeShippingHint");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 bg-white rounded-3xl border border-charcoal/10 p-6">
+            <p class="font-serif text-xl font-bold text-charcoal">Votre panier est vide</p>
+            <p class="text-xs text-charcoal/65 mt-1">Ajoutez vos boucles d'oreilles préférées à partir de 3,50 €.</p>
+          </div>
+        `;
+        checkoutEl.classList.add("hidden");
+        hintEl.textContent = "Livraison offerte dès 20,00 € d'achat";
+        return;
+      }
+
+      checkoutEl.classList.remove("hidden");
+      const { subtotal, shipping, total } = getCartTotals();
+
+      if (subtotal >= 20) {
+        hintEl.textContent = "🎉 Félicitations ! Votre livraison est OFFERTE.";
+      } else {
+        hintEl.textContent = `Plus que ${formatPrice(20 - subtotal)} pour la livraison offerte !`;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-charcoal/10 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-serif text-base font-bold text-charcoal truncate">${item.name}</p>
+            <p class="text-[11px] text-charcoal/65 truncate">${item.color} • ${item.hook}</p>
+            <p class="text-xs font-bold text-terracotta mt-0.5">${formatPrice(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updateCartQty('${item.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-full bg-cream hover:bg-sand text-xs font-bold">-</button>
+            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+            <button onclick="updateCartQty('${item.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-full bg-cream hover:bg-sand text-xs font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("cartSubtotal").textContent = formatPrice(subtotal);
+      document.getElementById("cartShipping").textContent = shipping === 0 ? "OFFERTE (0,00 €)" : formatPrice(shipping);
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+
+      // Mise à jour dynamique PayPal, Wero & Revolut
+      const amountFixed = total.toFixed(2);
+      const summaryText = cart.map(i => `${i.qty}x ${i.name} (${i.color}, ${i.hook})`).join(" | ").slice(0, 120);
+      const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent("lesjuliettes3d@gmail.com")}&currency_code=EUR&amount=${amountFixed}&item_name=${encodeURIComponent("Les Juliettes 3D: " + summaryText)}`;
+
+      document.getElementById("paypalPayLink").href = paypalUrl;
+      document.getElementById("paypalBtnAmount").textContent = formatPrice(total);
+      document.getElementById("weroAmountText").textContent = formatPrice(total);
+      document.getElementById("revolutBtnAmount").textContent = formatPrice(total);
+    }
+
+    function validatePayPalCheckout(e) {
+      if (cart.length === 0) {
+        e.preventDefault();
+        showToast("Votre panier est vide.");
+        return false;
+      }
+      return true;
+    }
+
+    function copyCurrentTotal() {
+      const { total } = getCartTotals();
+      copyTextValue(total.toFixed(2).replace(".", ","), `Montant ${formatPrice(total)} copié !`);
+    }
+
+    function copyTextValue(text, message) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast(message);
+      } catch (err) {
+        showToast("Copie effectuée : " + text);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById("cartDrawer").classList.remove("hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.add("hidden");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function handleBackdropClick(e, containerId, closeFn) {
+      if (e.target && e.target.id === containerId) {
+        closeFn();
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Initialisation au chargement
+    window.addEventListener("DOMContentLoaded", () => {
+      const customColorSel = document.getElementById("customColorSelect");
+      if (customColorSel) {
+        customColorSel.innerHTML = PLA_COLORS.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+      }
+      renderPalettePreview();
+      renderBoutique4();
+      renderCatalog();
+      updateCartUI();
+
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeProductModal();
+          closeAddPhotoModal();
+          closeCart();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
