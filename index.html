@@ -13,9 +13,6 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Three.js pour la vue 3D interactive -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
   <!-- Configuration Tailwind -->
   <script>
     tailwind.config = {
@@ -477,19 +474,12 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div class="space-y-3">
-          <div class="flex items-center gap-1.5 bg-sand/70 p-1 rounded-full border border-charcoal/10 w-fit">
+          <div id="modalTabsBar" class="hidden flex items-center gap-1.5 bg-sand/70 p-1 rounded-full border border-charcoal/10 w-fit">
             <button type="button" id="tabPhotoBtn" onclick="switchModalTab('photo')" class="px-3 py-1 rounded-full text-xs font-semibold bg-charcoal text-white transition">Photo</button>
-            <button type="button" id="tabAltPhotoBtn" onclick="switchModalTab('alt')" class="hidden px-3 py-1 rounded-full text-xs font-semibold text-charcoal/75 transition">Angle 2</button>
-            <button type="button" id="tab3DBtn" onclick="switchModalTab('3d')" class="px-3 py-1 rounded-full text-xs font-semibold text-charcoal/75 transition">🧊 Vue 3D</button>
+            <button type="button" id="tabAltPhotoBtn" onclick="switchModalTab('alt')" class="px-3 py-1 rounded-full text-xs font-semibold text-charcoal/75 transition">Angle 2</button>
           </div>
 
           <div id="modalPhotoContainer" class="aspect-square rounded-2xl bg-white border border-charcoal/10 overflow-hidden flex items-center justify-center"></div>
-          <div id="modal3DContainer" class="hidden aspect-square rounded-2xl bg-white border border-charcoal/10 overflow-hidden relative">
-            <div id="threeCanvasHolder" class="w-full h-full"></div>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-charcoal/75 text-white text-[10px] font-medium pointer-events-none">
-              Glissez pour faire pivoter en 3D
-            </span>
-          </div>
 
           <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-mintlight border border-charcoal/15 text-[11px] font-semibold text-charcoal transition">
             <span>📷 Charger la vraie photo de ce modèle</span>
@@ -2473,14 +2463,6 @@
     let modalTab = "photo";
     let customUploadedFile = null;
 
-    // Variables Three.js
-    let threeScene = null;
-    let threeCamera = null;
-    let threeRenderer = null;
-    let threeEarringGroup = null;
-    let threeAnimId = null;
-    let isDragging3D = false;
-    let prevMouse3D = { x: 0, y: 0 };
     let lastKnownScrollY = 0;
     let isResizingViewport = false;
     let resizeViewportTimer = null;
@@ -2756,9 +2738,6 @@
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-charcoal border border-charcoal/10 text-[10px] font-bold uppercase tracking-wider">
                   ${p.ribbon || "Collection 2027"}
                 </span>
-                <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', '3d')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 hover:bg-terracotta hover:text-white text-charcoal border border-charcoal/15 text-[11px] font-bold shadow-xs transition">
-                  🧊 3D
-                </button>
                 <label onclick="event.stopPropagation()" class="absolute bottom-2.5 left-2.5 cursor-pointer px-2.5 py-1 rounded-full bg-white/95 hover:bg-mintlight text-charcoal border border-charcoal/15 text-[10px] font-semibold shadow-2xs transition">
                   <span>📷 Changer photo${refLabel ? " (" + refLabel + ")" : ""}</span>
                   <input type="file" accept="image/*" multiple class="hidden" onchange="uploadRealPhotoById('${p.id}', this)" />
@@ -2811,9 +2790,6 @@
             <div>
               <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
                 ${renderProductVisual(p, defColor, defHook, false)}
-                <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', '3d')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white border border-charcoal/15 text-[11px] font-bold hover:bg-terracotta hover:text-white transition">
-                  🧊 3D
-                </button>
               </div>
               <div class="p-4">
                 <div class="flex items-start justify-between gap-2.5">
@@ -2880,7 +2856,7 @@
       uploadRealPhotoById(currentModalProduct.id, inputEl);
     }
 
-    // Modale Produit + Vue 3D Interactive
+    // Modale Produit
     function openProductModal(productId, initialTab = "photo") {
       const p = findProductById(productId);
       if (!p) return;
@@ -2888,7 +2864,7 @@
       modalSelectedColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
       modalSelectedHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
       modalQty = 1;
-      modalTab = initialTab;
+      modalTab = initialTab === "alt" ? "alt" : "photo";
 
       document.getElementById("modalRibbon").textContent = p.ribbon || "Collection 2027";
       document.getElementById("modalTitle").textContent = p.name;
@@ -2898,12 +2874,12 @@
       document.getElementById("modalRefLabel").textContent = p.refPhoto ? `Réf. photo : ${p.refPhoto}` : (p.refPhotos ? `Réf. photos : ${p.refPhotos}` : "Création Les Juliettes 3D");
 
       const hasAlt = Boolean(p.altShapeKey || (uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 1));
-      const altBtn = document.getElementById("tabAltPhotoBtn");
+      const tabsBar = document.getElementById("modalTabsBar");
       if (hasAlt) {
-        altBtn.classList.remove("hidden");
+        tabsBar.classList.remove("hidden");
       } else {
-        altBtn.classList.add("hidden");
-        if (modalTab === "alt") modalTab = "photo";
+        tabsBar.classList.add("hidden");
+        modalTab = "photo";
       }
 
       renderModalOptions();
@@ -2913,10 +2889,6 @@
 
     function closeProductModal() {
       document.getElementById("productModal").classList.add("hidden");
-      if (threeAnimId) {
-        cancelAnimationFrame(threeAnimId);
-        threeAnimId = null;
-      }
     }
 
     function renderModalOptions() {
@@ -2945,14 +2917,12 @@
       modalSelectedColor = currentModalProduct.colors[idx];
       renderModalOptions();
       updateModalVisual();
-      update3DMaterials();
     }
 
     function selectModalHook(idx) {
       modalSelectedHook = currentModalProduct.hooks[idx];
       renderModalOptions();
       updateModalVisual();
-      update3DMaterials();
     }
 
     function changeModalQty(delta) {
@@ -2961,197 +2931,25 @@
     }
 
     function switchModalTab(tab) {
-      modalTab = tab;
+      modalTab = tab === "alt" ? "alt" : "photo";
       const photoBtn = document.getElementById("tabPhotoBtn");
       const altBtn = document.getElementById("tabAltPhotoBtn");
-      const btn3d = document.getElementById("tab3DBtn");
-      const photoBox = document.getElementById("modalPhotoContainer");
-      const box3d = document.getElementById("modal3DContainer");
 
-      [photoBtn, altBtn, btn3d].forEach(b => {
+      [photoBtn, altBtn].forEach(b => {
         b.classList.remove("bg-charcoal", "text-white");
         b.classList.add("text-charcoal/75");
       });
 
-      if (tab === "3d") {
-        btn3d.classList.add("bg-charcoal", "text-white");
-        btn3d.classList.remove("text-charcoal/75");
-        photoBox.classList.add("hidden");
-        box3d.classList.remove("hidden");
-        initOrUpdate3DView();
-      } else {
-        const activeBtn = tab === "alt" ? altBtn : photoBtn;
-        activeBtn.classList.add("bg-charcoal", "text-white");
-        activeBtn.classList.remove("text-charcoal/75");
-        box3d.classList.add("hidden");
-        photoBox.classList.remove("hidden");
-        updateModalVisual();
-      }
+      const activeBtn = modalTab === "alt" ? altBtn : photoBtn;
+      activeBtn.classList.add("bg-charcoal", "text-white");
+      activeBtn.classList.remove("text-charcoal/75");
+      updateModalVisual();
     }
 
     function updateModalVisual() {
       if (!currentModalProduct) return;
       const photoBox = document.getElementById("modalPhotoContainer");
       photoBox.innerHTML = renderProductVisual(currentModalProduct, modalSelectedColor, modalSelectedHook, modalTab === "alt");
-    }
-
-    // Moteur Three.js 3D interactif
-    function initOrUpdate3DView() {
-      const holder = document.getElementById("threeCanvasHolder");
-      if (!holder || typeof THREE === "undefined") return;
-
-      const width = holder.clientWidth || 340;
-      const height = holder.clientHeight || 340;
-
-      if (!threeRenderer) {
-        threeScene = new THREE.Scene();
-        threeScene.background = new THREE.Color(0xFAF7F2);
-
-        threeCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-        threeCamera.position.set(0, 0, 5.2);
-
-        threeRenderer = new THREE.WebGLRenderer({ antialias: true });
-        threeRenderer.setSize(width, height);
-        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        holder.innerHTML = "";
-        holder.appendChild(threeRenderer.domElement);
-
-        const amb = new THREE.AmbientLight(0xffffff, 0.75);
-        threeScene.add(amb);
-        const dir1 = new THREE.DirectionalLight(0xffffff, 0.85);
-        dir1.position.set(4, 6, 6);
-        threeScene.add(dir1);
-        const dir2 = new THREE.DirectionalLight(0xfff2e6, 0.45);
-        dir2.position.set(-4, -3, 4);
-        threeScene.add(dir2);
-
-        const dom = threeRenderer.domElement;
-        dom.addEventListener("mousedown", e => { isDragging3D = true; prevMouse3D = { x: e.clientX, y: e.clientY }; });
-        window.addEventListener("mouseup", () => { isDragging3D = false; });
-        window.addEventListener("mousemove", e => {
-          if (!isDragging3D || !threeEarringGroup) return;
-          threeEarringGroup.rotation.y += (e.clientX - prevMouse3D.x) * 0.012;
-          threeEarringGroup.rotation.x += (e.clientY - prevMouse3D.y) * 0.012;
-          prevMouse3D = { x: e.clientX, y: e.clientY };
-        });
-        dom.addEventListener("touchstart", e => {
-          if (e.touches.length === 1) {
-            isDragging3D = true;
-            prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          }
-        }, { passive: true });
-        dom.addEventListener("touchend", () => { isDragging3D = false; });
-        dom.addEventListener("touchmove", e => {
-          if (!isDragging3D || !threeEarringGroup || e.touches.length !== 1) return;
-          threeEarringGroup.rotation.y += (e.touches[0].clientX - prevMouse3D.x) * 0.012;
-          threeEarringGroup.rotation.x += (e.touches[0].clientY - prevMouse3D.y) * 0.012;
-          prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        }, { passive: true });
-      } else {
-        threeRenderer.setSize(width, height);
-        threeCamera.aspect = width / height;
-        threeCamera.updateProjectionMatrix();
-      }
-
-      if (threeEarringGroup) {
-        threeScene.remove(threeEarringGroup);
-      }
-      threeEarringGroup = build3DEarringPair(currentModalProduct.shapeKey, modalSelectedColor, modalSelectedHook);
-      threeScene.add(threeEarringGroup);
-
-      if (!threeAnimId) {
-        const animate = () => {
-          threeAnimId = requestAnimationFrame(animate);
-          if (threeEarringGroup && !isDragging3D) {
-            threeEarringGroup.rotation.y += 0.008;
-          }
-          threeRenderer.render(threeScene, threeCamera);
-        };
-        animate();
-      }
-    }
-
-    function build3DEarringPair(shapeKey, colorObj, hookObj) {
-      const group = new THREE.Group();
-      const plaMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(colorObj.hex),
-        roughness: 0.35,
-        metalness: 0.1
-      });
-      const hookMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(hookObj.hex),
-        roughness: 0.25,
-        metalness: 0.85
-      });
-
-      [-0.95, 0.95].forEach(offsetX => {
-        const single = new THREE.Group();
-        single.position.x = offsetX;
-
-        // Crochet
-        const hookGeo = new THREE.TorusGeometry(0.16, 0.022, 10, 24, Math.PI * 1.3);
-        const hookMesh = new THREE.Mesh(hookGeo, hookMat);
-        hookMesh.position.set(0, 1.35, 0);
-        single.add(hookMesh);
-
-        const ringGeo = new THREE.TorusGeometry(0.07, 0.018, 8, 18);
-        const ringMesh = new THREE.Mesh(ringGeo, hookMat);
-        ringMesh.position.set(0, 1.15, 0);
-        single.add(ringMesh);
-
-        // Géométrie pendentif 3D
-        const shape = new THREE.Shape();
-        if (shapeKey && shapeKey.includes("etoile")) {
-          const pts = 5;
-          for (let i = 0; i < pts * 2; i++) {
-            const r = i % 2 === 0 ? 0.85 : 0.36;
-            const a = (i * Math.PI) / pts + Math.PI / 2;
-            const x = Math.cos(a) * r;
-            const y = Math.sin(a) * r + 0.15;
-            if (i === 0) shape.moveTo(x, y);
-            else shape.lineTo(x, y);
-          }
-          shape.closePath();
-        } else if (shapeKey && (shapeKey.includes("fleur") || shapeKey.includes("creole") || shapeKey.includes("tourbillon") || shapeKey.includes("disque"))) {
-          shape.absarc(0, 0.2, 0.78, 0, Math.PI * 2, false);
-          const hole = new THREE.Path();
-          hole.absarc(0, 0.2, 0.32, 0, Math.PI * 2, true);
-          shape.holes.push(hole);
-        } else {
-          // Forme goutte ajourée emblématique
-          shape.moveTo(0, 1.05);
-          shape.bezierCurveTo(-0.75, 0.35, -0.78, -0.55, 0, -0.78);
-          shape.bezierCurveTo(0.78, -0.55, 0.75, 0.35, 0, 1.05);
-
-          const hole = new THREE.Path();
-          hole.moveTo(0, 0.65);
-          hole.bezierCurveTo(-0.42, 0.18, -0.44, -0.35, 0, -0.5);
-          hole.bezierCurveTo(0.44, -0.35, 0.42, 0.18, 0, 0.65);
-          shape.holes.push(hole);
-        }
-
-        const extrude = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.1,
-          bevelEnabled: true,
-          bevelThickness: 0.02,
-          bevelSize: 0.02,
-          bevelSegments: 2
-        });
-        const pendant = new THREE.Mesh(extrude, plaMat);
-        pendant.position.z = -0.05;
-        single.add(pendant);
-
-        group.add(single);
-      });
-
-      return group;
-    }
-
-    function update3DMaterials() {
-      if (!threeEarringGroup || !currentModalProduct) return;
-      threeScene.remove(threeEarringGroup);
-      threeEarringGroup = build3DEarringPair(currentModalProduct.shapeKey, modalSelectedColor, modalSelectedHook);
-      threeScene.add(threeEarringGroup);
     }
 
     // Ajout d'un modèle personnalisé dans la BOUTIQUE 4 €
@@ -3529,17 +3327,6 @@
       if (window.innerWidth >= 768) {
         const mobileMenu = document.getElementById("mobileMenu");
         if (mobileMenu) mobileMenu.classList.add("hidden");
-      }
-
-      // Si la vue 3D est ouverte, on adapte uniquement la taille du canvas sans fermer la fenêtre
-      const modal3D = document.getElementById("modal3DContainer");
-      const holder = document.getElementById("threeCanvasHolder");
-      if (modal3D && !modal3D.classList.contains("hidden") && threeRenderer && threeCamera && holder) {
-        const w = holder.clientWidth || 340;
-        const h = holder.clientHeight || 340;
-        threeRenderer.setSize(w, h);
-        threeCamera.aspect = w / h;
-        threeCamera.updateProjectionMatrix();
       }
 
       // Maintien de la position de lecture actuelle pour éviter tout saut vers le haut
