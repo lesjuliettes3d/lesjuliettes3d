@@ -40,6 +40,9 @@
   </script>
 
   <style>
+    html, body {
+      overflow-anchor: auto;
+    }
     body {
       background-color: #FAF7F2;
       color: #2C2623;
@@ -320,7 +323,10 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal/80 mb-1">Coloris PLA souhaité (parmi 37)</label>
-                  <select id="customColorSelect" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></select>
+                  <div class="flex items-center gap-2.5">
+                    <span id="customColorBubble" title="Aperçu de la couleur" class="w-8 h-8 rounded-full border border-charcoal/25 shadow-xs shrink-0 transition-all" style="background-color: #FFFFFF;"></span>
+                    <select id="customColorSelect" onchange="updateCustomColorBubble()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm"></select>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal/80 mb-1">Finition d'attache</label>
@@ -329,6 +335,18 @@
                     <option value="Argentée">Attache Argentée (acier inoxydable)</option>
                     <option value="Clips sans perçage">Clips sans perçage</option>
                   </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-charcoal/80 mb-1">Ajouter une photo, un dessin ou un visuel (optionnel • max 2 Mo)</label>
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-white p-3 rounded-xl border border-charcoal/15">
+                    <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-mintlight text-sage hover:bg-sage hover:text-white text-xs font-semibold transition shrink-0">
+                      <span>📎 Choisir un fichier (max 2 Mo)</span>
+                      <input type="file" id="customDesignFile" accept="image/*,.pdf,.svg" onchange="handleCustomDesignFileChange(this)" class="hidden" />
+                    </label>
+                    <div id="customFileStatus" class="flex items-center gap-2.5 text-xs text-charcoal/65 min-w-0">
+                      <span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>
+                    </div>
+                  </div>
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-semibold text-charcoal/80 mb-1">Décrivez votre idée (forme, thème, prénom, dimensions...) *</label>
@@ -1070,6 +1088,1248 @@
         desc: "Boucles d'oreilles pendantes en forme d'étoile de mer sculptée aux cinq branches nervurées en relief et ajourées façon origami plissé. Reflets gris argenté métallisé sublimés par des crochets dorés (personnalisable en 37 teintes PLA).",
         colors: PLA_COLORS,
         hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-20",
+        name: "BO Trois Galets Organiques Sable",
+        refPhoto: "27e219_c80dd3847fc0494c933c099590790671~mv2.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "galet",
+        defaultColor: "Sable",
+        defaultHook: "Dorée",
+        ribbon: "Collection 2027",
+        desc: "Trois galets organiques articulés par de fins anneaux dorés, imprimés en PLA texturé effet pierre sable naturelle. Un style minéral doux et ultra-léger.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-21",
+        name: "BO Arche Arc-en-Ciel Texturée",
+        refPhoto: "27e219_df5851b454f847eba3540e4e5763053f~mv2.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "arcs",
+        defaultColor: "Beige",
+        defaultHook: "Dorée",
+        ribbon: "Collection 2027",
+        desc: "Arche géométrique à cinq rainures parallèles finement texturées en relief, montée sur crochets dorés. Élégante, graphique et intemporelle.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-22",
+        name: "BO Cercle Graphique & Perle",
+        refPhoto: "BO cercle.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Médaillon circulaire ajouré mêlant barres verticales graphiques sur la moitié supérieure et anneaux délicats en partie basse, sublimé par un crochet doré.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-23",
+        name: "BO Duo de Cerises Pailletées",
+        refPhoto: "BO cerises.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "pampille-fleur",
+        defaultColor: "Rouge",
+        defaultHook: "Dorée",
+        ribbon: "Gourmand",
+        desc: "Paire de cerises jumelles rouge vif scintillant reliées par leurs fines tiges courbes, montées sur crochets dorés. Une touche rétro, joyeuse et légère.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-24",
+        name: "BO Profil de Cheval Arabesque",
+        refPhoto: "BO cheval.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Dorée",
+        ribbon: "Équestre",
+        desc: "Silhouette artistique d'un cheval à la crinière travaillée en arabesques ajourées, réalisée en filament bleu nuit scintillant avec attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-25",
+        name: "BO Cœur Dentelle Florale",
+        refPhoto: "BO coeur floral.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Rouge",
+        defaultHook: "Dorée",
+        ribbon: "Romantique",
+        desc: "Cœur romantique entièrement sculpté de petites fleurs et feuillages ajourés façon guipure 3D rouge éclatant, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-26",
+        name: "BO Cœur Facetté Géométrique",
+        refPhoto: "BO coeur geom.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Rose brillant",
+        defaultHook: "Dorée",
+        ribbon: "Moderne",
+        desc: "Cœur graphique composé de facettes triangulaires ajourées façon origami low-poly en rose nacré scintillant avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-27",
+        name: "BO Pendentif Design Long Ajouré",
+        refPhoto: "BO design long.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-goutte-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Élégance",
+        desc: "Pendentif élancé à chevrons ajourés et pointe délicate offrant un port aérien qui allonge élégamment le port de tête.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-28",
+        name: "BO Goutte Rosace Entrelacée",
+        refPhoto: "BO elegante .jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Chic",
+        desc: "Goutte architecturale ornée d'entrelacs symétriques inspirés des vitraux, imprimée en noir profond scintillant sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-29",
+        name: "BO Grande Feuille Nervurée Bicolore",
+        refPhoto: "BO feuille longue.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "monstera",
+        defaultColor: "Bicolore vert et rose",
+        defaultHook: "Dorée",
+        ribbon: "Botanique",
+        desc: "Longue feuille botanique finement nervurée aux reflets changeants vert mousse et rose métallisé, ultra-légère et montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-30",
+        name: "BO Feuille Ajourée Bicolore",
+        refPhoto: "BO feuille.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "monstera",
+        defaultColor: "Bicolore vert et rose",
+        defaultHook: "Dorée",
+        ribbon: "Botanique",
+        desc: "Petite feuille ajourée aux nervures délicates imprimée en filament bicolore vert et rose nacré, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-31",
+        name: "BO Flamant Rose Pailleté",
+        refPhoto: "BO flamant rose.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Rose brillant",
+        defaultHook: "Dorée",
+        ribbon: "Tropical",
+        desc: "Silhouette élégante d'un flamant rose scintillant au fini pailleté, montée sur crochets dorés pour une touche estivale et pétillante.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-32",
+        name: "BO Fleur Spirale Escargot",
+        refPhoto: "BO fleur escargot.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-fleur-plissee",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Dorée",
+        ribbon: "Collection 2027",
+        desc: "Rosace florale en spirale tourbillonnante aux reflets bleu nuit et violet métallisé scintillant, sublimée par des crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-33",
+        name: "BO Rosace Géométrique Étoilée",
+        refPhoto: "BO Geom.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Médaillon circulaire ajouré d'une étoile géométrique à douze branches entrelacées en noir mat, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-34",
+        name: "BO Goutte Vagues Scintillantes",
+        refPhoto: "BO goutte vagues.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-goutte-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Élégance",
+        desc: "Goutte élancée traversée de lignes ondulées fluides, imprimée en noir profond scintillant avec attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-35",
+        name: "BO Losange Chevrons Ajourés",
+        refPhoto: "BO losanges.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Moderne",
+        desc: "Pendentif en forme de losange graphique rythmé de chevrons concentriques ajourés en noir scintillant sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-36",
+        name: "BO Fleur de Lotus Bicolore",
+        refPhoto: "BO lotus.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Bicolore vert et rose",
+        defaultHook: "Dorée",
+        ribbon: "Zen",
+        desc: "Fleur de lotus ajourée aux pétales symétriques révélant un subtil dégradé vert mousse et rose nacré, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-37",
+        name: "BO Calligraphie Love & Flèche",
+        refPhoto: "BO love.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-rameau-feuilles",
+        defaultColor: "Rouge",
+        defaultHook: "Dorée",
+        ribbon: "Romantique",
+        desc: "Mot « love » calligraphié à la verticale terminé par une petite pointe de flèche, réalisé en rouge éclatant pailleté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-38",
+        name: "BO Médaillon Horizon Marin",
+        refPhoto: "BO marin .jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Marin",
+        desc: "Petit disque ajouré évoquant le soleil se reflétant sur les vagues de l'océan, imprimé en bleu roi scintillant avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-39",
+        name: "BO Feuille Monstera Bicolore",
+        refPhoto: "BO monstera.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "monstera",
+        defaultColor: "Bicolore vert et rose",
+        defaultHook: "Dorée",
+        ribbon: "Tropical",
+        desc: "Feuille tropicale Monstera ajourée aux reflets changeants vert forêt et rose métallisé, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-40",
+        name: "BO Ovale Géométrique Chevrons",
+        refPhoto: "BO ovale geom.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Médaillon ovale ajouré rythmé de chevrons graphiques en partie basse et latérale, imprimé en noir scintillant et monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-41",
+        name: "BO Rose Éclose Ajourée",
+        refPhoto: "BO rose .jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-fleur-plissee",
+        defaultColor: "Rouge",
+        defaultHook: "Dorée",
+        ribbon: "Romantique",
+        desc: "Fleur de rose délicatement dessinée en courbes ajourées, réalisée en rouge corail lumineux avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-42",
+        name: "BO Triangles en Cascade Blanc",
+        refPhoto: "BO triangles cascade.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Minimaliste",
+        desc: "Quatre triangles inversés superposés en cascade géométrique blanc pur, sublimés par des attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-43",
+        name: "BO Visage Line-Art Blanc",
+        refPhoto: "BO visage .jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Artistique",
+        desc: "Portrait abstrait inspiré du dessin au trait continu (line-art) en blanc satiné léger, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-44",
+        name: "BO Disque Rayures & Arcs Bleu Roi",
+        refPhoto: "IMG_5328.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Collection 2027",
+        desc: "Disque géométrique ajouré associant stries diagonales et demi-cercles concentriques en bleu roi scintillant sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-45",
+        name: "BO Pointe Flèche Rayée Bleu Roi",
+        refPhoto: "IMG_5330.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Pendentif en forme de pointe de flèche ajourée de fines rayures obliques bleu cobalt scintillant avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-46",
+        name: "BO Losange Chevrons Bleu Roi",
+        refPhoto: "IMG_5332.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Moderne",
+        desc: "Losange architectural à multiples chevrons imbriqués bleu profond, léger à porter et monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-47",
+        name: "BO Cerf-Volant Rayures Horizontales",
+        refPhoto: "IMG_5334.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-goutte-ondes",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Aérien",
+        desc: "Silhouette losange élancée façon cerf-volant ajourée de fines barres horizontales en bleu roi scintillant avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-48",
+        name: "BO Petit Losange Strié Bleu Roi",
+        refPhoto: "IMG_5336.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Discret",
+        desc: "Losange géométrique aux lignes horizontales épurées en bleu cobalt, idéal pour un porté quotidien discret et lumineux.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-49",
+        name: "BO Triangles en Cascade Bleu Roi",
+        refPhoto: "IMG_5338.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Quatre triangles géométriques emboîtés en cascade dynamique bleu électrique, montés sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-50",
+        name: "BO Cerf-Volant Chevrons Bleu Roi",
+        refPhoto: "IMG_5340.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Losange allongé façon cerf-volant ajouré de chevrons concentriques en bleu roi scintillant, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-51",
+        name: "BO Médaillon Arcs & Colonnes Bleu Roi",
+        refPhoto: "IMG_5342.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Art Déco",
+        desc: "Petit médaillon rond d'inspiration Art Déco associant un anneau supérieur, des courbes latérales et des lignes verticales en bleu cobalt pailleté.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-52",
+        name: "BO Double Hexagone Facetté Translucide",
+        refPhoto: "IMG_5359.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Translucide moucheté rose et bleu",
+        defaultHook: "Dorée",
+        ribbon: "Cristal • 3D",
+        desc: "Cadre hexagonal ajouré renfermant un hexagone géométrique aux reflets prismatiques bleu glacé et lilas translucide, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-53",
+        name: "BO Papillon Arabesques Lilas Translucide",
+        refPhoto: "IMG_5361.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-aile-papillon",
+        defaultColor: "Violet translucide",
+        defaultHook: "Dorée",
+        ribbon: "Poétique",
+        desc: "Grand papillon ajouré aux ailes délicatement ciselées d'arabesques en filament violet-bleu translucide scintillant, sublimé par des crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-54",
+        name: "BO Grand Mandala Dentelle Givrée",
+        refPhoto: "IMG_5364.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Bleu glacé",
+        defaultHook: "Dorée",
+        ribbon: "Dentelle • 3D",
+        desc: "Médaillon mandala grand format ajouré en rosace florale finement ciselée, réalisé en filament bleu glacé nacré avec attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-55",
+        name: "BO Double Hexagone Plein Givre Pailleté",
+        refPhoto: "IMG_5367.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Transparent",
+        defaultHook: "Dorée",
+        ribbon: "Minimaliste",
+        desc: "Cadre hexagonal fin suspendu autour d'un hexagone plein scintillant effet givre translucide, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-56",
+        name: "BO Toucan Tropical Givre Scintillant",
+        refPhoto: "IMG_5369.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-colibri",
+        defaultColor: "Transparent",
+        defaultHook: "Dorée",
+        ribbon: "Exotique",
+        desc: "Silhouette stylisée d'un toucan perché au grand bec graphique, imprimée en filament translucide givré et pailleté avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-57",
+        name: "BO Rosace Florale Ajourée Bleu Nuit",
+        refPhoto: "IMG_5381.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Dorée",
+        ribbon: "Dentelle • 3D",
+        desc: "Médaillon circulaire ajouré d'une fleur géométrique à huit pétales en bleu nuit profond scintillant, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-58",
+        name: "BO Rosace Florale Ajourée Cristal Givré",
+        refPhoto: "IMG_5383.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Transparent",
+        defaultHook: "Dorée",
+        ribbon: "Dentelle • 3D",
+        desc: "Version lumineuse en filament cristal translucide pailleté de notre médaillon rosace florale ajourée, sublimée par des crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-59",
+        name: "BO Smiley Rock & Étoiles Bleu Nuit",
+        refPhoto: "IMG_5385.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Dorée",
+        ribbon: "Rock • Pop",
+        desc: "Médaillon ajouré au motif smiley rock entouré de cinq petites étoiles en cascade, imprimé en bleu nuit métallisé scintillant sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-60",
+        name: "BO Couronne Dentelle Cœurs Blanc",
+        refPhoto: "IMG_5388.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Dentelle • 3D",
+        desc: "Rosace circulaire finement ajourée d'une couronne de petits cœurs entrelacés en blanc pur satiné, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-61",
+        name: "BO Créole Dentelle Bohème Blanc",
+        refPhoto: "IMG_5390.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Bohème • Chic",
+        desc: "Créole goutte ornée d'un croissant en dentelle ajourée mêlant petits cœurs et pétales festonnés en blanc lumineux sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-62",
+        name: "BO Fleur de Lotus Épure Blanc",
+        refPhoto: "IMG_5392.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Zen • Pureté",
+        desc: "Fleur de lotus ajourée aux pétales fins et symétriques en blanc satiné, offrant une allure aérienne et lumineuse avec attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-63",
+        name: "BO Rameau de Fougère Blanc",
+        refPhoto: "IMG_5394.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-rameau-feuilles",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Botanique",
+        desc: "Branche délicate de feuillage champêtre finement découpée en blanc pur, ultra-légère à porter et montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-64",
+        name: "BO Petit Chat Porte-Bonheur Blanc",
+        refPhoto: "IMG_5396.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Kawaii • Chat",
+        desc: "Adorable chaton souriant levant la patte façon Maneki-neko, réalisé en blanc satiné léger avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-65",
+        name: "BO Chat Origami Géométrique Blanc",
+        refPhoto: "IMG_5398.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Origami • Chat",
+        desc: "Silhouette de chat assis dessinée en facettes géométriques ajourées façon pliage origami blanc pur, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-66",
+        name: "BO Souris Spirales Fantaisie Blanc",
+        refPhoto: "IMG_5400.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Fantaisie",
+        desc: "Silhouette ludique à oreilles rondes ornée d'arabesques en spirale ajourées en blanc pur, sublimée par des crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-67",
+        name: "BO Main Cœur Coréen & Petit Cœur",
+        refPhoto: "IMG_5402.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-double-goutte",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Tendance • Love",
+        desc: "Création articulée en deux éléments reliant un petit cœur plein à une main faisant le signe du cœur du bout des doigts, montée sur anneaux et crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-68",
+        name: "BO Silhouette Féminine Turquoise Irisé",
+        refPhoto: "IMG_6004.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "Artistique • 3D",
+        desc: "Silhouette féminine stylisée inscrite dans un double cadre arabesque aux reflets changeants vert lagon et turquoise métallisé, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-69",
+        name: "BO Double Losange Courbe Lagon Irisé",
+        refPhoto: "IMG_6006.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-double-goutte",
+        defaultColor: "Turquoise lagon",
+        defaultHook: "Argentée",
+        ribbon: "Irisé • 3D",
+        desc: "Double goutte losangée aux lignes fluides décalées, imprimée en filament soyeux bicolore bleu lagon et vert d'eau sur crochets argentés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-70",
+        name: "BO Hexagone Feuillage Caméléon",
+        refPhoto: "IMG_6008.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "Botanique • 3D",
+        desc: "Cadre hexagonal géométrique traversé de deux tiges feuillues ajourées aux reflets changeants vert émeraude et prune métallisé, monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-71",
+        name: "BO Treillis Losange Bleu Nuit Scintillant",
+        refPhoto: "IMG_6010.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Argentée",
+        ribbon: "Élégance • 3D",
+        desc: "Pendentif architectural en treillis losangé aux courbes entrelacées, réalisé en filament bleu nuit pailleté et monté sur crochets argentés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-72",
+        name: "BO Goutte 3D Sculptée Vert Sapin Irisé",
+        refPhoto: "IMG_6013.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "Volume • 3D",
+        desc: "Goutte architecturale creuse à lamelles ajourées façon ruban souple en 3D, imprimée en vert sapin profond aux reflets scintillants avec dormeuses dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-73",
+        name: "BO Mini Créole Fleur Vert Émeraude",
+        refPhoto: "IMG_6035.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Vert foncé",
+        defaultHook: "Argentée",
+        ribbon: "Créole • Fleur",
+        desc: "Petite créole argentée accompagnée d'une fleur à cinq pétales arrondis en vert émeraude pailleté, légère et facile à porter au quotidien.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-74",
+        name: "BO Puces Feuille Monstera Émeraude",
+        refPhoto: "IMG_6040.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "monstera",
+        defaultColor: "Vert bleu",
+        defaultHook: "Argentée",
+        ribbon: "Puces • Tropical",
+        desc: "Puces d'oreilles délicates en forme de feuille Monstera ajourée aux reflets vert forêt et bleu canard métallisé, ultra-légères.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-75",
+        name: "BO Puces Rose Sculptée Lagon Irisé",
+        refPhoto: "IMG_6043.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-fleur-plissee",
+        defaultColor: "Vert bleu",
+        defaultHook: "Argentée",
+        ribbon: "Puces • 3D",
+        desc: "Petites roses en relief 3D aux pétales délicatement superposés, imprimées en filament caméléon turquoise lagon et reflets sombres.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-76",
+        name: "BO Puces Petite Fleur Rouge Pailleté",
+        refPhoto: "IMG_6045.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "pampille-fleur",
+        defaultColor: "Rouge",
+        defaultHook: "Argentée",
+        ribbon: "Puces • Fleur",
+        desc: "Puces d'oreilles fleuries à cinq pétales ajourées en leur centre, réalisées en rouge framboise scintillant pour une touche lumineuse et discrète.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-77",
+        name: "BO Puces Pastille Léopard Noir & Émeraude",
+        refPhoto: "IMG_6048.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-disque-leopard",
+        defaultColor: "Noir",
+        defaultHook: "Argentée",
+        ribbon: "Puces • Léopard",
+        desc: "Puces rondes bicolores au motif léopard noir profond rehaussé de taches vert émeraude scintillant imprimées directement dans la matière.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-78",
+        name: "BO Grande Fleur Rayonnante Turquoise Glacé",
+        refPhoto: "IMG_6050.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-fleur-rayons-front",
+        defaultColor: "Turquoise lagon",
+        defaultHook: "Argentée",
+        ribbon: "Fleur • 3D",
+        desc: "Fleur grand format à six pétales festonnés et finement striés de rayons translucides bleu lagon et turquoise scintillant, montée sur crochets argentés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-79",
+        name: "BO Créole Dentelle Bohème Émeraude",
+        refPhoto: "IMG_6054.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "Bohème • Chic",
+        desc: "Créole goutte ornée d'un croissant en dentelle ajourée mêlant petits cœurs et pétales festonnés en vert émeraude irisés sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-80",
+        name: "BO Arche Arc-en-Ciel & Pastille Émeraude",
+        refPhoto: "IMG_6058.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "arcs",
+        defaultColor: "Vert bleu",
+        defaultHook: "Dorée",
+        ribbon: "Collection 2027",
+        desc: "Arche géométrique à cinq rainures texturées suspendue sous une pastille ronde pailletée, imprimée en filament caméléon vert émeraude et bleu nuit avec attaches dorées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-81",
+        name: "BO Mini Créole Fleur Bleu Nuit Pailleté",
+        refPhoto: "IMG_6154.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Bleu foncé moucheté",
+        defaultHook: "Dorée",
+        ribbon: "Créole • Fleur",
+        desc: "Petite créole dorée ornée d'une fleur ajourée à cinq pétales arrondis en bleu nuit profond pailleté, légère et lumineuse au quotidien.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-82",
+        name: "BO Mini Créole Fleur Bleu Roi",
+        refPhoto: "IMG_6155.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Bleu",
+        defaultHook: "Argentée",
+        ribbon: "Créole • Fleur",
+        desc: "Petite créole argentée accompagnée d'une fleur à cinq pétales ajourée en bleu cobalt éclatant, facile à assortir à toutes vos tenues.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-83",
+        name: "BO Mini Créole Fleur Rouge Pailleté",
+        refPhoto: "IMG_6156.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Rouge",
+        defaultHook: "Dorée",
+        ribbon: "Créole • Fleur",
+        desc: "Petite créole dorée rehaussée d'une fleur ajourée à cinq pétales rouge vif scintillant, pour une touche pétillante et raffinée.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-84",
+        name: "BO Mini Créole Rosace Dentelle Bleu Roi",
+        refPhoto: "IMG_6160.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        defaultColor: "Bleu",
+        defaultHook: "Dorée",
+        ribbon: "Créole • Dentelle",
+        desc: "Petite créole dorée habillée d'une délicate rosace florale ajourée en bleu roi intense, ultra-légère à porter.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-85",
+        name: "BO Mini Créole Pastille Léopard Émeraude",
+        refPhoto: "IMG_6161.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-disque-leopard",
+        defaultColor: "Noir",
+        defaultHook: "Argentée",
+        ribbon: "Créole • Léopard",
+        desc: "Petite créole argentée portant un disque bicolore au motif léopard noir profond et taches vert émeraude scintillant.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-86",
+        name: "BO Mini Créole Chat Origami Blanc",
+        refPhoto: "IMG_6162.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "hexagone",
+        defaultColor: "Blanc",
+        defaultHook: "Dorée",
+        ribbon: "Créole • Chat",
+        desc: "Petite créole dorée associée à une silhouette de chat assis en facettes origami ajourées blanc pur satiné.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-87",
+        name: "BO Trilogie Géométrique & Fleur Vert Sapin",
+        refPhoto: "IMG_6163.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-double-goutte",
+        defaultColor: "Vert foncé",
+        defaultHook: "Argentée",
+        ribbon: "Articulée • 3D",
+        desc: "Création articulée en trois éléments reliant un trapèze, un demi-cercle et une petite fleur ajourée en vert sapin pailleté sur dormeuses argentées.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-88",
+        name: "BO Goutte 3D Sculptée Vert Prairie Scintillant",
+        refPhoto: "IMG_6757_2.jpg",
+        refPhotos: "IMG_6757_2.jpg & IMG_6758_2.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        altShapeKey: "cat-goutte-3d-side",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "2 Angles • 3D",
+        desc: "Goutte architecturale en volume creux à lamelles ajourées façon ruban plié en 3D (vue sur présentoir et vue à plat de la paire complète), réalisée en vert prairie pailleté avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-89",
+        name: "BO Grande Fleur Rayonnante Noir Prismatique",
+        refPhoto: "IMG_6766_2.jpg",
+        refPhotos: "IMG_6766_2.jpg & IMG_6767_2.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-fleur-rayons-front",
+        altShapeKey: "cat-fleur-rayons-pair",
+        defaultColor: "Noir",
+        defaultHook: "Argentée",
+        ribbon: "2 Angles • Fleur",
+        desc: "Fleur grand format à six pétales festonnés et finement striés de rayons noir profond aux reflets holographiques irisés (vue portée sur présentoir et vue de la paire sur crochets argentés).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-90",
+        name: "BO Grande Fleur Coquelicot Rose Corail",
+        refPhoto: "IMG_6768.jpg",
+        refPhotos: "IMG_6768.jpg & IMG_6769.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-fleur-rayons-front",
+        altShapeKey: "cat-fleur-rayons-pair",
+        defaultColor: "Orange rosé",
+        defaultHook: "Dorée",
+        ribbon: "2 Angles • Fleur",
+        desc: "Grande fleur façon coquelicot nervuré au cœur ajouré et pétales ondulés en rose corail nacré scintillant (vue sur présentoir et vue à plat de la paire avec crochets dorés).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-91",
+        name: "BO Grand Mandala Dentelle Vert Émeraude",
+        refPhoto: "IMG_6770.jpg",
+        refPhotos: "IMG_6770.jpg & IMG_6771.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "dentelle",
+        altShapeKey: "dentelle",
+        defaultColor: "Vert foncé",
+        defaultHook: "Argentée",
+        ribbon: "2 Angles • Mandala",
+        desc: "Médaillon mandala grand format finement ciselé de motifs floraux ajourés en vert émeraude scintillant (vue sur présentoir et vue de la paire sur crochets métal foncé).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-92",
+        name: "BO Cône Spirale Treillis Gris Métallisé",
+        refPhoto: "IMG_6772.jpg",
+        refPhotos: "IMG_6772.jpg & IMG_6773.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-goutte-3d-front",
+        altShapeKey: "cat-goutte-3d-side",
+        defaultColor: "Gris",
+        defaultHook: "Dorée",
+        ribbon: "2 Angles • Volume 3D",
+        desc: "Pendentif conique en 3D creuse tissé d'un maillage losangé ajouré en gris acier métallisé soyeux (vue suspendue et vue debout de la paire complète avec attaches dorées).",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-93",
+        name: "BO Aile de Papillon Monarque Gris Métallisé",
+        refPhoto: "IMG_6774.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-aile-papillon",
+        defaultColor: "Gris",
+        defaultHook: "Dorée",
+        ribbon: "Papillon • 3D",
+        desc: "Aile de papillon monarque délicatement nervurée et ajourée en gris acier métallisé satiné, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-94",
+        name: "BO Disque Ondes Fluides Gris Anthracite",
+        refPhoto: "IMG_6776.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Gris bleuté",
+        defaultHook: "Dorée",
+        ribbon: "Graphique • 3D",
+        desc: "Médaillon circulaire traversé de vagues parallèles organiques en gris anthracite métallisé, léger à porter et monté sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-95",
+        name: "BO Étoile de Mer Origami Gris Acier",
+        refPhoto: "IMG_6778.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "cat-etoile-mer-argentee",
+        defaultColor: "Gris",
+        defaultHook: "Dorée",
+        ribbon: "Origami • 3D",
+        desc: "Étoile de mer sculptée aux cinq branches ajourées et striées façon origami plissé en gris acier métallisé satiné, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-96",
+        name: "BO Rosace Géométrique Étoilée Noir",
+        refPhoto: "IMG_6780.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-tourbillon-ondes",
+        defaultColor: "Noir",
+        defaultHook: "Dorée",
+        ribbon: "Graphique",
+        desc: "Grand cercle ajouré d'une étoile géométrique à huit branches entrelacées en noir mat texturé, léger et sublimé par des crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-97",
+        name: "BO Goutte Ondes Ajourées Cuivre Doré",
+        refPhoto: "IMG_6782.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-goutte-ondes",
+        defaultColor: "Orange",
+        defaultHook: "Argentée",
+        ribbon: "Collection 2027",
+        desc: "Goutte pendante parcourue de courbes ondulées ajourées aux reflets cuivre et ambre doré soyeux, montée sur crochets métal foncé.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-98",
+        name: "BO Double Goutte & Pastille Cuivre Doré",
+        refPhoto: "IMG_6784.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-double-goutte",
+        defaultColor: "Orange",
+        defaultHook: "Argentée",
+        ribbon: "Articulée",
+        desc: "Modèle articulé associant une pastille ronde brillante à une double goutte concentrique en filament cuivre doré soyeux.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-99",
+        name: "BO Colibri en Vol Cuivre Doré",
+        refPhoto: "IMG_6786.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-colibri",
+        defaultColor: "Orange",
+        defaultHook: "Argentée",
+        ribbon: "Poétique",
+        desc: "Silhouette délicate d'un colibri déployant ses ailes au cœur d'une goutte ajourée aux reflets ambre cuivré lumineux.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-100",
+        name: "BO Rameau Feuillage Vert Prairie",
+        refPhoto: "IMG_6788.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-rameau-feuilles",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "Botanique",
+        desc: "Branche végétale élancée aux folioles texturées en vert prairie pailleté lumineux, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-101",
+        name: "BO Ruban Torsadé 3D Bleu Cobalt",
+        refPhoto: "IMG_6790.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "galet",
+        defaultColor: "Bleu",
+        defaultHook: "Argentée",
+        ribbon: "Volume • 3D",
+        desc: "Goutte sculpturale en ruban vrillé en trois dimensions d'un bleu cobalt intense satiné, ultra-légère et montée sur crochets argentés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-102",
+        name: "BO Mini Créole Fleur Pêche & Or Irisé",
+        refPhoto: "IMG_6792.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "b4-creole-fleur",
+        defaultColor: "Orange rosé",
+        defaultHook: "Argentée",
+        ribbon: "Créole • Fleur",
+        desc: "Petite créole argentée ornée d'une fleur à cinq pétales texturés au dégradé bicolore pêche rosé et or nacré.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-103",
+        name: "BO Silhouette Féminine Vert Prairie",
+        refPhoto: "IMG_6798.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-silhouette-arabesque",
+        defaultColor: "Vert foncé",
+        defaultHook: "Dorée",
+        ribbon: "Artistique • 3D",
+        desc: "Silhouette féminine stylisée inscrite dans un double cadre arabesque en vert prairie pailleté éclatant, montée sur crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-104",
+        name: "BO Fleur de Cerisier Sakura Corail",
+        refPhoto: "IMG_6800.jpg",
+        price: 4.00,
+        category: "boucles",
+        shapeKey: "pampille-fleur",
+        defaultColor: "Orange rosé",
+        defaultHook: "Dorée",
+        ribbon: "Printemps • Fleur",
+        desc: "Fleur de cerisier à cinq pétales délicatement échancrés, imprimée en rose corail translucide pailleté avec crochets dorés.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-105",
+        name: "BO Disque Léopard Blanc Noir & Émeraude",
+        refPhoto: "IMG_6843.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-disque-leopard",
+        defaultColor: "Blanc",
+        defaultHook: "Argentée",
+        ribbon: "Léopard • 3D",
+        desc: "Disque ajouré excentré au motif léopard tricolore imprimé directement dans la matière : fond blanc nacré, taches noires et cœur vert émeraude scintillant, monté sur crochets métal foncé.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-106",
+        name: "BO Disque Léopard Blanc Noir & Rose",
+        refPhoto: "IMG_6844.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-disque-leopard",
+        defaultColor: "Blanc",
+        defaultHook: "Argentée",
+        ribbon: "Léopard • 3D",
+        desc: "Disque ajouré excentré au motif léopard tricolore associant fond blanc nacré, contours noirs et cœur rose pastel lumineux, monté sur crochets métal foncé.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
+      },
+      {
+        id: "cat-107",
+        name: "BO Libellule Vitrail Rose & Émeraude",
+        refPhoto: "IMG_6845.jpg",
+        price: 4.50,
+        category: "boucles",
+        shapeKey: "b4-aile-papillon",
+        defaultColor: "Bicolore vert et rose",
+        defaultHook: "Argentée",
+        ribbon: "Vitrail • 3D",
+        desc: "Libellule délicate façon vitrail cloisonné de noir aux ailes translucides nacrées rose pastel, blanc givré et vert émeraude, montée sur crochets métal foncé.",
+        colors: PLA_COLORS,
+        hooks: DEFAULT_HOOKS
       }
     ];
 
@@ -1084,6 +2344,7 @@
     let modalSelectedHook = DEFAULT_HOOKS[0];
     let modalQty = 1;
     let modalTab = "photo";
+    let customUploadedFile = null;
 
     // Variables Three.js
     let threeScene = null;
@@ -1093,6 +2354,9 @@
     let threeAnimId = null;
     let isDragging3D = false;
     let prevMouse3D = { x: 0, y: 0 };
+    let lastKnownScrollY = 0;
+    let isResizingViewport = false;
+    let resizeViewportTimer = null;
 
     try {
       const savedPhotos = localStorage.getItem("lj3d_real_photos");
@@ -1127,7 +2391,7 @@
     // Affichage "Image en cours" à la place des visuels créés (sauf si une vraie photo est chargée)
     function hasRealPhoto(product) {
       const photos = uploadedRealPhotos[product.id] || product.userPhotos || [];
-      return photos.length > 0;
+      return photos.length > 0 || Boolean(product.refPhoto);
     }
 
     function renderProductVisual(product, colorObj, hookObj, useAlt = false) {
@@ -1139,6 +2403,7 @@
       return `
         <div class="w-full h-full rounded-2xl border border-dashed border-charcoal/20 bg-cream/70 flex flex-col items-center justify-center p-4 text-center select-none">
           <span class="font-serif text-lg sm:text-xl font-semibold text-charcoal/55 italic">Image en cours</span>
+          ${product.refPhoto ? `<span class="text-[11px] text-charcoal/45 mt-1 font-medium">${product.refPhoto}</span>` : ""}
         </div>
       `;
     }
@@ -1688,16 +2953,94 @@
       const color = document.getElementById("customColorSelect").value;
       const hook = document.getElementById("customHookSelect").value;
       const idea = document.getElementById("customIdea").value.trim();
+      const fileMention = customUploadedFile ? ` • Visuel : ${customUploadedFile.name}` : "";
 
       const customProduct = {
         id: "sur-mesure-" + Date.now(),
         name: `Création Sur-Mesure (${customer})`,
         price: 6.00
       };
-      addItemToCart(customProduct, color, `${hook} • ${idea.slice(0, 35)}... (${contact})`, 1, true);
+      addItemToCart(customProduct, color, `${hook} • ${idea.slice(0, 35)}... (${contact})${fileMention}`, 1, true);
       e.target.reset();
+      customUploadedFile = null;
+      const statusEl = document.getElementById("customFileStatus");
+      if (statusEl) {
+        statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
+      }
+      updateCustomColorBubble();
       openCart();
       showToast("Demande sur-mesure 48H ajoutée au panier !");
+    }
+
+    function updateCustomColorBubble() {
+      const sel = document.getElementById("customColorSelect");
+      const bubble = document.getElementById("customColorBubble");
+      if (!sel || !bubble) return;
+      const found = PLA_COLORS.find(c => c.name === sel.value) || PLA_COLORS[0];
+      bubble.setAttribute("style", getSwatchStyle(found));
+      bubble.title = found.name;
+    }
+
+    function handleCustomDesignFileChange(inputEl) {
+      const statusEl = document.getElementById("customFileStatus");
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) {
+        customUploadedFile = null;
+        if (statusEl) statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
+        return;
+      }
+
+      const maxBytes = 2 * 1024 * 1024; // 2 Mo maximum
+      if (file.size > maxBytes) {
+        inputEl.value = "";
+        customUploadedFile = null;
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-terracotta font-semibold">⚠️ Fichier trop volumineux (${(file.size / (1024 * 1024)).toFixed(2)} Mo). Limite : 2 Mo maximum.</span>`;
+        }
+        showToast("Le fichier dépasse la limite autorisée de 2 Mo.");
+        return;
+      }
+
+      const sizeKo = Math.max(1, Math.round(file.size / 1024));
+      if (file.type && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          customUploadedFile = { name: file.name, size: file.size, dataUrl: ev.target.result };
+          if (statusEl) {
+            statusEl.innerHTML = `
+              <img src="${ev.target.result}" alt="Aperçu visuel" class="w-9 h-9 rounded-lg object-cover border border-charcoal/15 shrink-0" />
+              <div class="min-w-0">
+                <p class="font-semibold text-charcoal truncate">${file.name}</p>
+                <p class="text-[11px] text-sage font-medium">✓ Validé (${sizeKo} Ko / 2 Mo max)</p>
+              </div>
+              <button type="button" onclick="clearCustomDesignFile()" class="ml-auto px-2 py-1 rounded-lg bg-cream hover:bg-sand text-[11px] font-semibold text-charcoal">Retirer</button>
+            `;
+          }
+        };
+        reader.readAsDataURL(file);
+      } else {
+        customUploadedFile = { name: file.name, size: file.size };
+        if (statusEl) {
+          statusEl.innerHTML = `
+            <div class="min-w-0">
+              <p class="font-semibold text-charcoal truncate">📄 ${file.name}</p>
+              <p class="text-[11px] text-sage font-medium">✓ Validé (${sizeKo} Ko / 2 Mo max)</p>
+            </div>
+            <button type="button" onclick="clearCustomDesignFile()" class="ml-auto px-2 py-1 rounded-lg bg-cream hover:bg-sand text-[11px] font-semibold text-charcoal">Retirer</button>
+          `;
+        }
+      }
+      showToast(`Visuel « ${file.name} » ajouté !`);
+    }
+
+    function clearCustomDesignFile() {
+      const inputEl = document.getElementById("customDesignFile");
+      const statusEl = document.getElementById("customFileStatus");
+      if (inputEl) inputEl.value = "";
+      customUploadedFile = null;
+      if (statusEl) {
+        statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
+      }
     }
 
     function updateCartQty(key, delta) {
@@ -1818,10 +3161,51 @@
     }
 
     function handleBackdropClick(e, containerId, closeFn) {
+      if (isResizingViewport) return;
       if (e.target && e.target.id === containerId) {
         closeFn();
       }
     }
+
+    // Préservation de la position de défilement et de l'état lors du redimensionnement de l'écran
+    window.addEventListener("scroll", () => {
+      if (!isResizingViewport) {
+        lastKnownScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      isResizingViewport = true;
+      const savedY = lastKnownScrollY;
+
+      // Si le menu mobile était ouvert et que l'écran passe en format bureau, on le masque proprement
+      if (window.innerWidth >= 768) {
+        const mobileMenu = document.getElementById("mobileMenu");
+        if (mobileMenu) mobileMenu.classList.add("hidden");
+      }
+
+      // Si la vue 3D est ouverte, on adapte uniquement la taille du canvas sans fermer la fenêtre
+      const modal3D = document.getElementById("modal3DContainer");
+      const holder = document.getElementById("threeCanvasHolder");
+      if (modal3D && !modal3D.classList.contains("hidden") && threeRenderer && threeCamera && holder) {
+        const w = holder.clientWidth || 340;
+        const h = holder.clientHeight || 340;
+        threeRenderer.setSize(w, h);
+        threeCamera.aspect = w / h;
+        threeCamera.updateProjectionMatrix();
+      }
+
+      // Maintien de la position de lecture actuelle pour éviter tout saut vers le haut
+      if (savedY > 0 && Math.abs((window.scrollY || 0) - savedY) > 20) {
+        window.scrollTo(0, savedY);
+      }
+
+      clearTimeout(resizeViewportTimer);
+      resizeViewportTimer = setTimeout(() => {
+        isResizingViewport = false;
+        lastKnownScrollY = window.scrollY || window.pageYOffset || 0;
+      }, 250);
+    }, { passive: true });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -1838,6 +3222,7 @@
       const customColorSel = document.getElementById("customColorSelect");
       if (customColorSel) {
         customColorSel.innerHTML = PLA_COLORS.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+        updateCustomColorBubble();
       }
       renderPalettePreview();
       renderCatalog();
