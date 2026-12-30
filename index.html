@@ -169,8 +169,8 @@
         <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
           Sur-Mesure
         </a>
-        <a href="#mon-entreprise" data-nav="mon-entreprise" onclick="setActiveNav('mon-entreprise')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
-          Mon Entreprise
+        <a href="#autres-objets" data-nav="autres-objets" onclick="setActiveNav('autres-objets')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
+          Autres objets
         </a>
       </nav>
 
@@ -203,255 +203,51 @@
       <a href="#catalogue" data-nav="catalogue" onclick="setActiveNav('catalogue'); toggleMobileMenu()" class="mobile-nav-link nav-active-mint block px-4 py-2 rounded-xl text-xs font-semibold">Catalogue</a>
       <a href="#editions-moment" data-nav="editions-moment" onclick="setActiveNav('editions-moment'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Éditions du moment</a>
       <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Sur-Mesure</a>
-      <a href="#mon-entreprise" data-nav="mon-entreprise" onclick="setActiveNav('mon-entreprise'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Mon Entreprise</a>
+      <a href="#autres-objets" data-nav="autres-objets" onclick="setActiveNav('autres-objets'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Autres objets</a>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 3. BANDEAU DES 37 COULEURS PLA DISPONIBLES                             -->
+  <!-- 6B. AUTRES OBJETS — DÉCO, PAR SAISON & PAR UTILITÉ                    -->
   <!-- ===================================================================== -->
-  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 pb-2">
-    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-charcoal/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Personnalisation à la carte</span>
-        <h1 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">37 coloris PLA biosourcés disponibles pour chaque modèle</h1>
-      </div>
-      <div class="w-full md:max-w-xl">
-        <div id="palettePreview" class="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-1.5 overflow-x-auto no-scrollbar py-1 px-0.5"></div>
-        <p class="sm:hidden text-[10px] text-charcoal/55 mt-1">← Glissez horizontalement pour parcourir les 37 nuances</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 4. CATALOGUE COMPLET DES CRÉATIONS                                    -->
-  <!-- ===================================================================== -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
-    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-charcoal/10 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Boutique Artisanale • 115 Créations</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Catalogue Complet</h2>
+  <section id="autres-objets" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-sand/70 rounded-3xl p-6 sm:p-10 border border-charcoal/10 space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold">
+            🏡 Maison & Cadeaux • 37 coloris PLA biosourcés
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Autres objets imprimés en 3D</h2>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            Découvrez nos créations pour la maison et le quotidien, regroupées par univers : <strong>Objets Déco</strong>, <strong>Créations par Saison</strong> et <strong>Objets Utiles</strong>. Tous nos objets sont imprimés à la demande dans la teinte PLA de votre choix.
+          </p>
         </div>
 
+        <!-- Filtres rapides par regroupement -->
         <div class="flex flex-wrap items-center gap-2">
-          <div class="relative flex-1 sm:flex-initial">
-            <input
-              type="search"
-              oninput="handleSearch(this.value)"
-              placeholder="Rechercher un modèle, fleur, chat..."
-              class="w-full sm:w-64 pl-9 pr-4 py-2 rounded-full bg-cream border border-charcoal/15 text-xs sm:text-sm focus:outline-none focus:border-terracotta"
-            />
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-charcoal/50">🔍</span>
-          </div>
-
-          <button
-            type="button"
-            onclick="openBlobConfigModal()"
-            class="px-4 py-2 rounded-full bg-terracotta/15 hover:bg-terracotta hover:text-white text-terracotta text-xs font-bold border border-terracotta/30 transition"
-            title="Synchroniser vos photos depuis Vercel Blob"
-          >
-            🔗 Synchroniser photos Vercel (<span id="linkedPhotosCounter">0</span>)
+          <button type="button" data-obj-group="all" onclick="setOtherObjectsGroup('all')" class="obj-group-btn px-4 py-1.5 rounded-full bg-charcoal text-white text-xs font-semibold border border-charcoal/15 transition">
+            Tout voir
           </button>
-
-          <button
-            type="button"
-            onclick="openAddPhotoModal()"
-            class="px-4 py-2 rounded-full bg-mintlight hover:bg-sage hover:text-white text-sage text-xs font-bold border border-sage/25 transition"
-          >
-            + Ajouter un modèle (4,00 €)
+          <button type="button" data-obj-group="deco" onclick="setOtherObjectsGroup('deco')" class="obj-group-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-cream transition">
+            🏺 Déco
+          </button>
+          <button type="button" data-obj-group="saison" onclick="setOtherObjectsGroup('saison')" class="obj-group-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-cream transition">
+            🍂 Par Saison
+          </button>
+          <button type="button" data-obj-group="utilite" onclick="setOtherObjectsGroup('utilite')" class="obj-group-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-cream transition">
+            🛠️ Par Utilité
           </button>
         </div>
       </div>
 
-      <!-- Filtres par catégorie -->
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" data-cat="all" onclick="setCategory('all')" class="cat-btn px-4 py-1.5 rounded-full bg-charcoal text-white text-xs font-semibold border border-charcoal/15 transition">
-          Tout voir
-        </button>
-        <button type="button" data-cat="boucles" onclick="setCategory('boucles')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-sand transition">
-          Boucles d'oreilles
-        </button>
-        <button type="button" data-cat="pampilles" onclick="setCategory('pampilles')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-sand transition">
-          Pampilles modulables
-        </button>
-        <button type="button" data-cat="fleuries" onclick="setCategory('fleuries')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-sand transition">
-          🌸 Fleuries
-        </button>
-        <button type="button" data-cat="3d" onclick="setCategory('3d')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-sand transition">
-          🧊 3D
-        </button>
-      </div>
-    </div>
+      <!-- Conteneur des 3 groupes d'objets -->
+      <div id="otherObjectsContainer" class="space-y-8"></div>
 
-    <!-- Grille des articles du catalogue -->
-    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. ÉDITIONS DU MOMENT                                                 -->
-  <!-- ===================================================================== -->
-  <section id="editions-moment" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-5 sm:p-6 border border-charcoal/10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Collection Capsule</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Éditions du moment — 4,00 €</h2>
-      </div>
-      <button type="button" onclick="addAllChristmasBundle()" class="px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold transition self-start sm:self-auto">
-        + Ajouter le lot complet (4 paires)
-      </button>
-    </div>
-    <div id="christmasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6. PERSONNALISATION SUR-MESURE                                        -->
-  <!-- ===================================================================== -->
-  <section id="sur-mesure" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 space-y-4">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold">
-          ✨ Atelier Sur-Mesure • 5,00 €
-        </span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Configurez votre projet unique</h2>
-        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-          Une forme particulière, un prénom, un motif ou une association de couleurs spéciale ? Décrivez votre envie et joignez un croquis ou une photo d'inspiration. Réalisation sous 48h !
-        </p>
-
-        <!-- Visuel compact : Photo officielle Sur-Mesure Les Juliettes 3D -->
-        <div class="max-w-xs sm:max-w-sm rounded-2xl overflow-hidden border border-charcoal/10 shadow-xs bg-sand/40">
-          <div class="relative aspect-[4/3] w-full overflow-hidden">
-            <img
-              src="Gemini_Generated_Image_88c320ac16160bb9.jpeg"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x450/E5F2EA/2C2623?text=Les+Juliettes+3D+%E2%80%A2+Sur-Mesure';"
-              alt="Les Juliettes 3D — Personnalisation sur demande, proposition visuelle en 48h maximum"
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-          <div class="px-3.5 py-2.5 bg-cream/90 border-t border-charcoal/10 flex items-center justify-between gap-2">
-            <div>
-              <p class="font-serif text-sm sm:text-base font-bold text-charcoal leading-tight">
-                Envoyez-nous vos envies, nous modélisons !
-              </p>
-              <p class="text-[11px] text-charcoal/70 leading-snug">
-                Proposition visuelle en 48h maximum avant impression 3D.
-              </p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[10px] font-bold uppercase shrink-0">
-              48h max
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <form onsubmit="submitCustomOrder(event)" class="lg:col-span-7 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Votre prénom *</label>
-            <input type="text" id="customName" required placeholder="Ex : Camille" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-xs sm:text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-charcoal/80 mb-1">E-mail ou Instagram *</label>
-            <input type="text" id="customContact" required placeholder="camille@email.fr ou @camille" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-xs sm:text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Couleur PLA souhaitée (37 nuances)</label>
-            <div class="flex items-center gap-2.5">
-              <span id="customColorBubble" class="w-8 h-8 rounded-full border border-charcoal/25 shadow-2xs shrink-0" style="background-color: #FFFFFF;"></span>
-              <select id="customColorSelect" onchange="updateCustomColorBubble()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-xs sm:text-sm"></select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Finition des attaches</label>
-            <select id="customHookSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-xs sm:text-sm">
-              <option value="Dorée">Acier Doré</option>
-              <option value="Argentée">Acier Argenté</option>
-              <option value="Clips sans perçage">Clips sans perçage</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-charcoal/80 mb-1">Description de votre idée *</label>
-          <textarea id="customIdea" rows="2" required placeholder="Décrivez la forme, les dimensions souhaitées, le style..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-xs sm:text-sm"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-charcoal/80 mb-1">Photo, dessin ou visuel d'inspiration (2 Mo max)</label>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl bg-cream border border-dashed border-charcoal/20">
-            <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-sand border border-charcoal/15 text-xs font-semibold text-charcoal shrink-0 transition">
-              <span>📎 Choisir un fichier</span>
-              <input type="file" id="customDesignFile" accept="image/*,.svg,.pdf" class="hidden" onchange="handleCustomDesignFileChange(this)" />
-            </label>
-            <div id="customFileStatus" class="flex items-center gap-2.5 text-xs text-charcoal/65 min-w-0 flex-1">
-              <span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>
-            </div>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
-          Ajouter ma création sur-mesure au panier (5,00 €)
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6B. MON ENTREPRISE — SAVOIR-FAIRE & ENGAGEMENTS                       -->
-  <!-- ===================================================================== -->
-  <section id="mon-entreprise" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-    <div class="bg-sand/70 rounded-3xl p-6 sm:p-10 border border-charcoal/10 space-y-8">
-      <div class="max-w-3xl space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold">
-          🇫🇷 Artisanat Français • Fabrication à la demande
-        </span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Mon Entreprise — L'histoire des Juliettes 3D</h2>
-        <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-          Née d'une passion pour le design délicat et les nouvelles technologies de fabrication douce, <strong>Les Juliettes 3D</strong> imagine, modélise et imprime des bijoux poétiques en petite série dans notre atelier en France. Chaque paire est pensée pour sublimer votre quotidien sans jamais peser sur vos oreilles.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-charcoal/10 space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-mintlight text-sage flex items-center justify-center text-lg">🌱</div>
-          <h3 class="font-serif text-xl font-bold text-charcoal">PLA Biosourcé</h3>
-          <p class="text-xs text-charcoal/70 leading-relaxed">
-            Nos créations sont imprimées en PLA végétal (issu d'amidon de maïs), biodégradable, sans odeur et respectueux de la planète.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-charcoal/10 space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg">🪶</div>
-          <h3 class="font-serif text-xl font-bold text-charcoal">Plume (~2 grammes)</h3>
-          <p class="text-xs text-charcoal/70 leading-relaxed">
-            Grâce à la finesse de l'impression 3D ajourée, nos boucles d'oreilles sont ultra-légères et se font oublier toute la journée.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-charcoal/10 space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-mintlight text-sage flex items-center justify-center text-lg">✨</div>
-          <h3 class="font-serif text-xl font-bold text-charcoal">Attaches en Acier</h3>
-          <p class="text-xs text-charcoal/70 leading-relaxed">
-            Tous nos crochets, anneaux et dormeuses sont en acier doré ou argenté, doux pour les oreilles et agréables à porter au quotidien.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-charcoal/10 space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg">🎨</div>
-          <h3 class="font-serif text-xl font-bold text-charcoal">37 Nuances à la carte</h3>
-          <p class="text-xs text-charcoal/70 leading-relaxed">
-            Zéro surproduction : chaque paire est fabriquée spécialement pour vous dans la couleur exacte que vous avez choisie.
-          </p>
-        </div>
-      </div>
-
+      <!-- Bandeau contact / demande spéciale objet -->
       <div class="bg-white rounded-2xl p-5 border border-charcoal/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <p class="font-serif text-lg font-bold text-charcoal">Une question, un événement ou une commande groupée ?</p>
-          <p class="text-xs text-charcoal/70">Écrivez-nous directement par e-mail ou retrouvez nos coulisses d'atelier sur Instagram & Pinterest.</p>
+          <p class="font-serif text-lg font-bold text-charcoal">Envie d'un objet déco, saisonnier ou pratique sur-mesure ?</p>
+          <p class="text-xs text-charcoal/70">Contactez-nous par e-mail ou sur Instagram pour imprimer votre modèle dans l'une de nos 37 couleurs PLA.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a href="mailto:lesjuliettes3d@gmail.com" class="px-4 py-2 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition">
@@ -2467,6 +2263,7 @@
     let uploadedProductPhotos = {};
     let cart = [];
     let activeCategory = "all";
+    let activeOtherObjectsGroup = "all";
     let searchQuery = "";
     let shippingMethod = "envelope";
     let currentModalProduct = null;
@@ -2476,249 +2273,249 @@
     let currentModalTab = "photo";
     let customUploadedDesign = null;
 
-    // Chargement des préférences enregistrées localement
-    try {
-      const savedBase = localStorage.getItem("lj3d_blob_base_url");
-      if (savedBase && savedBase.trim()) {
-        VERCEL_BLOB_BASE_URL = savedBase.trim();
+    // 4. Autres objets regroupés par Déco, par Saison et par Utilité
+    const OTHER_OBJECTS_GROUPS = [
+      {
+        key: "deco",
+        icon: "🏺",
+        title: "Objets Déco",
+        subtitle: "Pièces sculpturales et poétiques pour habiller vos étagères, tables et intérieurs."
+      },
+      {
+        key: "saison",
+        icon: "🍂",
+        title: "Créations par Saison",
+        subtitle: "Ornements festifs et décorations au fil de l'année : Printemps, Été, Automne & Hiver."
+      },
+      {
+        key: "utilite",
+        icon: "🛠️",
+        title: "Objets Utiles du Quotidien",
+        subtitle: "Accessoires astucieux, rangements et porte-bijoux imprimés en 3D sur demande."
       }
-      const savedMap = localStorage.getItem("lj3d_blob_direct_map");
-      if (savedMap) {
-        VERCEL_BLOB_DIRECT_MAP = JSON.parse(savedMap);
+    ];
+
+    const OTHER_OBJECTS_PRODUCTS = [
+      // Groupe 1 : Objets Déco
+      {
+        id: "obj-deco-1",
+        group: "deco",
+        icon: "🏺",
+        name: "Soliflore Côtelé Minimaliste",
+        price: 8.50,
+        category: "objet",
+        defaultColor: "Beige",
+        defaultHook: "Finition mate",
+        ribbon: "Déco • Intérieur",
+        desc: "Vase soliflore aux stries architecturales douces, idéal pour accueillir vos fleurs séchées ou tiges stabilisées (usage fleurs séchées).",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#E6D8B8" }, { name: "Finition soyeuse", hex: "#D4AF37" }]
+      },
+      {
+        id: "obj-deco-2",
+        group: "deco",
+        icon: "🕯️",
+        name: "Photophore Dentelle Ondulée",
+        price: 7.50,
+        category: "objet",
+        defaultColor: "Blanc",
+        defaultHook: "Finition mate",
+        ribbon: "Déco • Ambiance",
+        desc: "Photophore ajouré diffusant une lumière tamisée chaleureuse (conçu exclusivement pour bougie chauffe-plat LED).",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#FFFFFF" }, { name: "Finition soyeuse", hex: "#D4AF37" }]
+      },
+      {
+        id: "obj-deco-3",
+        group: "deco",
+        icon: "🌿",
+        name: "Silhouette Murale Feuille Monstera",
+        price: 9.00,
+        category: "objet",
+        defaultColor: "Vert sauge",
+        defaultHook: "Finition mate",
+        ribbon: "Déco • Mural",
+        desc: "Décoration murale légère façon dessin au trait végétal, facile à fixer avec une simple pointe ou pastille adhésive.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#5A7263" }, { name: "Finition soyeuse", hex: "#D4AF37" }]
+      },
+      // Groupe 2 : Créations par Saison
+      {
+        id: "obj-saison-1",
+        group: "saison",
+        icon: "🌸",
+        name: "Printemps / Été — Guirlande Fleurs & Papillons",
+        price: 8.00,
+        category: "objet",
+        defaultColor: "Terracotta",
+        defaultHook: "Finition soyeuse",
+        ribbon: "Saison • Printemps/Été",
+        desc: "Suspension décorative légère composée de fleurs ajourées et papillons en relief pour illuminer une fenêtre ou une chambre.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition soyeuse", hex: "#C86D51" }, { name: "Finition mate", hex: "#F5F5DC" }]
+      },
+      {
+        id: "obj-saison-2",
+        group: "saison",
+        icon: "🎃",
+        name: "Automne — Trio de Citrouilles Côtelées",
+        price: 9.50,
+        category: "objet",
+        defaultColor: "Orange",
+        defaultHook: "Finition mate",
+        ribbon: "Saison • Automne",
+        desc: "Lot de trois citrouilles décoratives de tailles assorties au relief texturé pour une table d'automne chaleureuse.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#F97316" }, { name: "Finition soyeuse", hex: "#D4AF37" }]
+      },
+      {
+        id: "obj-saison-3",
+        group: "saison",
+        icon: "❄️",
+        name: "Hiver — Lot de 4 Flocons & Sapins à Suspendre",
+        price: 7.00,
+        category: "objet",
+        defaultColor: "Blanc",
+        defaultHook: "Finition soyeuse",
+        ribbon: "Saison • Hiver & Noël",
+        desc: "Quatre ornements ajourés façon dentelle hivernale à accrocher au sapin ou sur vos paquets cadeaux.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition soyeuse", hex: "#FFFFFF" }, { name: "Finition mate", hex: "#93C5FD" }]
+      },
+      // Groupe 3 : Objets Utiles
+      {
+        id: "obj-util-1",
+        group: "utilite",
+        icon: "💍",
+        name: "Porte-Boucles d'Oreilles Arche Dentelle",
+        price: 9.50,
+        category: "objet",
+        defaultColor: "Sable",
+        defaultHook: "Finition mate",
+        ribbon: "Utilité • Rangement",
+        desc: "Présentoir sur pied ajouré permettant de ranger et exposer jusqu'à 12 paires de boucles d'oreilles sans les emmêler.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#E6D8B8" }, { name: "Finition soyeuse", hex: "#D4AF37" }]
+      },
+      {
+        id: "obj-util-2",
+        group: "utilite",
+        icon: "📖",
+        name: "Marque-Page Plume & Fleur Ajourée",
+        price: 3.50,
+        category: "objet",
+        defaultColor: "Vert bleu",
+        defaultHook: "Finition soyeuse",
+        ribbon: "Utilité • Lecture",
+        desc: "Marque-page ultra-fin et souple qui glisse délicatement entre les pages sans jamais abîmer vos livres.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition soyeuse", hex: "#0D9488" }, { name: "Finition mate", hex: "#1C1C1E" }]
+      },
+      {
+        id: "obj-util-3",
+        group: "utilite",
+        icon: "🔑",
+        name: "Vide-Poche Galet & Porte-Clés Assorti",
+        price: 8.00,
+        category: "objet",
+        defaultColor: "Marbre",
+        defaultHook: "Finition mate",
+        ribbon: "Utilité • Quotidien",
+        desc: "Coupelle organique pour déposer bagues, clés et petits accessoires dans l'entrée ou sur la table de chevet.",
+        colors: PLA_COLORS,
+        hooks: [{ name: "Finition mate", hex: "#E7E5E4" }, { name: "Finition soyeuse", hex: "#CBD5E1" }]
       }
-      const savedCustomProducts = localStorage.getItem("lj3d_custom_products");
-      if (savedCustomProducts) {
-        customBoutiqueProducts = JSON.parse(savedCustomProducts);
-      }
-      const savedPhotos = localStorage.getItem("lj3d_uploaded_photos");
-      if (savedPhotos) {
-        uploadedProductPhotos = JSON.parse(savedPhotos);
-      }
-    } catch (e) {}
-
-    function updateLinkedPhotosCounter() {
-      const el = document.getElementById("linkedPhotosCounter");
-      if (!el) return;
-      const count = Object.keys(VERCEL_BLOB_DIRECT_MAP).length + Object.keys(uploadedProductPhotos).length;
-      el.textContent = String(count);
-    }
-
-    function getAllCatalogProducts() {
-      return [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS];
-    }
-
-    // Extraction des noms de fichiers photos associés à un modèle
-    function getProductRefFilenames(product, altIndex = 0) {
-      const raw = product.refPhotos || product.refPhoto || "";
-      if (!raw) return [];
-      const parts = raw.split("&").map(s => s.trim()).filter(Boolean);
-      const chosen = parts[altIndex] || parts[0] || "";
-      if (!chosen) return [];
-      if (/\.(jpg|jpeg|png|webp)$/i.test(chosen)) {
-        return [chosen];
-      }
-      return [`${chosen}.jpg`, `${chosen}.JPG`, `${chosen}.jpeg`];
-    }
-
-    // Normalise une clé de recherche de fichier (gère espaces, tirets, accents, %20)
-    function normalizePhotoKey(str) {
-      return String(str || "")
-        .toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9~]+/g, "_")
-        .replace(/^_+|_+$/g, "");
-    }
-
-    // Construction des URLs candidates pointant vers le dossier photos/ de Vercel
-    function getCandidatePhotoUrls(product, altIndex = 0) {
-      const urls = [];
-
-      // 0. Photo chargée manuellement par l'utilisateur
-      const localKey = `${product.id}_${altIndex}`;
-      if (uploadedProductPhotos[localKey]) {
-        urls.push(uploadedProductPhotos[localKey]);
-      }
-      if (altIndex === 0 && product.userPhotoUrl) {
-        urls.push(product.userPhotoUrl);
-      }
-      if (altIndex === 1 && product.userAltPhotoUrl) {
-        urls.push(product.userAltPhotoUrl);
-      }
-
-      const filenames = getProductRefFilenames(product, altIndex);
-      filenames.forEach(baseName => {
-        const stem = baseName.replace(/\.[^.]+$/, "");
-        const trimmedStem = stem.trim();
-        const lowerKey = stem.toLowerCase();
-        const trimmedLowerKey = trimmedStem.toLowerCase();
-        const normalizedKey = normalizePhotoKey(stem);
-
-        // 1. Correspondance directe dans la table des URLs Vercel Blob
-        [lowerKey, trimmedLowerKey, normalizedKey].forEach(k => {
-          if (k && VERCEL_BLOB_DIRECT_MAP[k]) {
-            urls.push(VERCEL_BLOB_DIRECT_MAP[k]);
-          }
-        });
-
-        // 2. Recherche souple par préfixe dans la table Vercel Blob (ex: img_6008-xxxx)
-        if (normalizedKey && Object.keys(VERCEL_BLOB_DIRECT_MAP).length > 0) {
-          for (const [mapKey, mapUrl] of Object.entries(VERCEL_BLOB_DIRECT_MAP)) {
-            if (mapKey === normalizedKey || mapKey.startsWith(normalizedKey + "_")) {
-              urls.push(mapUrl);
-            }
-          }
-        }
-
-        // 3. Variantes de noms de fichiers (avec espace original, sans espace final, ou tirets)
-        const stemVariants = [...new Set([
-          stem,
-          trimmedStem,
-          trimmedStem.replace(/\s+/g, "-"),
-          trimmedStem.replace(/\s+/g, "_")
-        ])];
-
-        const fileVariants = [];
-        stemVariants.forEach(st => {
-          fileVariants.push(`${st}.jpg`, `${st}.JPG`, `${st}.jpeg`, `${st}.JPEG`, `${st}.png`, `${st}.webp`);
-        });
-        fileVariants.unshift(baseName);
-
-        fileVariants.forEach(fileName => {
-          const encoded = encodeURIComponent(fileName).replace(/%2F/g, "/");
-          if (VERCEL_BLOB_BASE_URL) {
-            const cleanBase = VERCEL_BLOB_BASE_URL.replace(/\/+$/, "");
-            if (cleanBase.endsWith("/photos")) {
-              urls.push(`${cleanBase}/${encoded}`);
-              urls.push(`${cleanBase}/${fileName}`);
-              urls.push(`${cleanBase.replace(/\/photos$/, "")}/${encoded}`);
-            } else {
-              urls.push(`${cleanBase}/photos/${encoded}`);
-              urls.push(`${cleanBase}/photos/${fileName}`);
-              urls.push(`${cleanBase}/${encoded}`);
-            }
-          }
-          urls.push(`/photos/${encoded}`);
-          urls.push(`photos/${encoded}`);
-          urls.push(encoded);
-        });
-      });
-
-      return [...new Set(urls)];
-    }
-
-    function hasAltPhoto(product) {
-      if (product.userAltPhotoUrl || uploadedProductPhotos[`${product.id}_1`]) return true;
-      const raw = product.refPhotos || "";
-      return raw.includes("&");
-    }
-
-    // Gestionnaire de repli automatique entre les extensions / chemins du dossier photos Vercel
-    window.handlePhotoFallback = function(imgEl) {
-      try {
-        const list = JSON.parse(imgEl.dataset.urls || "[]");
-        const nextIdx = parseInt(imgEl.dataset.idx || "0", 10) + 1;
-        if (nextIdx < list.length) {
-          imgEl.dataset.idx = String(nextIdx);
-          imgEl.src = list[nextIdx];
-        } else {
-          imgEl.onerror = null;
-          const wrapper = imgEl.parentElement;
-          if (wrapper) {
-            const refLabel = imgEl.dataset.ref || "";
-            wrapper.innerHTML = `
-              <div class="w-full h-full flex flex-col items-center justify-center bg-sand/50 text-center p-4 select-none">
-                <span class="text-3xl mb-1.5">✨</span>
-                <span class="font-serif text-base font-bold text-charcoal leading-tight">${imgEl.alt || "Création artisanale"}</span>
-                ${refLabel ? `<span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 border border-charcoal/10 text-[10px] font-semibold text-charcoal/65">photos/${refLabel}</span>` : ""}
+    ];
               </div>
             `;
           }
         }
-      } catch (err) {
-        imgEl.onerror = null;
-      }
-    };
+    function getAllCatalogProducts() {
+      return [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS, ...OTHER_OBJECTS_PRODUCTS];
+    }
 
-    // Rendu HTML du visuel photo d'un produit
-    function renderProductVisual(product, altIndex = 0) {
-      const urls = getCandidatePhotoUrls(product, altIndex);
-      const refLabel = product.refPhotos || product.refPhoto || "";
-      if (!urls.length) {
+    function setOtherObjectsGroup(groupKey) {
+      activeOtherObjectsGroup = groupKey;
+      document.querySelectorAll(".obj-group-btn").forEach(btn => {
+        const isCurrent = btn.dataset.objGroup === groupKey;
+        btn.className = isCurrent
+          ? "obj-group-btn px-4 py-1.5 rounded-full bg-charcoal text-white text-xs font-semibold border border-charcoal/15 transition"
+          : "obj-group-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-cream transition";
+      });
+      renderOtherObjectsSection();
+    }
+
+    function renderOtherObjectsSection() {
+      const container = document.getElementById("otherObjectsContainer");
+      if (!container) return;
+
+      const visibleGroups = activeOtherObjectsGroup === "all"
+        ? OTHER_OBJECTS_GROUPS
+        : OTHER_OBJECTS_GROUPS.filter(g => g.key === activeOtherObjectsGroup);
+
+      container.innerHTML = visibleGroups.map(group => {
+        const items = OTHER_OBJECTS_PRODUCTS.filter(p => p.group === group.key);
         return `
-          <div class="w-full h-full flex flex-col items-center justify-center bg-sand/50 text-center p-4">
-            <span class="text-3xl mb-1">🌸</span>
-            <span class="font-serif text-base font-bold text-charcoal">${product.name}</span>
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-charcoal/10 pb-2.5">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal flex items-center gap-2">
+                  <span>${group.icon}</span>
+                  <span>${group.title}</span>
+                </h3>
+                <p class="text-xs text-charcoal/70">${group.subtitle}</p>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sage shrink-0">
+                ${items.length} création${items.length > 1 ? "s" : ""}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${items.map(item => createOtherObjectCardHTML(item)).join("")}
+            </div>
           </div>
         `;
-      }
-      const safeJson = JSON.stringify(urls).replace(/"/g, "&quot;");
-      const safeAlt = (product.name || "").replace(/"/g, "&quot;");
-      const safeRef = refLabel.replace(/"/g, "&quot;");
-      return `
-        <img
-          src="${urls[0]}"
-          data-urls="${safeJson}"
-          data-idx="0"
-          data-ref="${safeRef}"
-          onerror="handlePhotoFallback(this)"
-          alt="${safeAlt}"
-          loading="lazy"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-        />
-      `;
+      }).join("");
     }
 
-    // Détection des catégories Fleuries et 3D
-    function matchesCategory(product, category) {
-      if (category === "all") return true;
-      if (category === "boucles") return product.category === "boucles" || product.category === "noel";
-      if (category === "pampilles") return product.category === "pampilles";
-
-      const haystack = `${product.name} ${product.desc || ""} ${product.ribbon || ""}`.toLowerCase();
-      if (category === "fleuries") {
-        return /(fleur|rose|lotus|sakura|coquelicot|mandala|rosace|poinsettia|feuille|monstera|rameau|fougère)/i.test(haystack);
-      }
-      if (category === "3d") {
-        return /(3d|sculpt|volume|cône|origami|torsad|2 angles)/i.test(haystack);
-      }
-      return true;
-    }
-
-    // Rendu d'une carte produit
-    function createProductCardHTML(product) {
+    function createOtherObjectCardHTML(product) {
       const defaultColorObj = PLA_COLORS.find(c => c.name === product.defaultColor) || PLA_COLORS[0];
-      const refBadge = product.refPhotos || product.refPhoto || "";
+      const hasCustomPhoto = uploadedProductPhotos[`${product.id}_0`];
       return `
         <article class="group bg-white rounded-3xl border border-charcoal/10 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col">
-          <div onclick="openProductModal('${product.id}')" class="relative aspect-square bg-sand/35 overflow-hidden cursor-pointer">
-            ${renderProductVisual(product, 0)}
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-charcoal shadow-2xs">
-              ${product.ribbon || "Artisanal"}
+          <div onclick="openProductModal('${product.id}')" class="relative aspect-[4/3] bg-cream/80 overflow-hidden cursor-pointer flex items-center justify-center">
+            ${hasCustomPhoto
+              ? renderProductVisual(product, 0)
+              : `
+                <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-cream via-sand/50 to-mintlight/40 group-hover:scale-105 transition duration-500">
+                  <span class="w-14 h-14 rounded-2xl bg-white shadow-xs border border-charcoal/10 flex items-center justify-center text-3xl mb-2.5">
+                    ${product.icon || "✨"}
+                  </span>
+                  <span class="text-[11px] font-semibold text-charcoal/65">Personnalisable en 37 teintes PLA</span>
+                </div>
+              `
+            }
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-bold uppercase tracking-wider text-charcoal shadow-2xs">
+              ${product.ribbon}
             </span>
-            ${hasAltPhoto(product) ? `
-              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-charcoal/80 text-white text-[10px] font-semibold">
-                📷 2 vues
-              </span>
-            ` : ""}
           </div>
 
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <h3 onclick="openProductModal('${product.id}')" class="font-serif text-lg sm:text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta transition">
+                <h4 onclick="openProductModal('${product.id}')" class="font-serif text-lg sm:text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta transition">
                   ${product.name}
-                </h3>
+                </h4>
                 <span class="font-serif text-lg sm:text-xl font-bold text-terracotta shrink-0">
                   ${product.price.toFixed(2).replace(".", ",")} €
                 </span>
               </div>
               <p class="text-xs text-charcoal/70 line-clamp-2 mt-1 leading-relaxed">
-                ${product.desc || ""}
+                ${product.desc}
               </p>
               <div class="flex items-center gap-1.5 mt-2.5 text-[11px] text-charcoal/65">
                 <span class="w-3.5 h-3.5 rounded-full border border-charcoal/25 shrink-0" style="${getSwatchStyle(defaultColorObj)}"></span>
                 <span class="truncate">${product.defaultColor} • 37 coloris</span>
-                ${refBadge ? `<span class="ml-auto text-[10px] text-charcoal/40 truncate max-w-[90px]" title="Fichier : ${refBadge}">${refBadge}</span>` : ""}
               </div>
             </div>
 
@@ -2726,15 +2523,14 @@
               <button
                 type="button"
                 onclick="openProductModal('${product.id}')"
-                class="flex-1 py-2.5 sm:py-3 px-3 rounded-full bg-cream hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition"
+                class="flex-1 py-2.5 px-3 rounded-full bg-cream hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition"
               >
-                Choisir & Voir
+                Choisir couleur
               </button>
               <button
                 type="button"
                 onclick="quickAddToCart('${product.id}')"
-                class="py-2.5 sm:py-3 px-3.5 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition shrink-0"
-                title="Ajouter directement avec la couleur présentée"
+                class="py-2.5 px-3.5 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition shrink-0"
               >
                 + Ajouter
               </button>
@@ -2744,12 +2540,12 @@
       `;
     }
 
-    // Rendu de la grille du Catalogue Complet
+    // Rendu de la grille du Catalogue Complet (bijoux uniquement)
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
       if (!grid) return;
 
-      const allProducts = getAllCatalogProducts();
+      const allProducts = [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS];
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = allProducts.filter(p => {
@@ -2972,6 +2768,7 @@
           updateLinkedPhotosCounter();
           renderCatalog();
           renderChristmasSection();
+          renderOtherObjectsSection();
           showToast("Photo associée au modèle !");
         };
         reader.readAsDataURL(file);
@@ -3437,6 +3234,7 @@
       renderPaletteAndSelects();
       renderCatalog();
       renderChristmasSection();
+      renderOtherObjectsSection();
       updateCartUI();
     });
   </script>
