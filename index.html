@@ -2520,6 +2520,15 @@
       return [`${chosen}.jpg`, `${chosen}.JPG`, `${chosen}.jpeg`];
     }
 
+    // Normalise une clé de recherche de fichier (gère espaces, tirets, accents, %20)
+    function normalizePhotoKey(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9~]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    }
+
     // Construction des URLs candidates pointant vers le dossier photos/ de Vercel
     function getCandidatePhotoUrls(product, altIndex = 0) {
       const urls = [];
@@ -2539,35 +2548,52 @@
       const filenames = getProductRefFilenames(product, altIndex);
       filenames.forEach(baseName => {
         const stem = baseName.replace(/\.[^.]+$/, "");
+        const trimmedStem = stem.trim();
         const lowerKey = stem.toLowerCase();
-        const normalizedKey = lowerKey.replace(/[^a-z0-9_~]+/g, "_").replace(/^_+|_+$/g, "");
+        const trimmedLowerKey = trimmedStem.toLowerCase();
+        const normalizedKey = normalizePhotoKey(stem);
 
-        // 1. Correspondance directe dans la table des URLs Vercel Blob (gère les suffixes aléatoires Vercel)
-        if (VERCEL_BLOB_DIRECT_MAP[lowerKey]) {
-          urls.push(VERCEL_BLOB_DIRECT_MAP[lowerKey]);
+        // 1. Correspondance directe dans la table des URLs Vercel Blob
+        [lowerKey, trimmedLowerKey, normalizedKey].forEach(k => {
+          if (k && VERCEL_BLOB_DIRECT_MAP[k]) {
+            urls.push(VERCEL_BLOB_DIRECT_MAP[k]);
+          }
+        });
+
+        // 2. Recherche souple par préfixe dans la table Vercel Blob (ex: img_6008-xxxx)
+        if (normalizedKey && Object.keys(VERCEL_BLOB_DIRECT_MAP).length > 0) {
+          for (const [mapKey, mapUrl] of Object.entries(VERCEL_BLOB_DIRECT_MAP)) {
+            if (mapKey === normalizedKey || mapKey.startsWith(normalizedKey + "_")) {
+              urls.push(mapUrl);
+            }
+          }
         }
-        if (VERCEL_BLOB_DIRECT_MAP[normalizedKey]) {
-          urls.push(VERCEL_BLOB_DIRECT_MAP[normalizedKey]);
-        }
 
-        const variants = [
-          baseName,
-          `${stem}.jpg`,
-          `${stem}.JPG`,
-          `${stem}.jpeg`,
-          `${stem}.png`,
-          `${stem}.webp`
-        ];
+        // 3. Variantes de noms de fichiers (avec espace original, sans espace final, ou tirets)
+        const stemVariants = [...new Set([
+          stem,
+          trimmedStem,
+          trimmedStem.replace(/\s+/g, "-"),
+          trimmedStem.replace(/\s+/g, "_")
+        ])];
 
-        variants.forEach(fileName => {
+        const fileVariants = [];
+        stemVariants.forEach(st => {
+          fileVariants.push(`${st}.jpg`, `${st}.JPG`, `${st}.jpeg`, `${st}.JPEG`, `${st}.png`, `${st}.webp`);
+        });
+        fileVariants.unshift(baseName);
+
+        fileVariants.forEach(fileName => {
           const encoded = encodeURIComponent(fileName).replace(/%2F/g, "/");
           if (VERCEL_BLOB_BASE_URL) {
             const cleanBase = VERCEL_BLOB_BASE_URL.replace(/\/+$/, "");
             if (cleanBase.endsWith("/photos")) {
               urls.push(`${cleanBase}/${encoded}`);
+              urls.push(`${cleanBase}/${fileName}`);
               urls.push(`${cleanBase.replace(/\/photos$/, "")}/${encoded}`);
             } else {
               urls.push(`${cleanBase}/photos/${encoded}`);
+              urls.push(`${cleanBase}/photos/${fileName}`);
               urls.push(`${cleanBase}/${encoded}`);
             }
           }
@@ -2963,12 +2989,18 @@
           const pathname = decodeURIComponent(new URL(cleanUrl).pathname);
           const file = pathname.split("/").pop() || "";
           const noExt = file.replace(/\.[^.]+$/, "");
-          // Retire le suffixe aléatoire Vercel Blob (ex: IMG_6008-aBc123XyZ987 -> img_6008)
-          const cleaned = noExt.replace(/-[A-Za-z0-9]{10,}$/, "").toLowerCase();
-          const normalized = cleaned.replace(/[^a-z0-9_~]+/g, "_").replace(/^_+|_+$/g, "");
-          if (cleaned) {
-            VERCEL_BLOB_DIRECT_MAP[cleaned] = cleanUrl;
+          // Retire le suffixe aléatoire Vercel Blob (ex: IMG_6008-aBc123XyZ987 ou BO cercle-xYz123)
+          const withoutSuffix = noExt.replace(/-[A-Za-z0-9]{6,}$/, "");
+          const lowerExact = withoutSuffix.toLowerCase();
+          const lowerTrimmed = withoutSuffix.trim().toLowerCase();
+          const normalized = normalizePhotoKey(withoutSuffix);
+
+          if (lowerExact) {
+            VERCEL_BLOB_DIRECT_MAP[lowerExact] = cleanUrl;
             addedCount++;
+          }
+          if (lowerTrimmed) {
+            VERCEL_BLOB_DIRECT_MAP[lowerTrimmed] = cleanUrl;
           }
           if (normalized) {
             VERCEL_BLOB_DIRECT_MAP[normalized] = cleanUrl;
