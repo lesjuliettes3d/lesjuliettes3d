@@ -143,9 +143,9 @@
   <!-- ===================================================================== -->
   <!-- 2. EN-TÊTE & NAVIGATION PRINCIPALE                                    -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-charcoal/10">
+  <header id="mainHeader" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-charcoal/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 group">
+      <a href="#top" onclick="navigateToSection(event, 'top')" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-terracotta text-white font-serif font-bold text-lg sm:text-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition">
           3D
         </span>
@@ -160,16 +160,16 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-1.5 bg-sand/70 p-1 rounded-full border border-charcoal/10">
-        <a href="#catalogue" data-nav="catalogue" onclick="setActiveNav('catalogue')" class="nav-link nav-active-mint px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
+        <a href="#catalogue" data-nav="catalogue" onclick="navigateToSection(event, 'catalogue')" class="nav-link nav-active-mint px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition cursor-pointer">
           Catalogue
         </a>
-        <a href="#editions-moment" data-nav="editions-moment" onclick="setActiveNav('editions-moment')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
+        <a href="#editions-moment" data-nav="editions-moment" onclick="navigateToSection(event, 'editions-moment')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition cursor-pointer">
           Éditions du moment
         </a>
-        <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
+        <a href="#sur-mesure" data-nav="sur-mesure" onclick="navigateToSection(event, 'sur-mesure')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition cursor-pointer">
           Sur-Mesure
         </a>
-        <a href="#autres-objets" data-nav="autres-objets" onclick="setActiveNav('autres-objets')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition">
+        <a href="#autres-objets" data-nav="autres-objets" onclick="navigateToSection(event, 'autres-objets')" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal/80 hover:text-charcoal transition cursor-pointer">
           Autres objets
         </a>
       </nav>
@@ -200,10 +200,10 @@
 
     <!-- Menu Mobile -->
     <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-charcoal/10 bg-cream space-y-1.5">
-      <a href="#catalogue" data-nav="catalogue" onclick="setActiveNav('catalogue'); toggleMobileMenu()" class="mobile-nav-link nav-active-mint block px-4 py-2 rounded-xl text-xs font-semibold">Catalogue</a>
-      <a href="#editions-moment" data-nav="editions-moment" onclick="setActiveNav('editions-moment'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Éditions du moment</a>
-      <a href="#sur-mesure" data-nav="sur-mesure" onclick="setActiveNav('sur-mesure'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Sur-Mesure</a>
-      <a href="#autres-objets" data-nav="autres-objets" onclick="setActiveNav('autres-objets'); toggleMobileMenu()" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold">Autres objets</a>
+      <a href="#catalogue" data-nav="catalogue" onclick="navigateToSection(event, 'catalogue', true)" class="mobile-nav-link nav-active-mint block px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Catalogue</a>
+      <a href="#editions-moment" data-nav="editions-moment" onclick="navigateToSection(event, 'editions-moment', true)" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Éditions du moment</a>
+      <a href="#sur-mesure" data-nav="sur-mesure" onclick="navigateToSection(event, 'sur-mesure', true)" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Sur-Mesure</a>
+      <a href="#autres-objets" data-nav="autres-objets" onclick="navigateToSection(event, 'autres-objets', true)" class="mobile-nav-link block px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Autres objets</a>
     </div>
   </header>
 
@@ -2964,6 +2964,33 @@
       });
     }
 
+    function navigateToSection(event, sectionId, closeMobile = false) {
+      if (event) event.preventDefault();
+      if (closeMobile) {
+        const menu = document.getElementById("mobileMenu");
+        if (menu) menu.classList.add("hidden");
+      }
+
+      if (sectionId === "top") {
+        setActiveNav("catalogue");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      setActiveNav(sectionId);
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      const header = document.getElementById("mainHeader");
+      const headerHeight = header ? header.offsetHeight : 80;
+      const targetY = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: "smooth"
+      });
+    }
+
     function toggleMobileMenu() {
       const menu = document.getElementById("mobileMenu");
       if (menu) menu.classList.toggle("hidden");
@@ -3563,6 +3590,21 @@
       renderChristmasSection();
       renderOtherObjectsSection();
       updateCartUI();
+
+      // Mise à jour automatique de l'onglet actif lors du défilement
+      const sectionIds = ["catalogue", "editions-moment", "sur-mesure", "autres-objets"];
+      window.addEventListener("scroll", () => {
+        const header = document.getElementById("mainHeader");
+        const offset = (header ? header.offsetHeight : 80) + 60;
+        let current = "catalogue";
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset) {
+            current = id;
+          }
+        }
+        setActiveNav(current);
+      }, { passive: true });
     });
   </script>
 </body>
