@@ -248,10 +248,10 @@
           <button
             type="button"
             onclick="openBlobConfigModal()"
-            class="px-4 py-2 rounded-full bg-cream hover:bg-sand text-charcoal text-xs font-bold border border-charcoal/15 transition"
-            title="Configurer le lien Vercel Blob / hébergement photos"
+            class="px-4 py-2 rounded-full bg-terracotta/15 hover:bg-terracotta hover:text-white text-terracotta text-xs font-bold border border-terracotta/30 transition"
+            title="Synchroniser vos photos depuis Vercel Blob"
           >
-            🔗 Lien Vercel Blob
+            🔗 Synchroniser photos Vercel (<span id="linkedPhotosCounter">0</span>)
           </button>
 
           <button
@@ -466,7 +466,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 7. MODALE PRODUIT + APERÇU 3D INTERACTIF                              -->
+  <!-- 7. MODALE PRODUIT                                                     -->
   <!-- ===================================================================== -->
   <div id="productModal" onclick="handleBackdropClick(event, 'productModal', closeProductModal)" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto border border-charcoal/15 shadow-2xl p-5 sm:p-7 relative animate-fade-up">
@@ -526,47 +526,61 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 8. MODALE LIEN VERCEL BLOB (ASSOCIATION AUTOMATIQUE DES PHOTOS)        -->
+  <!-- 8. MODALE SYNCHRONISATION VERCEL BLOB                                 -->
   <!-- ===================================================================== -->
   <div id="blobConfigModal" onclick="handleBackdropClick(event, 'blobConfigModal', closeBlobConfigModal)" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-cream rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-charcoal/15 shadow-2xl p-6 sm:p-7 relative animate-fade-up space-y-4">
+    <div class="bg-cream rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto border border-charcoal/15 shadow-2xl p-6 sm:p-7 relative animate-fade-up space-y-4">
       <button type="button" onclick="closeBlobConfigModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-charcoal/15 flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-white transition" aria-label="Fermer">✕</button>
 
       <div>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mintlight text-sage text-xs font-bold">
-          🔗 Vercel Blob Storage
+          🔗 Vercel Blob • Store store_3k25hRMCFunmFLiQ
         </span>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1.5">Associer vos photos Vercel Blob</h3>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1.5">Associer automatiquement toutes vos photos Vercel</h3>
         <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">
-          Reliez automatiquement l'ensemble de vos photos hébergées sur Vercel Blob aux 115 fiches du catalogue.
+          Pourquoi les photos ne s'affichent pas encore ? Parce que <strong>Vercel Blob ajoute un code aléatoire</strong> à chaque image importée (ex. <code class="bg-white px-1 rounded">IMG_6008-xYz987.jpg</code>).
         </p>
+      </div>
+
+      <!-- Guide express 3 étapes -->
+      <div class="bg-white rounded-2xl p-4 border border-charcoal/10 space-y-2 text-xs text-charcoal/80">
+        <p class="font-bold text-charcoal">✨ Méthode rapide en 10 secondes (tout d'un coup) :</p>
+        <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
+          <li>Ouvrez votre dossier <a href="https://vercel.com/lesjuliettes3d/lesjuliettes3d/stores/blob/store_3k25hRMCFunmFLiQ/manage-blobs" target="_blank" rel="noopener noreferrer" class="underline font-bold text-terracotta">Manage Blobs sur Vercel</a> (dossier <code class="bg-cream px-1 rounded">photos</code>).</li>
+          <li>Faites <strong>Ctrl+U</strong> (ou clic droit → <em>Enregistrer la page sous...</em> en fichier HTML) ou copiez les liens de vos images.</li>
+          <li>Importez ce fichier ci-dessous ou collez le texte : l'application extrait <strong>toutes les URLs exactes automatiquement</strong> !</li>
+        </ol>
       </div>
 
       <form onsubmit="saveBlobConfig(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-charcoal mb-1">1. URL de base de votre store Vercel Blob</label>
+          <label class="block text-xs font-bold text-charcoal mb-1">Option A — Importer un fichier exporté (HTML de la page Vercel, JSON ou TXT)</label>
           <input
-            type="url"
-            id="blobBaseUrlInput"
-            placeholder="https://xxxx.public.blob.vercel-storage.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-xs sm:text-sm focus:outline-none focus:border-terracotta"
+            type="file"
+            accept=".html,.htm,.json,.txt,.csv"
+            onchange="importVercelHtmlOrList(this)"
+            class="w-full text-xs text-charcoal/80 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-charcoal file:text-white hover:file:bg-terracotta"
           />
-          <p class="text-[11px] text-charcoal/60 mt-1">
-            Si vos fichiers ont été uploadés sans suffixe aléatoire, cette seule adresse suffit à lier toutes les photos.
-          </p>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-charcoal mb-1">2. Ou collez la liste des URLs complètes de vos fichiers Blob</label>
+          <label class="block text-xs font-bold text-charcoal mb-1">Option B — Coller les URLs complètes (ou le code source de la page Vercel)</label>
           <textarea
             id="blobDirectUrlsInput"
             rows="4"
-            placeholder="https://xxxx.public.blob.vercel-storage.com/IMG_6008-aBc123XyZ.jpg&#10;https://xxxx.public.blob.vercel-storage.com/BO%20cercle-dEf456UvW.jpg"
+            placeholder="Collez ici vos URLs https://3k25hrmcfunmfliq.public.blob.vercel-storage.com/photos/IMG_6008-xxxx.jpg (même mélangées à du texte ou du code HTML, tout est reconnu automatiquement)..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-xs focus:outline-none focus:border-terracotta"
           ></textarea>
-          <p class="text-[11px] text-charcoal/60 mt-1">
-            Reconnaît automatiquement chaque modèle même lorsque Vercel ajoute un suffixe aléatoire à la fin du nom de fichier.
-          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">URL du dossier Vercel Blob par défaut</label>
+          <input
+            type="url"
+            id="blobBaseUrlInput"
+            placeholder="https://3k25hrmcfunmfliq.public.blob.vercel-storage.com/photos"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-charcoal/15 text-xs focus:outline-none focus:border-terracotta"
+          />
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -574,7 +588,7 @@
             Réinitialiser
           </button>
           <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
-            Enregistrer et lier les photos
+            Extraire et afficher les photos
           </button>
         </div>
       </form>
@@ -2447,181 +2461,117 @@
     ];
 
     // État applicatif
-    // URL publique dérivée automatiquement de votre store Vercel Blob (store_3k25hRMCFunmFLiQ)
-    let VERCEL_BLOB_BASE_URL = "https://3k25hrmcfunmfliq.public.blob.vercel-storage.com";
+    let VERCEL_BLOB_BASE_URL = "https://3k25hrmcfunmfliq.public.blob.vercel-storage.com/photos";
     let VERCEL_BLOB_DIRECT_MAP = {};
     let customBoutiqueProducts = [];
-    let uploadedRealPhotos = {};
+    let uploadedProductPhotos = {};
     let cart = [];
-    let selectedShippingMethod = "envelope";
     let activeCategory = "all";
     let searchQuery = "";
+    let shippingMethod = "envelope";
     let currentModalProduct = null;
-    let modalSelectedColor = PLA_COLORS[0];
-    let modalSelectedHook = DEFAULT_HOOKS[0];
-    let modalQty = 1;
-    let modalTab = "photo";
-    let customUploadedFile = null;
+    let currentModalColor = null;
+    let currentModalHook = null;
+    let currentModalQty = 1;
+    let currentModalTab = "photo";
+    let customUploadedDesign = null;
 
-    let lastKnownScrollY = 0;
-    let isResizingViewport = false;
-    let resizeViewportTimer = null;
-
+    // Chargement des préférences enregistrées localement
     try {
-      const savedPhotos = localStorage.getItem("lj3d_real_photos");
-      if (savedPhotos) uploadedRealPhotos = JSON.parse(savedPhotos);
-      const savedBlobBase = localStorage.getItem("lj3d_blob_base_url");
-      if (savedBlobBase) VERCEL_BLOB_BASE_URL = savedBlobBase;
-      const savedBlobMap = localStorage.getItem("lj3d_blob_direct_map");
-      if (savedBlobMap) VERCEL_BLOB_DIRECT_MAP = JSON.parse(savedBlobMap);
-    } catch (e) {
-      uploadedRealPhotos = {};
-    }
-
-    function normalizeAssetKey(name) {
-      return (name || "")
-        .toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/\.[a-z0-9]+$/i, "")
-        .replace(/-[a-z0-9]{15,}$/i, "") // Retire l'éventuel suffixe aléatoire généré par Vercel Blob
-        .replace(/[^a-z0-9]+/g, "");
-    }
-
-    function openBlobConfigModal() {
-      const modal = document.getElementById("blobConfigModal");
-      if (!modal) return;
-      const baseInput = document.getElementById("blobBaseUrlInput");
-      const listInput = document.getElementById("blobDirectUrlsInput");
-      if (baseInput) baseInput.value = VERCEL_BLOB_BASE_URL || "";
-      if (listInput) {
-        const urls = Object.values(VERCEL_BLOB_DIRECT_MAP || {});
-        listInput.value = urls.join("\n");
+      const savedBase = localStorage.getItem("lj3d_blob_base_url");
+      if (savedBase && savedBase.trim()) {
+        VERCEL_BLOB_BASE_URL = savedBase.trim();
       }
-      modal.classList.remove("hidden");
-    }
-
-    function closeBlobConfigModal() {
-      const modal = document.getElementById("blobConfigModal");
-      if (modal) modal.classList.add("hidden");
-    }
-
-    function saveBlobConfig(e) {
-      e.preventDefault();
-      const baseRaw = (document.getElementById("blobBaseUrlInput").value || "").trim().replace(/\/+$/, "");
-      const urlsRaw = (document.getElementById("blobDirectUrlsInput").value || "").trim();
-
-      VERCEL_BLOB_BASE_URL = baseRaw;
-      const newMap = {};
-      if (urlsRaw) {
-        urlsRaw.split(/[\s,;]+/).forEach(u => {
-          const cleanUrl = u.trim();
-          if (!cleanUrl.startsWith("http")) return;
-          try {
-            const pathname = decodeURIComponent(new URL(cleanUrl).pathname);
-            const fileName = pathname.split("/").pop() || "";
-            const normKey = normalizeAssetKey(fileName);
-            if (normKey) {
-              newMap[normKey] = cleanUrl;
-            }
-          } catch (err) {
-            // URL ignorée si malformée
-          }
-        });
+      const savedMap = localStorage.getItem("lj3d_blob_direct_map");
+      if (savedMap) {
+        VERCEL_BLOB_DIRECT_MAP = JSON.parse(savedMap);
       }
-      VERCEL_BLOB_DIRECT_MAP = newMap;
+      const savedCustomProducts = localStorage.getItem("lj3d_custom_products");
+      if (savedCustomProducts) {
+        customBoutiqueProducts = JSON.parse(savedCustomProducts);
+      }
+      const savedPhotos = localStorage.getItem("lj3d_uploaded_photos");
+      if (savedPhotos) {
+        uploadedProductPhotos = JSON.parse(savedPhotos);
+      }
+    } catch (e) {}
 
-      try {
-        localStorage.setItem("lj3d_blob_base_url", VERCEL_BLOB_BASE_URL);
-        localStorage.setItem("lj3d_blob_direct_map", JSON.stringify(VERCEL_BLOB_DIRECT_MAP));
-      } catch (err) {}
-
-      renderCatalog();
-      renderChristmasSection();
-      closeBlobConfigModal();
-      showToast("Lien Vercel Blob enregistré et photos associées !");
+    function updateLinkedPhotosCounter() {
+      const el = document.getElementById("linkedPhotosCounter");
+      if (!el) return;
+      const count = Object.keys(VERCEL_BLOB_DIRECT_MAP).length + Object.keys(uploadedProductPhotos).length;
+      el.textContent = String(count);
     }
 
-    function resetBlobConfig() {
-      VERCEL_BLOB_BASE_URL = "https://3k25hrmcfunmfliq.public.blob.vercel-storage.com";
-      VERCEL_BLOB_DIRECT_MAP = {};
-      try {
-        localStorage.removeItem("lj3d_blob_base_url");
-        localStorage.removeItem("lj3d_blob_direct_map");
-      } catch (err) {}
-      document.getElementById("blobBaseUrlInput").value = VERCEL_BLOB_BASE_URL;
-      document.getElementById("blobDirectUrlsInput").value = "";
-      renderCatalog();
-      renderChristmasSection();
-      showToast("Configuration Vercel Blob rétablie sur votre store.");
-    }
-
-    function getAllProducts() {
+    function getAllCatalogProducts() {
       return [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS];
     }
 
-    function findProductById(id) {
-      return getAllProducts().find(p => p.id === id);
+    // Extraction des noms de fichiers photos associés à un modèle
+    function getProductRefFilenames(product, altIndex = 0) {
+      const raw = product.refPhotos || product.refPhoto || "";
+      if (!raw) return [];
+      const parts = raw.split("&").map(s => s.trim()).filter(Boolean);
+      const chosen = parts[altIndex] || parts[0] || "";
+      if (!chosen) return [];
+      if (/\.(jpg|jpeg|png|webp)$/i.test(chosen)) {
+        return [chosen];
+      }
+      return [`${chosen}.jpg`, `${chosen}.JPG`, `${chosen}.jpeg`];
     }
 
-    function formatPrice(val) {
-      return val.toFixed(2).replace(".", ",") + " €";
-    }
+    // Construction des URLs candidates pointant vers le dossier photos/ de Vercel
+    function getCandidatePhotoUrls(product, altIndex = 0) {
+      const urls = [];
 
-    // Navigation active en vert très clair
-    function setActiveNav(sectionId) {
-      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(el => {
-        if (el.getAttribute("data-nav") === sectionId) {
-          el.classList.add("nav-active-mint");
-        } else {
-          el.classList.remove("nav-active-mint");
-        }
-      });
-    }
-
-    function hasRealPhoto(product) {
-      if (!product) return false;
-      if (uploadedRealPhotos[product.id] && uploadedRealPhotos[product.id].length > 0) return true;
-      if (product.userPhotos && product.userPhotos.length > 0) return true;
-      return Boolean(product.refPhoto || product.refPhotos);
-    }
-
-    // Résolution automatique des chemins de photos (Vercel Blob, dossier photos/ ou racine, .jpg / .JPG / .jpeg)
-    function getAutoPhotoCandidates(product, useAlt = false) {
-      if (!product) return [];
-      let rawNames = [];
-
-      if (product.refPhotos && product.refPhotos.includes("&")) {
-        const parts = product.refPhotos.split("&").map(s => s.trim());
-        rawNames = useAlt && parts[1] ? [parts[1]] : [parts[0]];
-      } else if (product.refPhoto) {
-        rawNames = [product.refPhoto.trim()];
-      } else if (product.refPhotos) {
-        rawNames = [product.refPhotos.trim()];
+      // 0. Photo chargée manuellement par l'utilisateur
+      const localKey = `${product.id}_${altIndex}`;
+      if (uploadedProductPhotos[localKey]) {
+        urls.push(uploadedProductPhotos[localKey]);
+      }
+      if (altIndex === 0 && product.userPhotoUrl) {
+        urls.push(product.userPhotoUrl);
+      }
+      if (altIndex === 1 && product.userAltPhotoUrl) {
+        urls.push(product.userAltPhotoUrl);
       }
 
-      const urls = [];
-      rawNames.forEach(raw => {
-        if (!raw) return;
+      const filenames = getProductRefFilenames(product, altIndex);
+      filenames.forEach(baseName => {
+        const stem = baseName.replace(/\.[^.]+$/, "");
+        const lowerKey = stem.toLowerCase();
+        const normalizedKey = lowerKey.replace(/[^a-z0-9_~]+/g, "_").replace(/^_+|_+$/g, "");
 
-        // 1. Vérifier d'abord dans la table directe d'URLs Vercel Blob (même avec suffixe aléatoire)
-        const normKey = normalizeAssetKey(raw);
-        if (normKey && VERCEL_BLOB_DIRECT_MAP[normKey]) {
-          urls.push(VERCEL_BLOB_DIRECT_MAP[normKey]);
+        // 1. Correspondance directe dans la table des URLs Vercel Blob (gère les suffixes aléatoires Vercel)
+        if (VERCEL_BLOB_DIRECT_MAP[lowerKey]) {
+          urls.push(VERCEL_BLOB_DIRECT_MAP[lowerKey]);
+        }
+        if (VERCEL_BLOB_DIRECT_MAP[normalizedKey]) {
+          urls.push(VERCEL_BLOB_DIRECT_MAP[normalizedKey]);
         }
 
-        const hasExt = /\.[a-zA-Z0-9]+$/.test(raw);
-        const variants = hasExt
-          ? [raw, raw.replace(/\.jpg$/i, ".JPG"), raw.replace(/\.jpg$/i, ".jpeg")]
-          : [`${raw}.jpg`, `${raw}.JPG`, `${raw}.jpeg`];
+        const variants = [
+          baseName,
+          `${stem}.jpg`,
+          `${stem}.JPG`,
+          `${stem}.jpeg`,
+          `${stem}.png`,
+          `${stem}.webp`
+        ];
 
         variants.forEach(fileName => {
           const encoded = encodeURIComponent(fileName).replace(/%2F/g, "/");
-          // 2. Si une URL de base Vercel Blob est définie, tester d'abord le store Vercel Blob
           if (VERCEL_BLOB_BASE_URL) {
-            urls.push(`${VERCEL_BLOB_BASE_URL}/${encoded}`);
-            urls.push(`${VERCEL_BLOB_BASE_URL}/photos/${encoded}`);
+            const cleanBase = VERCEL_BLOB_BASE_URL.replace(/\/+$/, "");
+            if (cleanBase.endsWith("/photos")) {
+              urls.push(`${cleanBase}/${encoded}`);
+              urls.push(`${cleanBase.replace(/\/photos$/, "")}/${encoded}`);
+            } else {
+              urls.push(`${cleanBase}/photos/${encoded}`);
+              urls.push(`${cleanBase}/${encoded}`);
+            }
           }
-          // 3. Repli local / GitHub
+          urls.push(`/photos/${encoded}`);
           urls.push(`photos/${encoded}`);
           urls.push(encoded);
         });
@@ -2630,337 +2580,479 @@
       return [...new Set(urls)];
     }
 
-    function handleAutoPhotoError(imgEl) {
-      const candidates = JSON.parse(imgEl.getAttribute("data-candidates") || "[]");
-      const nextIndex = parseInt(imgEl.getAttribute("data-idx") || "0", 10) + 1;
-      if (nextIndex < candidates.length) {
-        imgEl.setAttribute("data-idx", String(nextIndex));
-        imgEl.src = candidates[nextIndex];
-      } else {
-        // Aucun fichier trouvé sur le serveur : affichage du cadre "Image en cours"
-        const refDisplay = imgEl.getAttribute("data-ref") || "";
-        const fallback = document.createElement("div");
-        fallback.className = "w-full h-full rounded-2xl border border-dashed border-charcoal/20 bg-cream/70 flex flex-col items-center justify-center p-4 text-center select-none";
-        fallback.innerHTML = `
-          <span class="font-serif text-lg sm:text-xl font-semibold text-charcoal/65 italic">Image en cours</span>
-          ${refDisplay ? `<span class="text-[11px] text-charcoal/50 mt-1 font-medium">${refDisplay}</span>` : ""}
-        `;
-        imgEl.replaceWith(fallback);
-      }
+    function hasAltPhoto(product) {
+      if (product.userAltPhotoUrl || uploadedProductPhotos[`${product.id}_1`]) return true;
+      const raw = product.refPhotos || "";
+      return raw.includes("&");
     }
 
-    function renderProductVisual(product, colorObj, hookObj, useAlt = false) {
-      const photos = uploadedRealPhotos[product.id] || product.userPhotos || [];
-      if (photos.length > 0) {
-        const src = useAlt && photos[1] ? photos[1] : photos[0];
-        return `<img src="${src}" alt="${product.name}" class="w-full h-full object-cover" />`;
+    // Gestionnaire de repli automatique entre les extensions / chemins du dossier photos Vercel
+    window.handlePhotoFallback = function(imgEl) {
+      try {
+        const list = JSON.parse(imgEl.dataset.urls || "[]");
+        const nextIdx = parseInt(imgEl.dataset.idx || "0", 10) + 1;
+        if (nextIdx < list.length) {
+          imgEl.dataset.idx = String(nextIdx);
+          imgEl.src = list[nextIdx];
+        } else {
+          imgEl.onerror = null;
+          const wrapper = imgEl.parentElement;
+          if (wrapper) {
+            const refLabel = imgEl.dataset.ref || "";
+            wrapper.innerHTML = `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-sand/50 text-center p-4 select-none">
+                <span class="text-3xl mb-1.5">✨</span>
+                <span class="font-serif text-base font-bold text-charcoal leading-tight">${imgEl.alt || "Création artisanale"}</span>
+                ${refLabel ? `<span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 border border-charcoal/10 text-[10px] font-semibold text-charcoal/65">photos/${refLabel}</span>` : ""}
+              </div>
+            `;
+          }
+        }
+      } catch (err) {
+        imgEl.onerror = null;
       }
+    };
 
-      const refDisplay = useAlt && product.refPhotos
-        ? product.refPhotos
-        : (product.refPhoto || product.refPhotos || "");
-
-      const candidates = getAutoPhotoCandidates(product, useAlt);
-      if (candidates.length > 0) {
-        const safeCandidates = JSON.stringify(candidates).replace(/"/g, "&quot;");
-        const safeRef = refDisplay.replace(/"/g, "&quot;");
-        return `<img src="${candidates[0]}" data-candidates="${safeCandidates}" data-idx="0" data-ref="${safeRef}" onerror="handleAutoPhotoError(this)" alt="${product.name}" class="w-full h-full object-cover" />`;
+    // Rendu HTML du visuel photo d'un produit
+    function renderProductVisual(product, altIndex = 0) {
+      const urls = getCandidatePhotoUrls(product, altIndex);
+      const refLabel = product.refPhotos || product.refPhoto || "";
+      if (!urls.length) {
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center bg-sand/50 text-center p-4">
+            <span class="text-3xl mb-1">🌸</span>
+            <span class="font-serif text-base font-bold text-charcoal">${product.name}</span>
+          </div>
+        `;
       }
-
+      const safeJson = JSON.stringify(urls).replace(/"/g, "&quot;");
+      const safeAlt = (product.name || "").replace(/"/g, "&quot;");
+      const safeRef = refLabel.replace(/"/g, "&quot;");
       return `
-        <div class="w-full h-full rounded-2xl border border-dashed border-charcoal/20 bg-cream/70 flex flex-col items-center justify-center p-4 text-center select-none">
-          <span class="font-serif text-lg sm:text-xl font-semibold text-charcoal/65 italic">Image en cours</span>
-          ${refDisplay ? `<span class="text-[11px] text-charcoal/50 mt-1 font-medium">${refDisplay}</span>` : ""}
-        </div>
+        <img
+          src="${urls[0]}"
+          data-urls="${safeJson}"
+          data-idx="0"
+          data-ref="${safeRef}"
+          onerror="handlePhotoFallback(this)"
+          alt="${safeAlt}"
+          loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+        />
       `;
     }
 
-    function renderPalettePreview() {
-      const container = document.getElementById("palettePreview");
-      if (!container) return;
-      container.innerHTML = PLA_COLORS.map(c => `
-        <span title="${c.name}" onclick="showToast('Coloris disponible : ${c.name.replace(/'/g, "\\'")}')" class="w-6 h-6 sm:w-4 sm:h-4 rounded-full border border-charcoal/25 shadow-2xs shrink-0 cursor-pointer" style="${getSwatchStyle(c)}"></span>
-      `).join("");
+    // Détection des catégories Fleuries et 3D
+    function matchesCategory(product, category) {
+      if (category === "all") return true;
+      if (category === "boucles") return product.category === "boucles" || product.category === "noel";
+      if (category === "pampilles") return product.category === "pampilles";
+
+      const haystack = `${product.name} ${product.desc || ""} ${product.ribbon || ""}`.toLowerCase();
+      if (category === "fleuries") {
+        return /(fleur|rose|lotus|sakura|coquelicot|mandala|rosace|poinsettia|feuille|monstera|rameau|fougère)/i.test(haystack);
+      }
+      if (category === "3d") {
+        return /(3d|sculpt|volume|cône|origami|torsad|2 angles)/i.test(haystack);
+      }
+      return true;
     }
 
-    // Rendu du Catalogue Complet (uniquement les modèles ayant de vraies photos)
-    function matchesCategoryFilter(p, cat) {
-      if (cat === "all") return true;
-      if (cat === "fleuries") {
-        const text = `${p.name} ${p.desc} ${p.ribbon || ""} ${p.shapeKey || ""}`.toLowerCase();
-        return /fleur|rose|lotus|sakura|cerisier|coquelicot|rosace|floral|mandala|pétale/.test(text);
-      }
-      if (cat === "3d") {
-        const text = `${p.name} ${p.desc} ${p.ribbon || ""} ${p.shapeKey || ""}`.toLowerCase();
-        return /\b3d\b|volume|sculpt|cône|torsad|origami|2 angles/.test(text) || Boolean(p.altShapeKey);
-      }
-      return p.category === cat;
+    // Rendu d'une carte produit
+    function createProductCardHTML(product) {
+      const defaultColorObj = PLA_COLORS.find(c => c.name === product.defaultColor) || PLA_COLORS[0];
+      const refBadge = product.refPhotos || product.refPhoto || "";
+      return `
+        <article class="group bg-white rounded-3xl border border-charcoal/10 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col">
+          <div onclick="openProductModal('${product.id}')" class="relative aspect-square bg-sand/35 overflow-hidden cursor-pointer">
+            ${renderProductVisual(product, 0)}
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-charcoal shadow-2xs">
+              ${product.ribbon || "Artisanal"}
+            </span>
+            ${hasAltPhoto(product) ? `
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-charcoal/80 text-white text-[10px] font-semibold">
+                📷 2 vues
+              </span>
+            ` : ""}
+          </div>
+
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openProductModal('${product.id}')" class="font-serif text-lg sm:text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta transition">
+                  ${product.name}
+                </h3>
+                <span class="font-serif text-lg sm:text-xl font-bold text-terracotta shrink-0">
+                  ${product.price.toFixed(2).replace(".", ",")} €
+                </span>
+              </div>
+              <p class="text-xs text-charcoal/70 line-clamp-2 mt-1 leading-relaxed">
+                ${product.desc || ""}
+              </p>
+              <div class="flex items-center gap-1.5 mt-2.5 text-[11px] text-charcoal/65">
+                <span class="w-3.5 h-3.5 rounded-full border border-charcoal/25 shrink-0" style="${getSwatchStyle(defaultColorObj)}"></span>
+                <span class="truncate">${product.defaultColor} • 37 coloris</span>
+                ${refBadge ? `<span class="ml-auto text-[10px] text-charcoal/40 truncate max-w-[90px]" title="Fichier : ${refBadge}">${refBadge}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="openProductModal('${product.id}')"
+                class="flex-1 py-2.5 sm:py-3 px-3 rounded-full bg-cream hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition"
+              >
+                Choisir & Voir
+              </button>
+              <button
+                type="button"
+                onclick="quickAddToCart('${product.id}')"
+                class="py-2.5 sm:py-3 px-3.5 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition shrink-0"
+                title="Ajouter directement avec la couleur présentée"
+              >
+                + Ajouter
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
     }
 
+    // Rendu de la grille du Catalogue Complet
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
       if (!grid) return;
 
-      const allCatalogItems = [...customBoutiqueProducts, ...BOUTIQUE_4_PRODUCTS, ...CATALOG_PRODUCTS];
-      const filtered = allCatalogItems.filter(p => {
-        if (p.category === "noel") return false;
-        if (!hasRealPhoto(p)) return false;
-        const matchCat = matchesCategoryFilter(p, activeCategory);
-        const q = searchQuery.toLowerCase().trim();
-        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+      const allProducts = getAllCatalogProducts();
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allProducts.filter(p => {
+        if (!matchesCategory(p, activeCategory)) return false;
+        if (!q) return true;
+        const text = `${p.name} ${p.desc || ""} ${p.defaultColor || ""} ${p.ribbon || ""} ${p.refPhoto || ""} ${p.refPhotos || ""}`.toLowerCase();
+        return text.includes(q);
       });
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         grid.innerHTML = `
-          <div class="col-span-full text-center py-12 px-6 bg-white rounded-3xl border border-charcoal/10 space-y-4">
-            <p class="font-serif text-2xl font-bold text-charcoal">Aucune vraie photo publiée pour le moment</p>
-            <p class="text-xs sm:text-sm text-charcoal/70 max-w-md mx-auto">Cliquez sur le bouton ci-dessous pour ajouter vos vraies photos de boucles d'oreilles à 4,00 € et les afficher immédiatement dans le catalogue.</p>
-            <button type="button" onclick="openAddPhotoModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
-              + Ajouter mes vraies photos (4,00 €)
+          <div class="col-span-full bg-white rounded-3xl p-8 border border-charcoal/10 text-center space-y-2">
+            <p class="font-serif text-2xl font-bold text-charcoal">Aucun modèle trouvé</p>
+            <p class="text-xs text-charcoal/65">Essayez un autre mot-clé ou réinitialisez les filtres de catégorie.</p>
+            <button type="button" onclick="setCategory('all'); searchQuery=''; renderCatalog();" class="mt-2 px-4 py-2 rounded-full bg-charcoal text-white text-xs font-semibold">
+              Afficher toutes les créations
             </button>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
-        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
-        const defHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
-        const hasAlt = Boolean(uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 1) || Boolean(p.userPhotos && p.userPhotos.length > 1);
-        const refLabel = p.refPhoto || p.refPhotos;
-
-        return `
-          <article class="bg-white rounded-3xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <div class="relative aspect-square bg-sand/35 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
-                ${renderProductVisual(p, defColor, defHook, false)}
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-charcoal border border-charcoal/10 text-[10px] font-bold uppercase tracking-wider">
-                  ${p.ribbon || "Collection 2027"}
-                </span>
-                <label onclick="event.stopPropagation()" class="absolute bottom-2.5 left-2.5 cursor-pointer px-2.5 py-1 rounded-full bg-white/95 hover:bg-mintlight text-charcoal border border-charcoal/15 text-[10px] font-semibold shadow-2xs transition">
-                  <span>📷 Changer photo${refLabel ? " (" + refLabel + ")" : ""}</span>
-                  <input type="file" accept="image/*" multiple class="hidden" onchange="uploadRealPhotoById('${p.id}', this)" />
-                </label>
-                ${hasAlt ? `<button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}', 'alt')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[10px] font-semibold">2 angles</button>` : ""}
-              </div>
-
-              <div class="p-4">
-                <div class="flex items-start justify-between gap-2.5">
-                  <h3 class="font-serif text-xl font-bold text-charcoal leading-snug cursor-pointer hover:text-terracotta" onclick="openProductModal('${p.id}', 'photo')">
-                    ${p.name}
-                  </h3>
-                  <span class="px-3 py-1 rounded-2xl bg-terracotta/12 border border-terracotta/25 font-serif text-2xl sm:text-[26px] font-bold text-terracotta leading-none shrink-0 shadow-2xs">${formatPrice(p.price)}</span>
-                </div>
-                <p class="text-xs text-charcoal/70 mt-2 line-clamp-2">${p.desc}</p>
-              </div>
-            </div>
-
-            <div class="px-4 pb-4 pt-2 border-t border-charcoal/10 grid grid-cols-2 gap-2">
-              <button onclick="openProductModal('${p.id}', 'photo')" class="py-3 sm:py-2.5 px-3 rounded-full bg-cream hover:bg-sand text-charcoal border border-charcoal/15 text-xs font-semibold transition">
-                Choisir & Voir
-              </button>
-              <button onclick="quickAdd('${p.id}')" class="py-3 sm:py-2.5 px-3 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition">
-                + Ajouter
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
+      grid.innerHTML = filtered.map(createProductCardHTML).join("");
     }
 
-    // Rendu Édition du moment (uniquement les modèles ayant de vraies photos)
+    // Rendu de la section Éditions du moment
     function renderChristmasSection() {
-      const section = document.getElementById("editions-moment");
       const grid = document.getElementById("christmasGrid");
-      if (!grid || !section) return;
-      const items = CATALOG_PRODUCTS.filter(p => p.category === "noel" && hasRealPhoto(p));
-
-      if (items.length === 0) {
-        section.classList.add("hidden");
-        return;
-      }
-      section.classList.remove("hidden");
-
-      grid.innerHTML = items.map(p => {
-        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
-        const defHook = p.hooks[0];
-        return `
-          <article class="bg-white rounded-3xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-md transition">
-            <div>
-              <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer" onclick="openProductModal('${p.id}', 'photo')">
-                ${renderProductVisual(p, defColor, defHook, false)}
-              </div>
-              <div class="p-4">
-                <div class="flex items-start justify-between gap-2.5">
-                  <h3 class="font-serif text-lg font-bold text-charcoal leading-snug">${p.name}</h3>
-                  <span class="px-3 py-1 rounded-2xl bg-terracotta/12 border border-terracotta/25 font-serif text-2xl font-bold text-terracotta leading-none shrink-0 shadow-2xs">4,00 €</span>
-                </div>
-                <p class="text-xs text-charcoal/70 mt-2 line-clamp-2">${p.desc}</p>
-              </div>
-            </div>
-            <div class="px-4 pb-4 pt-2 border-t border-charcoal/10 flex gap-2">
-              <button onclick="openProductModal('${p.id}', 'photo')" class="flex-1 py-2 px-3 rounded-full bg-cream hover:bg-sand text-xs font-semibold border border-charcoal/15">Options</button>
-              <button onclick="quickAdd('${p.id}')" class="flex-1 py-2 px-3 rounded-full bg-terracotta text-white text-xs font-semibold">+ Panier</button>
-            </div>
-          </article>
-        `;
-      }).join("");
+      if (!grid) return;
+      const seasonalProducts = CATALOG_PRODUCTS.filter(p => p.category === "noel");
+      grid.innerHTML = seasonalProducts.map(createProductCardHTML).join("");
     }
 
+    // Rendu du nuancier des 37 couleurs PLA
+    function renderPaletteAndSelects() {
+      const paletteEl = document.getElementById("palettePreview");
+      if (paletteEl) {
+        paletteEl.innerHTML = PLA_COLORS.map(c => `
+          <button
+            type="button"
+            onclick="showToast('Coloris PLA : ${c.name.replace(/'/g, "\\'")}')"
+            title="${c.name}"
+            style="${getSwatchStyle(c)}"
+            class="swatch-ring w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-charcoal/25 shrink-0 cursor-pointer"
+          ></button>
+        `).join("");
+      }
+
+      const customSelect = document.getElementById("customColorSelect");
+      if (customSelect) {
+        customSelect.innerHTML = PLA_COLORS.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+        updateCustomColorBubble();
+      }
+    }
+
+    function updateCustomColorBubble() {
+      const select = document.getElementById("customColorSelect");
+      const bubble = document.getElementById("customColorBubble");
+      if (!select || !bubble) return;
+      const colorObj = PLA_COLORS.find(c => c.name === select.value) || PLA_COLORS[0];
+      bubble.setAttribute("style", getSwatchStyle(colorObj));
+      bubble.title = colorObj.name;
+    }
+
+    // Filtres & Navigation
     function setCategory(cat) {
       activeCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(btn => {
-        if (btn.getAttribute("data-cat") === cat) {
-          btn.classList.add("bg-charcoal", "text-white");
-          btn.classList.remove("bg-white", "text-charcoal/80");
-        } else {
-          btn.classList.remove("bg-charcoal", "text-white");
-          btn.classList.add("bg-white", "text-charcoal/80");
-        }
+        const isCurrent = btn.dataset.cat === cat;
+        btn.className = isCurrent
+          ? "cat-btn px-4 py-1.5 rounded-full bg-charcoal text-white text-xs font-semibold border border-charcoal/15 transition"
+          : "cat-btn px-4 py-1.5 rounded-full bg-white text-charcoal/80 text-xs font-semibold border border-charcoal/15 hover:bg-sand transition";
       });
       renderCatalog();
     }
 
     function handleSearch(val) {
-      searchQuery = val;
+      searchQuery = val || "";
       renderCatalog();
     }
 
-    // Chargement direct de vraies photos depuis le disque
-    function uploadRealPhotoById(productId, inputEl) {
-      const files = Array.from(inputEl.files || []).slice(0, 2);
-      if (files.length === 0) return;
-      Promise.all(files.map(file => new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = e => resolve(e.target.result);
-        reader.readAsDataURL(file);
-      }))).then(dataUrls => {
-        uploadedRealPhotos[productId] = dataUrls;
-        try {
-          localStorage.setItem("lj3d_real_photos", JSON.stringify(uploadedRealPhotos));
-        } catch (err) {
-          // Ignore quota error if image is very large
+    function setActiveNav(navKey) {
+      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(link => {
+        if (link.dataset.nav === navKey) {
+          link.classList.add("nav-active-mint");
+        } else {
+          link.classList.remove("nav-active-mint");
         }
-        renderCatalog();
-        renderChristmasSection();
-        if (currentModalProduct && currentModalProduct.id === productId) {
-          updateModalVisual();
-        }
-        showToast("Vraie photo enregistrée sur le modèle !");
       });
     }
 
-    function uploadRealPhotoForCurrent(inputEl) {
-      if (!currentModalProduct) return;
-      uploadRealPhotoById(currentModalProduct.id, inputEl);
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobileMenu");
+      if (menu) menu.classList.toggle("hidden");
     }
 
     // Modale Produit
-    function openProductModal(productId, initialTab = "photo") {
-      const p = findProductById(productId);
-      if (!p) return;
-      currentModalProduct = p;
-      modalSelectedColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
-      modalSelectedHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
-      modalQty = 1;
-      modalTab = initialTab === "alt" ? "alt" : "photo";
+    function openProductModal(productId) {
+      const product = getAllCatalogProducts().find(p => p.id === productId);
+      if (!product) return;
 
-      document.getElementById("modalRibbon").textContent = p.ribbon || "Collection 2027";
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalPrice").textContent = formatPrice(p.price);
-      document.getElementById("modalDesc").textContent = p.desc;
+      currentModalProduct = product;
+      currentModalColor = product.defaultColor || PLA_COLORS[0].name;
+      currentModalHook = (product.hooks && product.hooks[0] && product.hooks[0].name) || product.defaultHook || "Dorée";
+      currentModalQty = 1;
+      currentModalTab = "photo";
+
+      document.getElementById("modalRibbon").textContent = product.ribbon || "Collection";
+      document.getElementById("modalTitle").textContent = product.name;
+      const refStr = product.refPhotos || product.refPhoto || product.id;
+      document.getElementById("modalRefLabel").textContent = `Réf. dossier photos Vercel : ${refStr}`;
+      document.getElementById("modalPrice").textContent = `${product.price.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("modalDesc").textContent = product.desc || "";
       document.getElementById("modalQty").textContent = "1";
-      document.getElementById("modalRefLabel").textContent = p.refPhoto ? `Réf. photo : ${p.refPhoto}` : (p.refPhotos ? `Réf. photos : ${p.refPhotos}` : "Création Les Juliettes 3D");
 
-      const hasAlt = Boolean(p.altShapeKey || (uploadedRealPhotos[p.id] && uploadedRealPhotos[p.id].length > 1));
       const tabsBar = document.getElementById("modalTabsBar");
-      if (hasAlt) {
+      if (hasAltPhoto(product)) {
         tabsBar.classList.remove("hidden");
+        switchModalTab("photo");
       } else {
         tabsBar.classList.add("hidden");
-        modalTab = "photo";
+        document.getElementById("modalPhotoContainer").innerHTML = renderProductVisual(product, 0);
       }
 
-      renderModalOptions();
+      renderModalSwatches();
+      renderModalHooks();
+
       document.getElementById("productModal").classList.remove("hidden");
-      switchModalTab(modalTab);
+    }
+
+    function switchModalTab(tab) {
+      if (!currentModalProduct) return;
+      currentModalTab = tab;
+      const btn1 = document.getElementById("tabPhotoBtn");
+      const btn2 = document.getElementById("tabAltPhotoBtn");
+      if (tab === "photo") {
+        btn1.className = "px-3 py-1 rounded-full text-xs font-semibold bg-charcoal text-white transition";
+        btn2.className = "px-3 py-1 rounded-full text-xs font-semibold text-charcoal/75 transition";
+        document.getElementById("modalPhotoContainer").innerHTML = renderProductVisual(currentModalProduct, 0);
+      } else {
+        btn1.className = "px-3 py-1 rounded-full text-xs font-semibold text-charcoal/75 transition";
+        btn2.className = "px-3 py-1 rounded-full text-xs font-semibold bg-charcoal text-white transition";
+        document.getElementById("modalPhotoContainer").innerHTML = renderProductVisual(currentModalProduct, 1);
+      }
+    }
+
+    function renderModalSwatches() {
+      const container = document.getElementById("modalColorSwatches");
+      const label = document.getElementById("modalSelectedColorName");
+      if (!container || !currentModalProduct) return;
+      label.textContent = currentModalColor;
+
+      const colors = currentModalProduct.colors || PLA_COLORS;
+      container.innerHTML = colors.map(c => {
+        const selected = c.name === currentModalColor ? "swatch-selected" : "";
+        return `
+          <button
+            type="button"
+            onclick="selectModalColor('${c.name.replace(/'/g, "\\'")}')"
+            title="${c.name}"
+            style="${getSwatchStyle(c)}"
+            class="swatch-ring ${selected} w-6 h-6 rounded-full border border-charcoal/25 cursor-pointer"
+          ></button>
+        `;
+      }).join("");
+    }
+
+    function selectModalColor(colorName) {
+      currentModalColor = colorName;
+      renderModalSwatches();
+    }
+
+    function renderModalHooks() {
+      const container = document.getElementById("modalHookOptions");
+      if (!container || !currentModalProduct) return;
+      const hooks = currentModalProduct.hooks || DEFAULT_HOOKS;
+      container.innerHTML = hooks.map(h => {
+        const active = h.name === currentModalHook;
+        return `
+          <button
+            type="button"
+            onclick="selectModalHook('${h.name.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+              active ? "bg-charcoal text-white border-charcoal" : "bg-white text-charcoal border-charcoal/15 hover:bg-sand"
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-black/20" style="background-color:${h.hex};"></span>
+            <span>${h.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectModalHook(hookName) {
+      currentModalHook = hookName;
+      renderModalHooks();
+    }
+
+    function changeModalQty(delta) {
+      currentModalQty = Math.max(1, currentModalQty + delta);
+      document.getElementById("modalQty").textContent = String(currentModalQty);
     }
 
     function closeProductModal() {
       document.getElementById("productModal").classList.add("hidden");
     }
 
-    function renderModalOptions() {
-      if (!currentModalProduct) return;
-      const swatchBox = document.getElementById("modalColorSwatches");
-      document.getElementById("modalSelectedColorName").textContent = modalSelectedColor.name;
-
-      swatchBox.innerHTML = currentModalProduct.colors.map((c, idx) => `
-        <button type="button" onclick="selectModalColor(${idx})" title="${c.name}"
-          class="swatch-ring w-6 h-6 rounded-full border border-charcoal/25 ${c.name === modalSelectedColor.name ? 'swatch-selected' : ''}"
-          style="${getSwatchStyle(c)}">
-        </button>
-      `).join("");
-
-      const hookBox = document.getElementById("modalHookOptions");
-      hookBox.innerHTML = currentModalProduct.hooks.map((h, idx) => `
-        <button type="button" onclick="selectModalHook(${idx})"
-          class="px-3.5 py-2 rounded-full text-xs font-semibold border transition flex items-center gap-2 ${h.name === modalSelectedHook.name ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-charcoal/15 hover:bg-sand'}">
-          <span class="w-3 h-3 rounded-full border border-black/20" style="background-color:${h.hex}"></span>
-          <span>${h.name}</span>
-        </button>
-      `).join("");
-    }
-
-    function selectModalColor(idx) {
-      modalSelectedColor = currentModalProduct.colors[idx];
-      renderModalOptions();
-      updateModalVisual();
-    }
-
-    function selectModalHook(idx) {
-      modalSelectedHook = currentModalProduct.hooks[idx];
-      renderModalOptions();
-      updateModalVisual();
-    }
-
-    function changeModalQty(delta) {
-      modalQty = Math.max(1, modalQty + delta);
-      document.getElementById("modalQty").textContent = String(modalQty);
-    }
-
-    function switchModalTab(tab) {
-      modalTab = tab === "alt" ? "alt" : "photo";
-      const photoBtn = document.getElementById("tabPhotoBtn");
-      const altBtn = document.getElementById("tabAltPhotoBtn");
-
-      [photoBtn, altBtn].forEach(b => {
-        b.classList.remove("bg-charcoal", "text-white");
-        b.classList.add("text-charcoal/75");
+    function uploadRealPhotoForCurrent(input) {
+      if (!currentModalProduct || !input.files || !input.files.length) return;
+      Array.from(input.files).slice(0, 2).forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          uploadedProductPhotos[`${currentModalProduct.id}_${idx}`] = e.target.result;
+          try {
+            localStorage.setItem("lj3d_uploaded_photos", JSON.stringify(uploadedProductPhotos));
+          } catch (err) {}
+          if (idx === 0) {
+            document.getElementById("modalPhotoContainer").innerHTML = renderProductVisual(currentModalProduct, 0);
+          }
+          updateLinkedPhotosCounter();
+          renderCatalog();
+          renderChristmasSection();
+          showToast("Photo associée au modèle !");
+        };
+        reader.readAsDataURL(file);
       });
-
-      const activeBtn = modalTab === "alt" ? altBtn : photoBtn;
-      activeBtn.classList.add("bg-charcoal", "text-white");
-      activeBtn.classList.remove("text-charcoal/75");
-      updateModalVisual();
     }
 
-    function updateModalVisual() {
-      if (!currentModalProduct) return;
-      const photoBox = document.getElementById("modalPhotoContainer");
-      photoBox.innerHTML = renderProductVisual(currentModalProduct, modalSelectedColor, modalSelectedHook, modalTab === "alt");
+    // Configuration & Extracteur Intelligent Vercel Blob
+    function extractBlobUrlsFromRawText(rawText) {
+      if (!rawText) return 0;
+      const matches = rawText.match(/https?:\/\/[a-z0-9.-]*public\.blob\.vercel-storage\.com\/[^\s"'<>\\)]+/gi) || [];
+      let addedCount = 0;
+      matches.forEach(rawUrl => {
+        const cleanUrl = rawUrl.replace(/\\u002F/g, "/").replace(/&amp;/g, "&");
+        try {
+          const pathname = decodeURIComponent(new URL(cleanUrl).pathname);
+          const file = pathname.split("/").pop() || "";
+          const noExt = file.replace(/\.[^.]+$/, "");
+          // Retire le suffixe aléatoire Vercel Blob (ex: IMG_6008-aBc123XyZ987 -> img_6008)
+          const cleaned = noExt.replace(/-[A-Za-z0-9]{10,}$/, "").toLowerCase();
+          const normalized = cleaned.replace(/[^a-z0-9_~]+/g, "_").replace(/^_+|_+$/g, "");
+          if (cleaned) {
+            VERCEL_BLOB_DIRECT_MAP[cleaned] = cleanUrl;
+            addedCount++;
+          }
+          if (normalized) {
+            VERCEL_BLOB_DIRECT_MAP[normalized] = cleanUrl;
+          }
+        } catch (err) {}
+      });
+      return addedCount;
     }
 
-    // Ajout d'un modèle personnalisé dans la BOUTIQUE 4 €
+    function importVercelHtmlOrList(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const content = String(e.target.result || "");
+        const count = extractBlobUrlsFromRawText(content);
+        try {
+          localStorage.setItem("lj3d_blob_direct_map", JSON.stringify(VERCEL_BLOB_DIRECT_MAP));
+        } catch (err) {}
+        updateLinkedPhotosCounter();
+        renderCatalog();
+        renderChristmasSection();
+        if (count > 0) {
+          closeBlobConfigModal();
+          showToast(`✨ ${count} photos Vercel extraites et associées !`);
+        } else {
+          showToast("Aucune URL Vercel Blob détectée dans ce fichier.");
+        }
+      };
+      reader.readAsText(input.files[0]);
+    }
+
+    function openBlobConfigModal() {
+      document.getElementById("blobBaseUrlInput").value = VERCEL_BLOB_BASE_URL || "";
+      document.getElementById("blobConfigModal").classList.remove("hidden");
+    }
+
+    function closeBlobConfigModal() {
+      document.getElementById("blobConfigModal").classList.add("hidden");
+    }
+
+    function saveBlobConfig(e) {
+      e.preventDefault();
+      const baseVal = document.getElementById("blobBaseUrlInput").value.trim();
+      const urlsText = document.getElementById("blobDirectUrlsInput").value.trim();
+
+      if (baseVal) {
+        VERCEL_BLOB_BASE_URL = baseVal.replace(/\/+$/, "");
+      }
+
+      let extracted = 0;
+      if (urlsText) {
+        extracted = extractBlobUrlsFromRawText(urlsText);
+      }
+
+      try {
+        localStorage.setItem("lj3d_blob_base_url", VERCEL_BLOB_BASE_URL);
+        localStorage.setItem("lj3d_blob_direct_map", JSON.stringify(VERCEL_BLOB_DIRECT_MAP));
+      } catch (err) {}
+
+      updateLinkedPhotosCounter();
+      renderCatalog();
+      renderChristmasSection();
+      closeBlobConfigModal();
+      showToast(extracted > 0 ? `✨ ${extracted} photos Vercel synchronisées !` : "Configuration Vercel mise à jour !");
+    }
+
+    function resetBlobConfig() {
+      VERCEL_BLOB_BASE_URL = "https://3k25hrmcfunmfliq.public.blob.vercel-storage.com/photos";
+      VERCEL_BLOB_DIRECT_MAP = {};
+      try {
+        localStorage.removeItem("lj3d_blob_base_url");
+        localStorage.removeItem("lj3d_blob_direct_map");
+      } catch (err) {}
+      document.getElementById("blobBaseUrlInput").value = VERCEL_BLOB_BASE_URL;
+      document.getElementById("blobDirectUrlsInput").value = "";
+      updateLinkedPhotosCounter();
+      renderCatalog();
+      renderChristmasSection();
+      showToast("Configuration Vercel Blob rétablie sur le dossier /photos.");
+    }
+
+    // Ajout d'un modèle personnalisé par l'utilisateur
     function openAddPhotoModal() {
-      const modal = document.getElementById("addPhotoModal");
-      if (modal) modal.classList.remove("hidden");
-    }
-
-    function closeAddPhotoModal() {
-      const modal = document.getElementById("addPhotoModal");
-      if (modal) modal.classList.add("hidden");
+      document.getElementById("addPhotoModal").classList.remove("hidden");
     }
 
     function closeAddPhotoModal() {
@@ -2970,326 +3062,277 @@
     function handleAddUserPhotoProduct(e) {
       e.preventDefault();
       const name = document.getElementById("newModelName").value.trim();
-      const desc = document.getElementById("newModelDesc").value.trim() || "Création originale imprimée en 3D, personnalisable en 37 coloris PLA.";
-      const files = Array.from(document.getElementById("newModelPhotos").files || []).slice(0, 2);
-      if (!name || files.length === 0) return;
+      const desc = document.getElementById("newModelDesc").value.trim() || "Création artisanale légère imprimée en 3D.";
+      const files = document.getElementById("newModelPhotos").files;
+      if (!name || !files || !files.length) return;
 
-      Promise.all(files.map(file => new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = ev => resolve(ev.target.result);
-        reader.readAsDataURL(file);
-      }))).then(images => {
-        const newId = "custom-b4-" + Date.now();
-        customBoutiqueProducts.unshift({
-          id: newId,
+      const reader1 = new FileReader();
+      reader1.onload = ev1 => {
+        const newProd = {
+          id: `user-${Date.now()}`,
           name,
           price: 4.00,
           category: "boucles",
-          shapeKey: "b4-goutte-ondes",
-          defaultColor: "Orange rosé",
+          defaultColor: "Terracotta",
           defaultHook: "Dorée",
           ribbon: "Nouveau • 4€",
           desc,
-          userPhotos: images,
+          userPhotoUrl: ev1.target.result,
           colors: PLA_COLORS,
           hooks: DEFAULT_HOOKS
-        });
-        renderCatalog();
-        closeAddPhotoModal();
-        e.target.reset();
-        showToast(`« ${name} » publié dans le Catalogue à 4,00 € !`);
-      });
+        };
+
+        const finishSave = () => {
+          customBoutiqueProducts.unshift(newProd);
+          try {
+            localStorage.setItem("lj3d_custom_products", JSON.stringify(customBoutiqueProducts));
+          } catch (err) {}
+          e.target.reset();
+          closeAddPhotoModal();
+          renderCatalog();
+          showToast(`« ${name} » ajouté au catalogue !`);
+        };
+
+        if (files[1]) {
+          const reader2 = new FileReader();
+          reader2.onload = ev2 => {
+            newProd.userAltPhotoUrl = ev2.target.result;
+            finishSave();
+          };
+          reader2.readAsDataURL(files[1]);
+        } else {
+          finishSave();
+        }
+      };
+      reader1.readAsDataURL(files[0]);
     }
 
-    // Gestion du Panier & Paiements
-    function quickAdd(productId) {
-      const p = findProductById(productId);
-      if (!p) return;
-      const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
-      const defHook = p.hooks.find(h => h.name === p.defaultHook) || p.hooks[0];
-      addItemToCart(p, defColor.name, defHook.name, 1);
-    }
+    // Sur-Mesure (Upload limité à 2 Mo)
+    function handleCustomDesignFileChange(input) {
+      const status = document.getElementById("customFileStatus");
+      if (!input.files || !input.files[0]) {
+        customUploadedDesign = null;
+        status.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
+        return;
+      }
+      const file = input.files[0];
+      const maxBytes = 2 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        input.value = "";
+        customUploadedDesign = null;
+        status.innerHTML = `<span class="text-red-600 font-semibold">⚠️ Fichier trop lourd (${(file.size / (1024 * 1024)).toFixed(2)} Mo). Maximum : 2 Mo.</span>`;
+        showToast("Le fichier dépasse la limite de 2 Mo.");
+        return;
+      }
 
-    function confirmModalAddToCart() {
-      if (!currentModalProduct) return;
-      addItemToCart(currentModalProduct, modalSelectedColor.name, modalSelectedHook.name, modalQty);
-      closeProductModal();
-      openCart();
-    }
-
-    function addItemToCart(product, colorName, hookName, qty, silent = false) {
-      const key = `${product.id}__${colorName}__${hookName}`;
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += qty;
+      customUploadedDesign = { name: file.name, size: file.size };
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          status.innerHTML = `
+            <img src="${e.target.result}" alt="Aperçu" class="w-8 h-8 rounded-lg object-cover border border-charcoal/15 shrink-0" />
+            <span class="truncate font-semibold text-charcoal">${file.name}</span>
+            <button type="button" onclick="clearCustomDesignFile()" class="text-terracotta font-bold ml-auto shrink-0">Retirer</button>
+          `;
+        };
+        reader.readAsDataURL(file);
       } else {
-        cart.push({
-          key,
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          color: colorName,
-          hook: hookName,
-          qty
-        });
-      }
-      updateCartUI();
-      if (!silent) {
-        showToast(`${product.name} (${colorName}) ajouté au panier`);
+        status.innerHTML = `
+          <span class="truncate font-semibold text-charcoal">📄 ${file.name}</span>
+          <button type="button" onclick="clearCustomDesignFile()" class="text-terracotta font-bold ml-auto shrink-0">Retirer</button>
+        `;
       }
     }
 
-    function addAllChristmasBundle() {
-      CATALOG_PRODUCTS.filter(p => p.category === "noel").forEach(p => {
-        const defColor = p.colors.find(c => c.name === p.defaultColor) || p.colors[0];
-        addItemToCart(p, defColor.name, p.hooks[0].name, 1, true);
-      });
-      openCart();
-      showToast("Les 4 modèles Éditions du moment ont été ajoutés !");
+    function clearCustomDesignFile() {
+      const input = document.getElementById("customDesignFile");
+      if (input) input.value = "";
+      customUploadedDesign = null;
+      document.getElementById("customFileStatus").innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
     }
 
     function submitCustomOrder(e) {
       e.preventDefault();
-      const customer = document.getElementById("customName").value.trim();
+      const firstName = document.getElementById("customName").value.trim();
       const contact = document.getElementById("customContact").value.trim();
       const color = document.getElementById("customColorSelect").value;
       const hook = document.getElementById("customHookSelect").value;
       const idea = document.getElementById("customIdea").value.trim();
-      const fileMention = customUploadedFile ? ` • Visuel : ${customUploadedFile.name}` : "";
+      const fileNote = customUploadedDesign ? ` • Visuel joint : ${customUploadedDesign.name}` : "";
 
-      const customProduct = {
-        id: "sur-mesure-" + Date.now(),
-        name: `Création Sur-Mesure (${customer})`,
-        price: 5.00
-      };
-      addItemToCart(customProduct, color, `${hook} • ${idea.slice(0, 35)}... (${contact})${fileMention}`, 1, true);
+      addItemToCart({
+        key: `custom-${Date.now()}`,
+        name: `Création Sur-Mesure (${firstName})`,
+        price: 5.00,
+        color,
+        hook,
+        note: `${idea} (Contact : ${contact}${fileNote})`,
+        qty: 1
+      });
+
       e.target.reset();
-      customUploadedFile = null;
-      const statusEl = document.getElementById("customFileStatus");
-      if (statusEl) {
-        statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
-      }
+      clearCustomDesignFile();
       updateCustomColorBubble();
       openCart();
-      showToast("Demande sur-mesure 48H ajoutée au panier !");
+      showToast("Projet sur-mesure ajouté au panier (5,00 €) !");
     }
 
-    function updateCustomColorBubble() {
-      const sel = document.getElementById("customColorSelect");
-      const bubble = document.getElementById("customColorBubble");
-      if (!sel || !bubble) return;
-      const found = PLA_COLORS.find(c => c.name === sel.value) || PLA_COLORS[0];
-      bubble.setAttribute("style", getSwatchStyle(found));
-      bubble.title = found.name;
+    // Gestion du Panier & Calcul des Frais de Livraison
+    function quickAddToCart(productId) {
+      const product = getAllCatalogProducts().find(p => p.id === productId);
+      if (!product) return;
+      const color = product.defaultColor || PLA_COLORS[0].name;
+      const hook = (product.hooks && product.hooks[0] && product.hooks[0].name) || product.defaultHook || "Dorée";
+      addItemToCart({
+        key: `${product.id}|${color}|${hook}`,
+        name: product.name,
+        price: product.price,
+        color,
+        hook,
+        qty: 1
+      });
+      showToast(`« ${product.name} » ajouté au panier !`);
     }
 
-    function handleCustomDesignFileChange(inputEl) {
-      const statusEl = document.getElementById("customFileStatus");
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) {
-        customUploadedFile = null;
-        if (statusEl) statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
-        return;
-      }
+    function confirmModalAddToCart() {
+      if (!currentModalProduct) return;
+      addItemToCart({
+        key: `${currentModalProduct.id}|${currentModalColor}|${currentModalHook}`,
+        name: currentModalProduct.name,
+        price: currentModalProduct.price,
+        color: currentModalColor,
+        hook: currentModalHook,
+        qty: currentModalQty
+      });
+      closeProductModal();
+      openCart();
+      showToast(`Ajouté au panier (${currentModalQty}x) !`);
+    }
 
-      const maxBytes = 2 * 1024 * 1024; // 2 Mo maximum
-      if (file.size > maxBytes) {
-        inputEl.value = "";
-        customUploadedFile = null;
-        if (statusEl) {
-          statusEl.innerHTML = `<span class="text-terracotta font-semibold">⚠️ Fichier trop volumineux (${(file.size / (1024 * 1024)).toFixed(2)} Mo). Limite : 2 Mo maximum.</span>`;
-        }
-        showToast("Le fichier dépasse la limite autorisée de 2 Mo.");
-        return;
-      }
+    function addAllChristmasBundle() {
+      const items = CATALOG_PRODUCTS.filter(p => p.category === "noel");
+      items.forEach(p => {
+        addItemToCart({
+          key: `${p.id}|${p.defaultColor}|${p.defaultHook}`,
+          name: p.name,
+          price: p.price,
+          color: p.defaultColor,
+          hook: p.defaultHook,
+          qty: 1
+        });
+      });
+      openCart();
+      showToast("Les 4 paires Éditions du moment ont été ajoutées !");
+    }
 
-      const sizeKo = Math.max(1, Math.round(file.size / 1024));
-      if (file.type && file.type.startsWith("image/")) {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          customUploadedFile = { name: file.name, size: file.size, dataUrl: ev.target.result };
-          if (statusEl) {
-            statusEl.innerHTML = `
-              <img src="${ev.target.result}" alt="Aperçu visuel" class="w-9 h-9 rounded-lg object-cover border border-charcoal/15 shrink-0" />
-              <div class="min-w-0">
-                <p class="font-semibold text-charcoal truncate">${file.name}</p>
-                <p class="text-[11px] text-sage font-medium">✓ Validé (${sizeKo} Ko / 2 Mo max)</p>
-              </div>
-              <button type="button" onclick="clearCustomDesignFile()" class="ml-auto px-2 py-1 rounded-lg bg-cream hover:bg-sand text-[11px] font-semibold text-charcoal">Retirer</button>
-            `;
-          }
-        };
-        reader.readAsDataURL(file);
+    function addItemToCart(item) {
+      const existing = cart.find(c => c.key === item.key);
+      if (existing) {
+        existing.qty += item.qty;
       } else {
-        customUploadedFile = { name: file.name, size: file.size };
-        if (statusEl) {
-          statusEl.innerHTML = `
-            <div class="min-w-0">
-              <p class="font-semibold text-charcoal truncate">📄 ${file.name}</p>
-              <p class="text-[11px] text-sage font-medium">✓ Validé (${sizeKo} Ko / 2 Mo max)</p>
-            </div>
-            <button type="button" onclick="clearCustomDesignFile()" class="ml-auto px-2 py-1 rounded-lg bg-cream hover:bg-sand text-[11px] font-semibold text-charcoal">Retirer</button>
-          `;
-        }
-      }
-      showToast(`Visuel « ${file.name} » ajouté !`);
-    }
-
-    function clearCustomDesignFile() {
-      const inputEl = document.getElementById("customDesignFile");
-      const statusEl = document.getElementById("customFileStatus");
-      if (inputEl) inputEl.value = "";
-      customUploadedFile = null;
-      if (statusEl) {
-        statusEl.innerHTML = `<span>Aucun fichier sélectionné (JPG, PNG, SVG, PDF • 2 Mo max)</span>`;
-      }
-    }
-
-    function updateCartQty(key, delta) {
-      const idx = cart.findIndex(i => i.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
+        cart.push({ ...item });
       }
       updateCartUI();
     }
 
-    function setShippingMethod(method) {
-      selectedShippingMethod = method;
+    function updateCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
       updateCartUI();
     }
 
-    function getEnvelopeShippingRate(pairCount) {
-      if (pairCount <= 0) return 0;
-      if (pairCount === 1) return 2.00;
-      if (pairCount <= 30) return 3.50;
+    function computeEnvelopeShipping(totalPairs) {
+      if (totalPairs <= 0) return 0;
+      if (totalPairs === 1) return 2.00;
+      if (totalPairs <= 30) return 3.50;
       return 6.00;
     }
 
-    function getCartTotals() {
-      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-      const totalPairs = cart.reduce((acc, item) => acc + item.qty, 0);
-      const envelopeRate = getEnvelopeShippingRate(totalPairs);
-
-      let shipping = 0;
-      let shippingLabel = "Frais de livraison";
-
-      if (totalPairs > 0) {
-        if (selectedShippingMethod === "mr_locker") {
-          shipping = 4.15;
-          shippingLabel = "Mondial Relay Locker (48H)";
-        } else if (selectedShippingMethod === "mr_home") {
-          shipping = 4.99;
-          shippingLabel = "Mondial Relay Chez soi (48H)";
-        } else {
-          shipping = envelopeRate;
-          shippingLabel = `Enveloppe 48H (${totalPairs} ${totalPairs > 1 ? "paires" : "paire"})`;
-        }
-      }
-
-      const total = subtotal + shipping;
-      return { subtotal, shipping, total, totalPairs, envelopeRate, shippingLabel };
+    function setShippingMethod(method) {
+      shippingMethod = method;
+      updateCartUI();
     }
 
     function updateCartUI() {
-      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
-      const badgeEl = document.getElementById("cartBadge");
-      if (badgeEl) badgeEl.textContent = String(totalCount);
+      const totalPairs = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      const badge = document.getElementById("cartBadge");
+      if (badge) badge.textContent = String(totalPairs);
 
       const listEl = document.getElementById("cartItemsList");
       const checkoutEl = document.getElementById("checkoutSection");
-      const hintEl = document.getElementById("freeShippingHint");
-      if (!listEl || !checkoutEl || !hintEl) return;
+      if (!listEl || !checkoutEl) return;
 
-      if (cart.length === 0) {
+      if (!cart.length) {
         listEl.innerHTML = `
-          <div class="text-center py-12 bg-white rounded-3xl border border-charcoal/10 p-6">
+          <div class="bg-white rounded-2xl p-6 border border-charcoal/10 text-center space-y-2">
+            <span class="text-3xl block">🛍️</span>
             <p class="font-serif text-xl font-bold text-charcoal">Votre panier est vide</p>
-            <p class="text-xs text-charcoal/65 mt-1">Ajoutez vos boucles d'oreilles préférées à partir de 3,50 €.</p>
+            <p class="text-xs text-charcoal/65">Explorez nos 115 créations légères imprimées en 3D et choisissez votre coloris PLA préféré.</p>
           </div>
         `;
         checkoutEl.classList.add("hidden");
-        hintEl.textContent = "Envoi sous 48H • Enveloppe dès 2,00 € ou Mondial Relay";
         return;
       }
 
       checkoutEl.classList.remove("hidden");
-      const { subtotal, shipping, total, totalPairs, envelopeRate, shippingLabel } = getCartTotals();
 
-      hintEl.textContent = `Expédition sous 48H • ${totalPairs} ${totalPairs > 1 ? "paires" : "paire"} dans votre panier`;
+      listEl.innerHTML = cart.map((item, idx) => {
+        const cObj = PLA_COLORS.find(c => c.name === item.color) || PLA_COLORS[0];
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-charcoal/10 flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <p class="font-serif text-base font-bold text-charcoal leading-tight">${item.name}</p>
+              <div class="flex items-center gap-1.5 text-[11px] text-charcoal/70">
+                <span class="w-3 h-3 rounded-full border border-charcoal/25 shrink-0" style="${getSwatchStyle(cObj)}"></span>
+                <span class="truncate">${item.color} • ${item.hook}</span>
+              </div>
+              ${item.note ? `<p class="text-[10px] text-charcoal/60 italic line-clamp-2">${item.note}</p>` : ""}
+              <p class="text-xs font-bold text-terracotta">${(item.price * item.qty).toFixed(2).replace(".", ",")} €</p>
+            </div>
 
-      const pairCountBadge = document.getElementById("cartPairCountBadge");
-      if (pairCountBadge) {
-        pairCountBadge.textContent = `${totalPairs} ${totalPairs > 1 ? "paires" : "paire"}`;
-      }
-      const envOptPrice = document.getElementById("envelopeOptionPrice");
-      if (envOptPrice) {
-        envOptPrice.textContent = formatPrice(envelopeRate);
-      }
-
-      document.querySelectorAll('input[name="shippingMethod"]').forEach(radio => {
-        radio.checked = radio.value === selectedShippingMethod;
-      });
-
-      listEl.innerHTML = cart.map(item => `
-        <div class="bg-white rounded-2xl p-3.5 border border-charcoal/10 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="font-serif text-base font-bold text-charcoal truncate">${item.name}</p>
-            <p class="text-[11px] text-charcoal/65 truncate">${item.color} • ${item.hook}</p>
-            <p class="text-xs font-bold text-terracotta mt-0.5">${formatPrice(item.price * item.qty)}</p>
+            <div class="inline-flex items-center rounded-full bg-cream border border-charcoal/15 px-1.5 py-0.5 shrink-0">
+              <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-full hover:bg-sand text-xs font-bold">-</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-full hover:bg-sand text-xs font-bold">+</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="updateCartQty('${item.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-full bg-cream hover:bg-sand text-xs font-bold">-</button>
-            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
-            <button onclick="updateCartQty('${item.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-full bg-cream hover:bg-sand text-xs font-bold">+</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      document.getElementById("cartSubtotal").textContent = formatPrice(subtotal);
-      const shippingLabelEl = document.getElementById("cartShippingLabel");
-      if (shippingLabelEl) shippingLabelEl.textContent = shippingLabel;
-      document.getElementById("cartShipping").textContent = formatPrice(shipping);
-      document.getElementById("cartTotal").textContent = formatPrice(total);
+      const envelopePrice = computeEnvelopeShipping(totalPairs);
+      let shippingCost = envelopePrice;
+      let shippingLabel = `Enveloppe 48H (${totalPairs} paire${totalPairs > 1 ? "s" : ""})`;
 
-      // Mise à jour dynamique PayPal, Wero & Revolut
-      const amountFixed = total.toFixed(2);
-      const summaryText = cart.map(i => `${i.qty}x ${i.name} (${i.color}, ${i.hook})`).join(" | ").slice(0, 120);
-      const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent("lesjuliettes3d@gmail.com")}&currency_code=EUR&amount=${amountFixed}&item_name=${encodeURIComponent("Les Juliettes 3D [" + shippingLabel + "]: " + summaryText)}`;
-
-      document.getElementById("paypalPayLink").href = paypalUrl;
-      document.getElementById("paypalBtnAmount").textContent = formatPrice(total);
-      document.getElementById("weroAmountText").textContent = formatPrice(total);
-      document.getElementById("revolutBtnAmount").textContent = formatPrice(total);
-    }
-
-    function validatePayPalCheckout(e) {
-      if (cart.length === 0) {
-        e.preventDefault();
-        showToast("Votre panier est vide.");
-        return false;
+      if (shippingMethod === "mr_locker") {
+        shippingCost = 4.15;
+        shippingLabel = "Mondial Relay — Locker";
+      } else if (shippingMethod === "mr_home") {
+        shippingCost = 4.99;
+        shippingLabel = "Mondial Relay — Chez soi";
       }
-      return true;
-    }
 
-    function copyCurrentTotal() {
-      const { total } = getCartTotals();
-      copyTextValue(total.toFixed(2).replace(".", ","), `Montant ${formatPrice(total)} copié !`);
-    }
+      const grandTotal = subtotal + shippingCost;
+      const fmtTotal = `${grandTotal.toFixed(2).replace(".", ",")} €`;
 
-    function copyTextValue(text, message) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand("copy");
-        showToast(message);
-      } catch (err) {
-        showToast("Copie effectuée : " + text);
+      document.getElementById("cartPairCountBadge").textContent = `${totalPairs} paire${totalPairs > 1 ? "s" : ""}`;
+      document.getElementById("envelopeOptionPrice").textContent = `${envelopePrice.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("cartSubtotal").textContent = `${subtotal.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("cartShippingLabel").textContent = shippingLabel;
+      document.getElementById("cartShipping").textContent = `${shippingCost.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("cartTotal").textContent = fmtTotal;
+      document.getElementById("paypalBtnAmount").textContent = fmtTotal;
+      document.getElementById("weroAmountText").textContent = fmtTotal;
+      document.getElementById("revolutBtnAmount").textContent = fmtTotal;
+
+      const paypalLink = document.getElementById("paypalPayLink");
+      if (paypalLink) {
+        paypalLink.href = `https://www.paypal.com/paypalme/lesjuliettes3d/${grandTotal.toFixed(2)}EUR`;
       }
-      document.body.removeChild(temp);
     }
 
     function openCart() {
@@ -3301,76 +3344,68 @@
       document.getElementById("cartDrawer").classList.add("hidden");
     }
 
-    function toggleMobileMenu() {
-      document.getElementById("mobileMenu").classList.toggle("hidden");
+    function validatePayPalCheckout(e) {
+      if (!cart.length) {
+        e.preventDefault();
+        showToast("Votre panier est vide.");
+        return false;
+      }
+      return true;
     }
 
-    function handleBackdropClick(e, containerId, closeFn) {
-      if (isResizingViewport) return;
-      if (e.target && e.target.id === containerId) {
+    function copyTextValue(text, msg) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg || "Copié !");
+      } catch (err) {}
+      document.body.removeChild(temp);
+    }
+
+    function copyCurrentTotal() {
+      const totalTxt = document.getElementById("cartTotal")?.textContent || "";
+      copyTextValue(totalTxt, `Montant (${totalTxt}) copié !`);
+    }
+
+    // Fermeture modales au clic extérieur & touche Échap
+    function handleBackdropClick(e, modalId, closeFn) {
+      if (e.target && e.target.id === modalId) {
         closeFn();
       }
     }
 
-    // Préservation de la position de défilement et de l'état lors du redimensionnement de l'écran
-    window.addEventListener("scroll", () => {
-      if (!isResizingViewport) {
-        lastKnownScrollY = window.scrollY || window.pageYOffset || 0;
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeBlobConfigModal();
+        closeAddPhotoModal();
+        closeCart();
       }
-    }, { passive: true });
+    });
 
-    window.addEventListener("resize", () => {
-      isResizingViewport = true;
-      const savedY = lastKnownScrollY;
-
-      // Si le menu mobile était ouvert et que l'écran passe en format bureau, on le masque proprement
-      if (window.innerWidth >= 768) {
-        const mobileMenu = document.getElementById("mobileMenu");
-        if (mobileMenu) mobileMenu.classList.add("hidden");
-      }
-
-      // Maintien de la position de lecture actuelle pour éviter tout saut vers le haut
-      if (savedY > 0 && Math.abs((window.scrollY || 0) - savedY) > 20) {
-        window.scrollTo(0, savedY);
-      }
-
-      clearTimeout(resizeViewportTimer);
-      resizeViewportTimer = setTimeout(() => {
-        isResizingViewport = false;
-        lastKnownScrollY = window.scrollY || window.pageYOffset || 0;
-      }, 250);
-    }, { passive: true });
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.classList.add("hidden");
+    // Notification Toast
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
       }, 2800);
     }
 
     // Initialisation au chargement
-    window.addEventListener("DOMContentLoaded", () => {
-      const customColorSel = document.getElementById("customColorSelect");
-      if (customColorSel) {
-        customColorSel.innerHTML = PLA_COLORS.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
-        updateCustomColorBubble();
-      }
-      renderPalettePreview();
+    document.addEventListener("DOMContentLoaded", () => {
+      updateLinkedPhotosCounter();
+      renderPaletteAndSelects();
       renderCatalog();
       renderChristmasSection();
       updateCartUI();
-
-      window.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          closeProductModal();
-          closeBlobConfigModal();
-          closeAddPhotoModal();
-          closeCart();
-        }
-      });
     });
   </script>
 </body>
